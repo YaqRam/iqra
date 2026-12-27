@@ -37,7 +37,7 @@ a{color:var(--lap2);font-weight:800}
 .top .st{display:flex;gap:14px;font-weight:900}
 .top .st span{display:flex;align-items:center;gap:4px;white-space:nowrap}
 .top svg{width:22px;height:22px}
-.wrap{max-width:640px;margin:0 auto;padding:14px max(4vw,14px) 100px}
+.wrap{max-width:640px;margin:0 auto;padding:14px max(4vw,14px) calc(var(--navb,150px) + 24px)}
 .tab{display:none}.tab.on{display:block}
 h2{font-size:26px;line-height:1.1;margin:0 0 4px;font-weight:900;text-wrap:balance}
 .sub{color:var(--mute);margin:0 0 14px}
@@ -95,9 +95,6 @@ h2{font-size:26px;line-height:1.1;margin:0 0 4px;font-weight:900;text-wrap:balan
 .num{font:22px IqraQuran,serif;color:var(--gold);align-self:center}
 html.topnav nav{position:sticky!important;top:var(--toph,0px);bottom:auto;border-top:0;border-bottom:2px solid var(--line);padding-bottom:0;z-index:5}
 html.topnav nav button{padding-top:4px;padding-bottom:4px}
-html.topnav body.mus .mbar{top:var(--navh,58px)}
-html.topnav .mtools{bottom:calc(12px + env(safe-area-inset-bottom))!important}
-html.topnav .mpg{bottom:calc(88px + env(safe-area-inset-bottom))!important}
 nav{position:fixed;bottom:0;inset-inline:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{line-height:1.15;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:var(--mute)}
 nav button .ar{font-size:22px;line-height:1.1}
@@ -150,8 +147,6 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .mpage .ayah.bm{background:linear-gradient(90deg,#f2b63222,transparent);border-radius:10px;box-shadow:inset -4px 0 0 #f2b632}
 .bmlist{display:grid;gap:8px;margin-top:12px}.bmlist button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;border-radius:12px;border:2px solid #ffffff22;background:#ffffff0d;color:inherit;font:inherit}
 .mw{cursor:pointer;border-radius:6px}.mw.on{background:#f2b63244;box-shadow:0 0 0 2px #f2b632}
-.mpg{position:sticky;bottom:142px;z-index:3;display:flex;justify-content:space-between;gap:10px;padding:0 12px;pointer-events:none}.mpg button{pointer-events:auto;min-height:38px;padding:6px 14px;font-size:14px;background:#2a2a2ee6;color:#fff;border-radius:20px;box-shadow:0 3px 10px #0006;flex:0 0 auto!important}
-.mpg button{flex:1}
 .lh{display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px);max-width:680px;width:100%;margin:0 auto}
 .lh .x{font-size:28px;color:var(--mute);width:44px;height:44px}
 .lbar{flex:1;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
@@ -207,39 +202,45 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .badge{background:var(--panel);border-radius:16px;padding:12px;text-align:center;border:2px solid var(--line)}
 .badge.got{border-color:var(--gold)}.badge:not(.got){opacity:.5}
 .badge b{display:block}
-#pop{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:30;width:min(92vw,420px);display:none}
+#pop{position:fixed;left:50%;bottom:calc(var(--navb,150px) + 12px);transform:translateX(-50%);z-index:30;width:min(92vw,420px);display:none}
 #pop.on{display:block;animation:slide .25s}
 .toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:900;padding:10px 18px;border-radius:99px;z-index:40;animation:slide .3s;max-width:90vw;text-align:center}
 .spark{position:fixed;pointer-events:none;z-index:50;width:10px;height:10px;border-radius:3px;animation:burst .9s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 .note{font-size:13px;color:var(--mute)}
 .tj-g{color:#119447}.tj-m{color:#d4372c}.tj-q{color:#1a9fd6}.tj-s{color:#9a9cab}.tj-h{color:#2f5fb3}.tj-a{color:#d9731f}
-.mwrap{margin:-14px calc(-1*max(4vw,14px)) 0}
-.mbar{position:sticky;top:53px;z-index:4;display:flex;gap:10px;align-items:center;padding:10px 12px;background:#1c1c1e;color:#fff}
+.mwrap{position:fixed;inset:0 0 var(--navb,150px) 0;z-index:4;display:flex;flex-direction:column;background:#161618;color:#f4f4f6;overflow:hidden}
+html.topnav .mwrap{top:var(--navh,58px);padding-bottom:env(safe-area-inset-bottom)}html.tall .mwrap{bottom:auto;height:calc(var(--sh,800px) - var(--navh,58px) - 130px)}
+.mhd{position:relative;flex:none;z-index:4}
+.mbar{display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#1c1c1e;color:#fff}html.topnav .mbar{padding-top:8px}
 .mtitle{flex:1;text-align:start;background:#2c2c2e;border:1px solid #3a3a3c;border-radius:12px;padding:6px 12px;min-height:50px;color:#fff}
 .mtitle b{display:block;font-size:17px}.mtitle small{color:#c7c7cc;font-size:13px}
 .mic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:transparent}
 .mic.r{background:#2c2c2e;border:1px solid #3a3a3c}.mic.on{border-color:#4db86a}
-.mpanel{background:#1c1c1e;color:#fff;padding:4px 12px 14px}
+.mpanel{position:absolute;top:100%;left:0;right:0;max-height:55vh;overflow-y:auto;box-shadow:0 14px 24px #000a;background:#1c1c1e;color:#fff;padding:4px 12px 14px}.mpanel[hidden]{display:none}
 .mctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mctl label{font-size:13px;color:#c7c7cc;display:grid;gap:4px}
 .mctl select{width:100%;min-height:46px;font-size:16px;border-radius:12px;border:1px solid #3a3a3c;background:#2c2c2e;color:#fff;padding:6px 10px}
 .mbtn{min-height:44px;padding:6px 14px;border-radius:12px;background:#2c2c2e;border:1px solid #3a3a3c;color:#fff;font-weight:800}
-.mpage{background:#161618;color:#f4f4f6;padding:18px 12px 24px;min-height:70vh}
+.mpage{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:6px 8px;background:#161618;color:#f4f4f6}
+.msheet{box-sizing:border-box;min-height:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;border:1px solid #d8b45a88;outline:1px solid #d8b45a44;outline-offset:-4px;border-radius:10px;padding:6px 9px;font-size:var(--f,18px)}
+.msheet.nx{animation:pgN .22s ease-out}.msheet.pv{animation:pgP .22s ease-out}@keyframes pgN{from{transform:translateX(-40px);opacity:.2}}@keyframes pgP{from{transform:translateX(40px);opacity:.2}}@media(prefers-reduced-motion:reduce){.msheet{animation:none!important}}
+.msheet .shead{font-size:.95em;line-height:1.5;padding:.05em 1em;margin:.25em auto .1em;width:72%}.msheet .mbis{font-size:1em;line-height:1.8;margin:0}
+.mpg{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 12px;background:#1c1c1e}.mpg b{font-size:14px;color:#e9cf86}.mpg button{min-height:36px;padding:4px 14px;font-size:14px;border-radius:20px}
 .mpage .tj-g{color:#4db86a}.mpage .tj-m{color:#e5483a}.mpage .tj-q{color:#5ec8f2}.mpage .tj-s{color:#8e8e93}.mpage .tj-h{color:#4a8fd9}.mpage .tj-a{color:#e8823a}
 .mpanel .tj-g{color:#4db86a}.mpanel .tj-m{color:#e5483a}.mpanel .tj-q{color:#5ec8f2}.mpanel .tj-s{color:#8e8e93}.mpanel .tj-h{color:#4a8fd9}.mpanel .tj-a{color:#e8823a}
 .shead{margin:0 auto 6px;max-width:420px;border:2px solid #d8b45a;border-radius:40px;padding:6px 18px;text-align:center;font:30px IqraAr,serif;color:#e9cf86;position:relative}
 .shead::before,.shead::after{content:"";position:absolute;top:50%;width:14px;height:14px;border:2px solid #d8b45a;transform:translateY(-50%) rotate(45deg);background:#161618}
 .shead::before{left:-9px}.shead::after{right:-9px}
 .mbis{font-family:IqraQuran,serif;text-align:center;margin:6px 0 4px;line-height:2;direction:rtl}
-.mtext{font-family:IqraQuran,serif;direction:rtl;text-align:center;line-height:2.45;word-spacing:.12em}
-.mtext .ayah{border:0;border-radius:8px;padding:2px 0;cursor:pointer}
-.mtext .ayah.sel,.mtext .ayah.playing{background:#3a3a3c}
+.mtext{font-family:IqraQuran,serif;direction:rtl;text-align:center;line-height:2;word-spacing:.1em}
+.mtext .ayah{border:0;border-radius:8px;padding:0;cursor:pointer}
+.mtext .ayah.sel,.mtext .ayah.playing{background:#ffffff26}
 .mtext.tr .ayah{display:block;padding:10px 4px;border-bottom:1px solid #2c2c2e!important}
 .mtr{display:block;font:500 15px/1.5 Nunito,sans-serif;direction:ltr;text-align:left;color:#c7c7cc;margin-top:4px}
-.mn{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin:0 .1em;border-radius:50%;border:2px solid #e9cf86;box-shadow:0 0 0 2px #161618,0 0 0 3px #e9cf86;color:#f4f4f6;font:600 .45em/1 IqraAr,serif;vertical-align:.35em;background:none;padding:0}
-.mtools{position:sticky;bottom:66px;display:flex;gap:10px;align-items:center;padding:8px 12px;z-index:3;pointer-events:none}.mtools>*{pointer-events:auto}
-.mplay{margin-inline-start:auto;width:70px;height:70px;border-radius:50%;background:#3fbf6b;color:#fff;font-size:28px;box-shadow:0 4px 16px #0006}
-body.mus .top{display:none}body.mus .mbar{top:0;padding-top:calc(10px + env(safe-area-inset-top))}body.mus .wrap{padding-top:0}body.mus .mwrap{margin-top:0}
+.mn{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin:0 .1em;border-radius:50%;border:2px solid #e9cf86;box-shadow:0 0 0 2px #161618,0 0 0 3px #e9cf86;color:#f4f4f6;font:600 .52em/1 IqraAr,serif;vertical-align:.35em;background:none;padding:0}.mn.d3{font-size:.42em;width:1.55em;height:1.55em;vertical-align:.45em}
+.mtools{flex:none;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 12px 8px;background:#1c1c1e}.mtools .mic{width:42px;height:42px}.mtools .mic[hidden]{display:none}
+.mplay{flex:none;width:52px;height:52px;border-radius:50%;background:#3fbf6b;color:#fff;font-size:22px;box-shadow:0 4px 16px #0006}
+body.mus .top{display:none}body.mus .wrap{padding:0;z-index:auto}
 #splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1f6f4f,#0b1030 70%);overflow:hidden;transition:opacity .45s;cursor:pointer}
 #splash.out{opacity:0;pointer-events:none}
 #splash .snd{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#cfe8dc;font:800 14px Nunito,system-ui,sans-serif;background:#ffffff1a;border-radius:20px;padding:8px 14px;animation:spFade .6s .8s both}
@@ -316,7 +317,7 @@ body{background:
   radial-gradient(800px 600px at 110% 95%,light-dark(#ffe1d6,#13305a) 0,transparent 60%),
   var(--bg);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:var(--grain);opacity:light-dark(.10,.16);mix-blend-mode:overlay}
-.top,nav{background:light-dark(#f6f4efcc,#0b1026cc)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.top,nav{background:light-dark(#f6f4efcc,#0b1026cc)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}nav{background:light-dark(#f6f4ef,#0b1026)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 #ls{background:radial-gradient(700px 420px at 100% 0,light-dark(#e3e9ff,#1d2b6b) 0,transparent 60%),var(--bg)}
 .card,.srow,.goal{background:linear-gradient(160deg,light-dark(#ffffff,#1b2450),light-dark(#f7f5f0,#121838));border-color:var(--line);box-shadow:0 1px 0 light-dark(#fff,#ffffff14) inset,0 10px 24px -14px light-dark(#1f3c9940,#000c)}
 .unit{position:relative;overflow:hidden;border-radius:22px;box-shadow:0 6px 0 #0003,0 18px 30px -18px #000a}
@@ -519,8 +520,8 @@ async function playAyat(n,from,all){
   if(tok!==playTok)return;
   if(all)document.querySelectorAll('.tab.on #playAll,.tab.on [data-playall]').forEach(b=>b.textContent=b.id==='mPlay'?'⏸':'■ Stop');if($('tMushaf').classList.contains('on'))mpState('play');
   const hl=a=>{document.querySelectorAll('.ayah.playing').forEach(x=>x.classList.remove('playing'));
-    if(typeof mEnsure==='function'&&$('tMushaf').classList.contains('on'))mEnsure(a);
-    const el=document.querySelector(`.tab.on .ayah[data-i="${a-1}"]`);if(el){el.classList.add('playing');if(all)el.scrollIntoView({block:'center',behavior:'smooth'})}};
+    if(typeof mEnsure==='function'&&$('tMushaf').classList.contains('on'))mEnsure(n,a);
+    const el=document.querySelector(`.tab.on .ayah${$('tMushaf').classList.contains('on')?`[data-su="${n}"]`:''}[data-i="${a-1}"]`);if(el){el.classList.add('playing');if(all)el.scrollIntoView({block:'center',behavior:'smooth'})}};
   {const q=qari();if(q[2]){try{await extAyat(q,n,from,all,tok,hl,d.ayat.length)}catch(e){if(tok===playTok){qariFail();stopPlay()}return}if(tok===playTok)stopPlay();return}}
   if(all&&from===0&&n!==1&&n!==9){try{await playFile('audio/basmala.mp4',tok)}catch(e){}}
   let a=from+1;
@@ -853,10 +854,11 @@ function renderSurah(){
 // if the app is shown taller than the phone screen (some viewers do this), the bottom tabs would be out of sight: move them to the top
 // inside the Claude phone app the bottom of the page can sit below the screen, so the tabs go at the top there and stay put while you scroll
 function fitCheck(){try{const de=document.documentElement,tall=innerHeight>screen.height*1.25&&screen.height>0,inApp=!!window.claude&&matchMedia('(pointer:coarse)').matches,top=tall||inApp;
-  de.classList.toggle('tall',tall);de.classList.toggle('topnav',top);const nv=document.querySelector('nav'),tp=document.querySelector('.top');
+  de.classList.toggle('tall',tall);de.style.setProperty('--sh',screen.height+'px');de.classList.toggle('topnav',top);const nv=document.querySelector('nav'),tp=document.querySelector('.top');
   if(top&&nv&&tp&&nv.previousElementSibling!==tp)tp.after(nv);
   if(top){de.style.setProperty('--toph',(document.body.classList.contains('mus')?0:tp.offsetHeight)+'px');de.style.setProperty('--navh',nv.offsetHeight+'px')}}catch(e){}}
-addEventListener('load',fitCheck);addEventListener('resize',fitCheck);setTimeout(fitCheck,1500);
+function navFit(){const n=document.querySelector('nav'),d=document.documentElement;d.style.setProperty('--navb',(d.classList.contains('topnav')?0:n.offsetHeight)+'px')}
+addEventListener('load',fitCheck);addEventListener('resize',fitCheck);try{new ResizeObserver(navFit).observe(document.querySelector('nav'),{box:'border-box'});new MutationObserver(navFit).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}navFit();setTimeout(fitCheck,1500);
 // ---------- TAP ANIMATION: everything you press squishes and sends out a little burst ----------
 document.addEventListener('pointerdown',e=>{const t=e.target.closest('button,.opt,.tile,[data-ma],[data-l],[data-tj],[data-ph],[data-ql],[data-qv],[data-fs],[data-s],.mw,.wbw>div,a,select,[data-say]');if(!t||t.disabled)return;
   t.classList.remove('tapfx');void t.offsetWidth;t.classList.add('tapfx');setTimeout(()=>t.classList.remove('tapfx'),320);
@@ -1364,44 +1366,53 @@ function tjColour(words){
 
 
 // ---------- MUSHAF ----------
-let META=null,mObs=null,mMore=null,mState={s:0,n:0,done:0},mSaveT=0;const TJC={};
-const MK=n=>`<button class="mn" data-mpa="${n-1}" aria-label="Play ayah ${n}">${ARN(n)}</button>`;
+let META=null,mP=0,mTok=0,mBase=18,mRO=null;const TJC={};
+const MK=n=>`<button class="mn${n>99?' d3':''}" data-mpa="${n-1}" aria-label="Play ayah ${n}">${ARN(n)}</button>`;
 function mHead(s,a){const S=SUR[s-1],P=META?META[s][0][a-1]:'',J=META?META[s][1][a-1]:'';return `<b>${esc(S[2])}</b><small>Page ${P} | Juz ${J} | ${s}:${a}</small>`}
 function ayHtml(s,i,a){const k=s+':'+i;let t;if(st.mtj){t=TJC[k]||(TJC[k]=tjColour(a[0].map(w=>w[0])))}else t=a[0].map((w,j)=>`<span class="mw" data-w="${j}">${esc(w[0])}</span>`).join(' ');
-  return `<span class="ayah${bmHas({s,a:i+1})?' bm':''}" data-i="${i}" id="ma${i+1}">${t} ${MK(i+1)}${st.mtr?`<span class="mtr">${i+1}. ${esc(a[1])}</span>`:''}</span> `}
-function mAppend(upto){const d=cache[mState.s];if(!d)return;const box=$('mtext');if(!box)return;const end=Math.min(d.ayat.length,Math.max(upto||0,mState.done+30));
-  if(end<=mState.done)return;let h='';for(let i=mState.done;i<end;i++)h+=ayHtml(mState.s,i,d.ayat[i]);
-  box.insertAdjacentHTML('beforeend',h);
-  for(let i=mState.done;i<end;i++){const el=$('ma'+(i+1));if(el&&mObs)mObs.observe(el)}
-  mState.done=end;$('mEnd').hidden=end>=d.ayat.length;$('mNav').hidden=end<d.ayat.length}
-function mEnsure(a){if(a>mState.done)mAppend(a+10)}
+  return `<span class="ayah${bmHas({s,a:i+1})?' bm':''}" data-su="${s}" data-i="${i}">${t} ${MK(i+1)}${st.mtr?`<span class="mtr">${i+1}. ${esc(a[1])}</span>`:''}</span> `}
+const mEl=(s,a)=>document.querySelector(`#mv .ayah[data-su="${s}"][data-i="${a-1}"]`);
+const mPageOf=m=>META[m.s][0][m.a-1];
+function mAyat(P){const o=[];for(let s=1;s<=114;s++){const L=META[s][0];if(L[L.length-1]<P)continue;if(L[0]>P)break;L.forEach((p,i)=>{if(p===P)o.push([s,i+1])})}return o}
+const mBis=()=>{const b='بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';return st.mtj?tjColour(b.split(' ')):b};
+// biggest text that still shows the whole page, top to bottom; zoom multiplies it and the page then scrolls inside its frame
+function mFit(){const A=$('mPg'),S=$('mSheet');if(!A||!S||!A.clientHeight)return;const pad=12,H=A.clientHeight-pad,set=f=>S.style.setProperty('--f',f+'px');
+  if(st.mtr)mBase=24;else{let lo=8,hi=40;S.style.minHeight='0';for(let i=0;i<9;i++){const m=(lo+hi)/2;set(m);if(S.offsetHeight<=H&&S.scrollWidth<=S.clientWidth+1)lo=m;else hi=m}mBase=Math.floor(lo*10)/10;S.style.minHeight=''}
+  set(mBase*(st.mz||1))}
+function mSel(m){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));const el=mEl(m.s,m.a);if(el){el.classList.add('sel');if((st.mz||1)>1||st.mtr)el.scrollIntoView({block:'center'})}}
+function mTitle(){const M=st.mp,t=$('mPick');if(t)t.innerHTML=mHead(M.s,M.a);const n=$('mNo');if(n)n.textContent=mPageOf(M);const b=$('mBm');if(b)b.classList.toggle('on',bmHas(M));mCurA=[M.s,M.a]}
+function mDraw(P,dir){const L=mAyat(P);let h='',open=0;
+  for(const[s,a]of L){if(a===1){if(open)h+='</div>';open=0;h+=`<div class="shead"><span>سُورَةُ ${esc(SUR[s-1][1])}</span></div>${s!==1&&s!==9?`<p class="mbis">${mBis()}</p>`:''}`}
+    if(!open){h+=`<div class="mtext ${st.mtr?'tr':''}">`;open=1}h+=ayHtml(s,a-1,cache[s].ayat[a-1])}
+  $('mPg').innerHTML=`<div class="msheet ${dir>0?'nx':dir<0?'pv':''}" id="mSheet">${h}${open?'</div>':''}</div>`;$('mPg').scrollTop=0;mP=P;mFit();
+  for(const q of[P+1,P-1])if(q>0&&q<605)new Set(mAyat(q).map(x=>x[0])).forEach(s=>{if(!cache[s])surah(s).catch(()=>{})})}
+// show the page holding ayah m. Runs straight away when the text is already loaded, so playback can highlight on the new page
+async function mShow(m,sel,dir){const k=++mTok;const need=mAyat(mPageOf(m)).map(x=>x[0]).filter((s,i,o)=>!cache[s]&&o.indexOf(s)===i);
+  if(need.length){try{await Promise.all(need.map(surah))}catch(e){return toast("Couldn't load this page. Check your connection.")}if(k!==mTok||!$('mPg'))return}
+  st.mp={s:m.s,a:m.a};save();mDraw(mPageOf(m),dir);if(sel)mSel(m);mTitle();prefetchSoon(m.s,m.a)}
+function mEnsure(s,a){if(!META||!$('mPg'))return;const P=META[s][0][a-1];if(P!==mP)mShow({s,a},0,P-mP);else{st.mp={s,a};mTitle()}}
+function mTurn(d){const P=mP+d;if(!mP)return;if(P<1||P>604)return toast(P<1?'This is the first page':'This is the last page');const[s,a]=mAyat(P)[0];stopPlay();mShow({s,a},0,d)}
+function mZoom(z,say1){st.mz=Math.round(Math.max(1,Math.min(3,z))*100)/100;save();const A=$('mPg'),r=A&&A.scrollHeight>A.clientHeight?A.scrollTop/(A.scrollHeight-A.clientHeight):0;const S=$('mSheet');if(S)S.style.setProperty('--f',mBase*st.mz+'px');if(A)A.scrollTop=r*(A.scrollHeight-A.clientHeight);if(say1)toast(st.mz===1?'Whole page':'Zoom '+Math.round(st.mz*100)+'%')}
 async function renderMushaf(jump){
-  const M=st.mp||{s:1,a:1};if(st.mtj===undefined)st.mtj=1;const fs=st.mfs||34;
-  let d;try{if(!META)META=await getJ('data/meta.json');d=await surah(M.s)}catch(e){$('mv').innerHTML='<p class="sub">Couldn\'t load this surah. Check your connection.</p>';return}
-  if(M.a>d.ayat.length)M.a=1;const S=SUR[M.s-1];
-  const bism='بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+  let M=st.mp||{s:1,a:1};if(st.mtj===undefined)st.mtj=1;
+  try{if(!META)META=await getJ('data/meta.json');await surah(M.s)}catch(e){$('mv').innerHTML='<p class="sub">Couldn\'t load this surah. Check your connection.</p>';return}
+  if(M.a>META[M.s][0].length)M.a=1;
   $('mv').innerHTML=`<div class="mwrap">
-   <div class="mbar"><button class="mic" id="mBackT" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="mtitle" id="mPick">${mHead(M.s,M.a)}</button><button class="mic" id="mSet" aria-label="Settings"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></div>
-   <div class="mpanel" id="mPanel" hidden></div>
-   <div class="mpage">
-    ${M.s>1?`<div style="text-align:center;margin-bottom:8px"><button class="mbtn" data-mgo="${M.s-1}">← Previous surah: ${esc(SUR[M.s-2][2])}</button></div>`:''}
-    <div class="shead"><span>سُورَةُ ${esc(S[1])}</span></div>
-    ${(M.s!==1&&M.s!==9)?`<p class="mbis" style="font-size:${fs}px">${st.mtj?tjColour(bism.split(' ')):bism}</p>`:''}
-    <div class="mtext ${st.mtr?'tr':''}" id="mtext" style="font-size:${fs}px"></div>
-    <div id="mEnd" class="load" style="color:#8e8e93">Loading more ayat…</div>
-    <div class="row" id="mNav" hidden style="justify-content:space-between;margin-top:22px">${M.s>1?`<button class="mbtn" data-mgo="${M.s-1}">← ${esc(SUR[M.s-2][2])}</button>`:'<span></span>'}${M.s<114?`<button class="mbtn" data-mgo="${M.s+1}">${esc(SUR[M.s][2])} →</button>`:''}</div>
-   </div>
-   <div class="mpg"><button class="mbtn" data-mpg="-1">‹ Previous page</button><button class="mbtn" data-mpg="1">Next page ›</button></div>
-   <div class="mtools"><button class="mic r ${bmHas(st.mp||{s:1,a:1})?'on':''}" id="mBm" aria-label="Bookmark this ayah"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6 3h12v18l-6-4.2L6 21z"/></svg></button><button class="mic r" id="mTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="mic r" id="mTr" aria-label="Translation on or off"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6 3h9l4 4v14H6zM9 10h7v1.6H9zm0 3.5h7v1.6H9zm0 3.5h5v1.6H9z"/></svg></button><button class="mic r ${st.mtj?'on':''}" id="mTj" aria-label="Tajweed colours on or off"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="7" cy="12" r="3.2" fill="#4db86a"/><circle cx="12" cy="7" r="3.2" fill="#e14b3c"/><circle cx="17" cy="12" r="3.2" fill="#5ec8f2"/><circle cx="12" cy="17" r="3.2" fill="#e8823a"/></svg></button>
+   <div class="mhd"><div class="mbar"><button class="mic" id="mBackT" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="mtitle" id="mPick">${mHead(M.s,M.a)}</button><button class="mic" id="mSet" aria-label="Settings"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></div>
+   <div class="mpanel" id="mPanel" hidden></div></div>
+   <div class="mpage" id="mPg"></div>
+   <div class="mpg"><button class="mbtn" data-mpg="-1">‹ Previous page</button><b id="mNo"></b><button class="mbtn" data-mpg="1">Next page ›</button></div>
+   <div class="mtools"><button class="mic r ${bmHas(st.mp||{s:1,a:1})?'on':''}" id="mBm" aria-label="Bookmark this ayah"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6 3h12v18l-6-4.2L6 21z"/></svg></button><button class="mic r" id="mZm" aria-label="Zoom the page"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21M7.5 10.500h6M10.500 7.500v6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button><button class="mic r" id="mTr" aria-label="Translation on or off"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6 3h9l4 4v14H6zM9 10h7v1.6H9zm0 3.5h7v1.6H9zm0 3.5h5v1.6H9z"/></svg></button><button class="mic r ${st.mtj?'on':''}" id="mTj" aria-label="Tajweed colours on or off"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="7" cy="12" r="3.2" fill="#4db86a"/><circle cx="12" cy="7" r="3.2" fill="#e14b3c"/><circle cx="17" cy="12" r="3.2" fill="#5ec8f2"/><circle cx="12" cy="17" r="3.2" fill="#e8823a"/></svg></button>
     <button class="mic r" id="mQari" aria-label="Choose a qari" style="font-size:20px">🎙️</button><button class="mic r" id="mStop" hidden aria-label="Stop" style="font-size:18px">■</button><button class="mplay" id="mPlay" data-playall aria-label="Play from the highlighted ayah">▶</button></div></div>`;
-  if(mObs)mObs.disconnect();if(mMore)mMore.disconnect();
-  mObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const a=+e.target.dataset.i+1;mCurA=[M.s,a];const t=$('mPick');if(t)t.innerHTML=mHead(M.s,a);prefetchSoon(M.s,a);
-    clearTimeout(mSaveT);mSaveT=setTimeout(()=>{st.mp={s:M.s,a};save()},800)}},{rootMargin:'-35% 0px -60% 0px'});
-  mState={s:M.s,n:d.ayat.length,done:0};prefetch(M.s,M.a||1);
-  mAppend(jump?M.a+10:30);
-  mMore=new IntersectionObserver(es=>{if(es[0].isIntersecting)mAppend()},{rootMargin:'800px'});mMore.observe($('mEnd'));
-  if(jump&&M.a>1){const el=$('ma'+M.a);if(el){el.classList.add('sel');requestAnimationFrame(()=>el.scrollIntoView({block:'center'}))}}
-}
+  if(mRO)mRO.disconnect();try{let h=0,w=0;mRO=new ResizeObserver(()=>{const A=$('mPg');if(A&&(A.clientHeight!==h||A.clientWidth!==w)){h=A.clientHeight;w=A.clientWidth;mFit()}});mRO.observe($('mPg'))}catch(e){}
+  try{document.fonts.load('20px IqraQuran','ب').then(mFit,()=>{})}catch(e){}
+  await mShow(M,jump&&M.a>1)}
+// swipe to turn the page (right for the next one, like a real mushaf), pinch to zoom
+{let x0=0,y0=0,t0=0,d0=0,z0=1,one=0,sw=0;const V=$('mv'),dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+V.addEventListener('touchstart',e=>{if(!e.target.closest('#mPg'))return;if(e.touches.length===2){one=0;d0=dist(e.touches);z0=st.mz||1;holdCancel()}else if(e.touches.length===1){one=1;d0=0;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()}},{passive:true});
+V.addEventListener('touchmove',e=>{if(d0&&e.touches.length===2){e.preventDefault();sw=Date.now();mZoom(z0*dist(e.touches)/d0)}},{passive:false});
+V.addEventListener('touchend',e=>{if(d0){sw=Date.now();if(e.touches.length<2)d0=0;return}if(!one)return;one=0;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy)&&Date.now()-t0<700){sw=Date.now();mTurn(dx>0?1:-1)}});
+V.addEventListener('click',e=>{if(Date.now()-sw<350&&e.target.closest('#mPg')){e.stopImmediatePropagation();e.preventDefault()}},true)}
 function mPick(){const p=$('mPanel'),M=st.mp||{s:1,a:1};if(!p.hidden){p.hidden=true;navDrop('mpick');return}p.hidden=false;navPush('mpick',()=>{const q=$('mPanel');if(q)q.hidden=true});scrollTo(0,0);setTimeout(()=>scrollTo(0,0),60);const n=SUR[M.s-1][5];
   p.innerHTML=`<div class="mctl"><label>Surah<select id="mS">${SUR.map(x=>`<option value="${x[0]}" ${x[0]===M.s?'selected':''}>${x[0]}. ${esc(x[2])} · ${esc(x[1])}</option>`).join('')}</select></label>
   <label>Ayah<select id="mA">${Array.from({length:n},(_,i)=>`<option value="${i+1}" ${i+1===M.a?'selected':''}>${i+1}</option>`).join('')}</select></label>
@@ -1409,7 +1420,7 @@ function mPick(){const p=$('mPanel'),M=st.mp||{s:1,a:1};if(!p.hidden){p.hidden=t
   <label>Page<select id="mP"><option value="">Go to page…</option>${Array.from({length:604},(_,i)=>`<option value="${i+1}">Page ${i+1}</option>`).join('')}</select></label></div>
   ${(st.bm||[]).length?`<b style="display:block;margin-top:14px">🔖 My bookmarks</b><div class="bmlist">${st.bm.map((b,i)=>`<button data-bmgo="${i}"><span>${esc(SUR[b.s-1][2])} ${b.s}:${b.a}</span><small style="opacity:.7">${esc(b.t||'')}</small></button>`).join('')}</div>`:'<p class="note" style="margin-top:12px">🔖 Tap the bookmark button at the bottom to save the ayah you\'re on.</p>'}`}
 // full-screen settings page
-function mSettings(){const o=$('mset');const fs=st.mfs||34;
+function mSettings(){const o=$('mset');const fz=Math.round((st.mz||1)*100);
   o.innerHTML=`<div class="msh"><button class="mic" id="msBack" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><b>Settings</b></div>
   <div class="msb">
    <h3>Reciter</h3><div class="msrow"><span>Sheikh Saad Al-Ghamdi<small>Murattal, Hafs ʿan ʿAsim</small></span><span class="msok">✓</span></div><p class="note">Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0).</p>
@@ -1418,8 +1429,8 @@ function mSettings(){const o=$('mset');const fs=st.mfs||34;
    <h3>Display</h3>
    <button class="msrow" id="msTj"><span>Tajweed colours<small>Colour the tajweed rules in the text</small></span><span class="sw ${st.mtj?'on':''}"></span></button>
    <button class="msrow" id="msTr"><span>Translation<small>Saheeh International under each ayah</small></span><span class="sw ${st.mtr?'on':''}"></span></button>
-   <div class="msrow col"><span>Text size<small>${fs}px</small></span><input type="range" id="msFs" min="22" max="56" step="2" value="${fs}" aria-label="Text size"></div>
-   <p class="mprev" id="msPrev" style="font-size:${fs}px">${st.mtj?tjColour('ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ'.split(' ')):'ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ'}</p>
+   <div class="msrow col"><span>Page zoom<small>${fz}%</small></span><input type="range" id="msFs" min="100" max="300" step="10" value="${fz}" aria-label="Page zoom"></div>
+   <p class="mprev" id="msPrev" style="font-size:${.18*fz}px">${st.mtj?tjColour('ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ'.split(' ')):'ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ'}</p>
    <h3>Tajweed colour key</h3>
    <div class="mkey"><span class="tj-m">Red</span><p>Madd 4 to 6 counts, where you see the wavy line ٓ</p></div>
    <div class="mkey"><span class="tj-a">Orange</span><p>Madd when stopping at the end of an ayah: 2, 4 or 6 counts</p></div>
@@ -1435,7 +1446,7 @@ $('mset').addEventListener('click',e=>{const id=(e.target.closest('button')||{})
   if(id==='msBack'){if(NAV.some(x=>!x.dead&&x.tag==='mset'))return navBack();return closeMset()}
   if(id==='msTj'){st.mtj=st.mtj?0:1;save();return mSettings()}
   if(id==='msTr'){st.mtr=st.mtr?0:1;save();return mSettings()}});
-$('mset').addEventListener('input',e=>{if(e.target.id==='msFs'){st.mfs=+e.target.value;save();$('msPrev').style.fontSize=st.mfs+'px';e.target.previousElementSibling.querySelector('small').textContent=st.mfs+'px'}});
+$('mset').addEventListener('input',e=>{if(e.target.id==='msFs'){st.mz=e.target.value/100;save();$('msPrev').style.fontSize=18*st.mz+'px';e.target.previousElementSibling.querySelector('small').textContent=e.target.value+'%'}});
 function mFind(test){for(let s=1;s<=114;s++){const P=META[s][0],J=META[s][1];for(let a=0;a<P.length;a++)if(test(P[a],J[a]))return{s,a:a+1}}return null}
 $('mv').addEventListener('change',e=>{const M=st.mp||{s:1,a:1};let to=null;
   if(e.target.id==='mS')to={s:+e.target.value,a:1};
@@ -1456,14 +1467,12 @@ const bmHas=m=>(st.bm||[]).some(b=>b.s===m.s&&b.a===m.a);
 function bmToggle(){const M=st.mp||{s:1,a:1};const cur=(mCurA[0]===M.s&&mCurA[1])||M.a||1;const sel=document.querySelector('#mv .ayah.sel');const a=sel?+sel.dataset.i+1:cur;
   st.bm=st.bm||[];const i=st.bm.findIndex(b=>b.s===M.s&&b.a===a);
   if(i>=0){st.bm.splice(i,1);toast('Bookmark removed')}else{st.bm.unshift({s:M.s,a,t:today()});st.bm=st.bm.slice(0,50);toast(`Bookmarked ${SUR[M.s-1][2]} ${M.s}:${a}`);tsfx('pop')}
-  save();const el=$('ma'+a);if(el)el.classList.toggle('bm',bmHas({s:M.s,a}));const b=$('mBm');if(b)b.classList.toggle('on',bmHas({s:M.s,a}))}
-function mGo(to){const M=st.mp||{s:1,a:1};stopPlay();const same=to.s===M.s;st.mp=to;save();const p=$('mPanel');if(p)p.hidden=true;
-  if(same){mEnsure(to.a);const el=$('ma'+to.a);document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));if(el){el.classList.add('sel');el.scrollIntoView({block:'center'});$('mPick').innerHTML=mHead(to.s,to.a)}}
-  else{renderMushaf(1);if(to.a<=1)scrollTo(0,0)}}
+  save();const el=mEl(M.s,a);if(el)el.classList.toggle('bm',bmHas({s:M.s,a}));const b=$('mBm');if(b)b.classList.toggle('on',bmHas({s:M.s,a}))}
+function mGo(to){stopPlay();const p=$('mPanel');if(p)p.hidden=true;mShow(to,1,0)}
 // hold down on an ayah to hear just that ayah
 let holdT=null,holdXY=null,holdDone=0;
 $('mv').addEventListener('pointerdown',e=>{const ay=e.target.closest('#mv .ayah');if(!ay)return;holdXY=[e.clientX,e.clientY];clearTimeout(holdT);ay.classList.add('hold');
-  holdT=setTimeout(()=>{holdT=null;ay.classList.remove('hold');const M=st.mp||{s:1,a:1},a=+ay.dataset.i+1;holdDone=1;
+  holdT=setTimeout(()=>{holdT=null;ay.classList.remove('hold');const M={s:+ay.dataset.su},a=+ay.dataset.i+1;holdDone=1;
     document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));ay.classList.add('sel');st.mp={s:M.s,a};save();$('mPick').innerHTML=mHead(M.s,a);
     try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}hidePop();toast('Playing ayah '+a);playAyah(M.s,a)},550)});
 const holdCancel=()=>{if(holdT){clearTimeout(holdT);holdT=null}document.querySelectorAll('#mv .ayah.hold').forEach(x=>x.classList.remove('hold'))};
@@ -1474,17 +1483,17 @@ $('mv').addEventListener('click',e=>{if(holdDone){holdDone=0;e.stopImmediateProp
 $('mv').addEventListener('click',e=>{const M=st.mp||{s:1,a:1};const id=(e.target.closest('button')||{}).id;
   if(id==='mPick')return mPick();if(id==='mSet')return mSettings();if(id==='mBackT')return navBack();if(id==='mBm')return bmToggle();
   const bg=e.target.closest('[data-bmgo]');if(bg){const b=st.bm[+bg.dataset.bmgo];navDrop('mpick');return mGo({s:b.s,a:b.a})}
-  const pg=e.target.closest('[data-mpg]');if(pg&&META){const cur=(mCurA[0]===M.s&&mCurA[1])||(st.mp&&st.mp.s===M.s&&st.mp.a)||M.a||1;const P=META[M.s][0][cur-1]+ +pg.dataset.mpg;if(P<1||P>604)return toast(P<1?'This is the first page':'This is the last page');const to=mFind(p=>p>=P);if(to)mGo(to);return}
+  const pg=e.target.closest('[data-mpg]');if(pg&&META)return mTurn(+pg.dataset.mpg);
   if(id==='mTj'){st.mtj=st.mtj?0:1;save();return renderMushaf(1)}
   if(id==='mTr'){st.mtr=st.mtr?0:1;save();return renderMushaf(1)}
-  if(id==='mTop')return scrollTo({top:0});
+  if(id==='mZm'){const z=st.mz||1;return mZoom(z<1.45?1.5:z<1.95?2:1,1)}
   if(id==='mQari')return qariPick();if(id==='mStop'){stopPlay();return}
   if(id==='mPlay'){if(MST==='play'&&AU){AU.pause();mpState('pause');return}if(MST==='pause'&&AU){AU.play().catch(()=>{});mpState('play');return}
     const sel=document.querySelector('#mv .ayah.sel');const from=sel?+sel.dataset.i:Math.max(0,(M.a||1)-1);playAyat(M.s,from,true);return}
-  const pa=e.target.closest('[data-mpa]');if(pa){const i=+pa.dataset.mpa;document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));pa.closest('.ayah').classList.add('sel');playAyat(M.s,i,false);return}
-  const mw=e.target.closest('#mv .mw');if(mw){const ayEl=mw.closest('.ayah');if(!ayEl){say(mw.textContent);return}const ai=+ayEl.dataset.i,wi=+mw.dataset.w,w=(cache[M.s]&&cache[M.s].ayat[ai][0][wi]);if(w)return wordPop(w,M.s+':'+(ai+1),mw)}
-  const ay=e.target.closest('#mv .ayah');if(ay){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));ay.classList.add('sel');st.mp={s:M.s,a:+ay.dataset.i+1};save();$('mPick').innerHTML=mHead(M.s,st.mp.a);return}
-  const g=e.target.closest('[data-mgo]');if(g){stopPlay();st.mp={s:+g.dataset.mgo,a:1};save();renderMushaf(0);scrollTo(0,0)}});
+  const pa=e.target.closest('[data-mpa]');if(pa){const i=+pa.dataset.mpa;document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));const pe=pa.closest('.ayah');pe.classList.add('sel');playAyat(+pe.dataset.su,i,false);return}
+  const mw=e.target.closest('#mv .mw');if(mw){const ayEl=mw.closest('.ayah');if(!ayEl){say(mw.textContent);return}const ai=+ayEl.dataset.i,wi=+mw.dataset.w,ms=+ayEl.dataset.su,w=(cache[ms]&&cache[ms].ayat[ai][0][wi]);if(w)return wordPop(w,ms+':'+(ai+1),mw)}
+  const ay=e.target.closest('#mv .ayah');if(ay){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));ay.classList.add('sel');st.mp={s:+ay.dataset.su,a:+ay.dataset.i+1};save();mTitle();return}
+});
 
 // ---------- LESSON RUNNER ----------
 let R;
@@ -1687,7 +1696,7 @@ function finish(){
   R.state='fin';
 }
 
-if(/selftest/.test(location.search)){window.__iq={get R(){return R},get AU(){return AU},FX,sfx,st}}
+if(/selftest/.test(location.search)){window.__iq={mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st}}
 {let n=0,t;$('logo').addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);if(n>=7){n=0;setDev(!st.dev)}})}
 // ---------- BOOT ----------
 (async()=>{
