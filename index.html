@@ -284,7 +284,7 @@ body.mus .top{display:none}body.mus .wrap{padding:0;z-index:auto}
 #where label{display:block;font-weight:800;margin:14px 0 6px}
 #where select,#where input,#where textarea{width:100%;font:700 16px Readex Pro,system-ui,sans-serif;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
 #where textarea{min-height:90px}
-#mset{position:fixed;inset:0;z-index:40;background:#0d1f2f;color:#f4f4f6;overflow-y:auto}
+body:has(#mset:not([hidden])) #pop{z-index:45}#mset{position:fixed;inset:0;z-index:40;background:#0d1f2f;color:#f4f4f6;overflow-y:auto}
 .msh{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#14293c;font-size:20px;z-index:1}
 .msb{padding:6px 16px 40px;max-width:640px;margin:0 auto}.msb h3{color:#8e8e93;font-size:14px;margin:20px 0 6px}
 .msrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;background:#14293c;border-radius:14px;padding:12px 14px;margin-bottom:8px;min-height:58px;color:#f4f4f6}
@@ -577,7 +577,7 @@ let MCL=null;function mcl(){if(!MCL)MCL=getJ('data/min.json').catch(e=>{MCL=null
 function warmClips(){mcl().then(()=>audioUrl('audio/min.mp4')).catch(()=>{})}
 function playClip(n,a,w){stopPlay();const tok=playTok;mcl().then(M=>{const c=M[n+':'+a+':'+w];if(!c)return playSeg(n,a,tok);return playRange(['min.mp4',1,[c[0],c[1]]],1,1,tok,()=>{})}).catch(()=>{if(tok===playTok)noAudio()})}
 function noAudio(){toast('Couldn\'t load the recitation. Check your internet and try again.')}
-const QARI=[['ghamdi','Saad Al-Ghamdi',''],['alafasy','Mishary Alafasy','Alafasy_64kbps'],['basit','Abdul Basit (Murattal)','Abdul_Basit_Murattal_64kbps'],['sudais','Abdurrahman As-Sudais','Abdurrahmaan_As-Sudais_64kbps'],['shuraim','Saud Ash-Shuraim','Saood_ash-Shuraym_64kbps'],['maher','Maher Al-Muaiqly','Maher_AlMuaiqly_64kbps'],['husary','Mahmoud Khalil Al-Husary','Husary_64kbps'],['minshawi','Muhammad Siddiq Al-Minshawi','Minshawy_Murattal_128kbps'],['shatri','Abu Bakr Ash-Shatri','Abu_Bakr_Ash-Shaatree_64kbps'],['rifai','Hani Ar-Rifai','Hani_Rifai_64kbps'],['dossari','Yasser Ad-Dossari','Yasser_Ad-Dussary_128kbps'],['ajamy','Ahmed Al-Ajamy','Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com'],['qatami','Nasser Al-Qatami','Nasser_Alqatami_128kbps'],['ayyub','Muhammad Ayyub','Muhammad_Ayyoub_64kbps'],['jaber','Ali Jaber','Ali_Jaber_64kbps']];
+const QARI=[['ghamdi','Saad Al-Ghamdi',''],['sudais','Abdur Rahman As-Sudais','Abdurrahmaan_As-Sudais_64kbps'],['shuraim','Saud Ash-Shuraim','Saood_ash-Shuraym_64kbps'],['alafasy','Mishary Alafasy','Alafasy_64kbps'],['basit','Abdul Basit (Murattal)','Abdul_Basit_Murattal_64kbps'],['maher','Maher Al-Muaiqly','Maher_AlMuaiqly_64kbps'],['husary','Mahmoud Khalil Al-Husary','Husary_64kbps'],['minshawi','Muhammad Siddiq Al-Minshawi','Minshawy_Murattal_128kbps'],['shatri','Abu Bakr Ash-Shatri','Abu_Bakr_Ash-Shaatree_64kbps'],['rifai','Hani Ar-Rifai','Hani_Rifai_64kbps'],['dossari','Yasser Ad-Dossari','Yasser_Ad-Dussary_128kbps'],['ajamy','Ahmed Al-Ajamy','Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com'],['qatami','Nasser Al-Qatami','Nasser_Alqatami_128kbps'],['ayyub','Muhammad Ayyub','Muhammad_Ayyoub_64kbps'],['jaber','Ali Jaber','Ali_Jaber_64kbps']];
 const qari=()=>QARI.find(q=>q[0]===st.qari)||QARI[0];
 const p3=x=>String(x).padStart(3,'0');
 const qUrl=(q,n,a)=>`https://everyayah.com/data/${q[2]}/${p3(n)}${p3(a)}.mp3`;
@@ -589,19 +589,20 @@ function playUrl(u,tok){return new Promise((res,rej)=>{AU=AU||new Audio();AU.dat
 async function extAyat(q,n,from,all,tok,hl,total){
   if(all&&from===0&&n!==1&&n!==9){try{await playUrl(qUrl(q,1,1),tok)}catch(e){throw e}}
   for(let a=from+1;a<=total&&tok===playTok;a++){hl(a);if(a<total){const pre=new Audio();pre.preload='auto';pre.src=qUrl(q,n,a+1)}await playUrl(qUrl(q,n,a),tok);if(!all)break}}
-function qariFail(){toast(qari()[1]+' couldn\'t load here. Other qaris need the internet and may not work inside the Claude app, so try the home-screen version.');st.qari='ghamdi';save()}
+function qariFail(){toast(qari()[1]+' needs the internet and couldn\'t load. Playing Saad Al-Ghamdi instead.')}
 function qariPick(){showPop(`<div class="card"><h2 style="font-size:20px">Choose a qari</h2><p class="note" style="margin:0 0 10px">Saad Al-Ghamdi is built in. The others stream from EveryAyah, so they need the internet.</p><div class="sl" style="max-height:52vh;overflow:auto">${QARI.map(q=>`<button class="srow" data-qari="${q[0]}" style="min-height:52px">${q[0]===qari()[0]?'✅':'🎙️'} <b>${esc(q[1])}</b></button>`).join('')}</div></div>`)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-qari]');if(!b)return;st.qari=b.dataset.qari;save();hidePop();stopPlay();const l=$('mQari');if(l)l.textContent='🎙️';toast('Qari: '+qari()[1])});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qari]');if(!b)return;st.qari=b.dataset.qari;save();hidePop();stopPlay();const l=$('mQari');if(l)l.textContent='🎙️';if(!$('mset').hidden)mSettings();if(qOpen&&$('tQuran').classList.contains('on'))renderSurah();toast('Qari: '+qari()[1])});
+document.addEventListener('click',e=>{if(e.target.closest('[data-qpick]'))qariPick()});
 function playAyah(n,a){if(qari()[2])return playAyat(n,a-1,false);stopPlay();const tok=playTok;playSeg(n,a,tok).catch(()=>{if(tok===playTok)noAudio()})}
 function stopPlay(){playTok++;MST='idle';{const sp=$('mStop');if(sp)sp.hidden=true;const b=$('mPlay');if(b)b.setAttribute('aria-label','Play from the highlighted ayah')}try{speechSynthesis.cancel()}catch(e){};try{if(AU)AU.pause()}catch(e){};document.querySelectorAll('.ayah.playing').forEach(x=>x.classList.remove('playing'));document.querySelectorAll('#playAll,[data-playall]').forEach(b=>b.textContent=b.id==='mPlay'?'▶':'▶ Play surah')}
-async function playAyat(n,from,all){
+async function playAyat(n,from,all,own){
   stopPlay();const tok=playTok;let d;try{d=await surah(n);await amap()}catch(e){return noAudio()}
   if(tok!==playTok)return;
   if(all)document.querySelectorAll('.tab.on #playAll,.tab.on [data-playall]').forEach(b=>b.textContent=b.id==='mPlay'?'⏸':'■ Stop');if($('tMushaf').classList.contains('on'))mpState('play');
   const hl=a=>{document.querySelectorAll('.ayah.playing').forEach(x=>x.classList.remove('playing'));
     if(typeof mEnsure==='function'&&$('tMushaf').classList.contains('on'))mEnsure(n,a);
     const el=document.querySelector(`.tab.on .ayah${$('tMushaf').classList.contains('on')?`[data-su="${n}"]`:''}[data-i="${a-1}"]`);if(el){el.classList.add('playing');if(all)el.scrollIntoView({block:'center',behavior:'smooth'})}};
-  {const q=qari();if(q[2]){try{await extAyat(q,n,from,all,tok,hl,d.ayat.length)}catch(e){if(tok===playTok){qariFail();stopPlay()}return}if(tok===playTok)stopPlay();return}}
+  {const q=qari();if(q[2]&&!own){let at=from+1;try{await extAyat(q,n,from,all,tok,a=>{at=a;hl(a)},d.ayat.length)}catch(e){if(tok===playTok){qariFail();playAyat(n,at-1,all,1)}return}if(tok===playTok)stopPlay();return}}
   if(all&&from===0&&n!==1&&n!==9){try{await playFile('audio/basmala.mp4',tok)}catch(e){}}
   let a=from+1;
   while(a<=d.ayat.length&&tok===playTok){const ch=chunkFor(n,a);if(!ch){noAudio();break}
@@ -935,7 +936,7 @@ $('path').onclick=e=>{const c=e.target.closest('[data-chest]');if(c){if(st.a<=+c
 };
 function showPop(h){$('pop').innerHTML=h;if(!$('pop').classList.contains('on'))navPush('pop',()=>$('pop').classList.remove('on'));$('pop').classList.add('on')}
 function hidePop(){if($('pop').classList.contains('on'))navDrop('pop');$('pop').classList.remove('on')}
-document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#mQari,[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],.w,#gC,#shopB,#gemB,[data-chest],.mw,[data-cert]'))hidePop()});
+document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#mQari,[data-qpick],[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],.w,#gC,#shopB,#gemB,[data-chest],.mw,[data-cert]'))hidePop()});
 
 // ---------- QURAN TAB ----------
 let qOpen=0,qMode='learn';
@@ -976,7 +977,7 @@ function renderSurah(){
   <div class="seg" style="grid-template-columns:repeat(2,1fr)"><button data-m="learn" class="${qMode==='learn'?'on':''}">Lessons</button><button data-m="read" class="${qMode==='read'?'on':''}">Read</button></div>`;
   if(qMode==='rec')qMode='learn';
   if(false){const rc=st.rc||{},keys=d.ayat.map((_,i)=>n+':'+(i+1)),done=keys.filter(k=>rc[k]&&rc[k][0]>=3).length,prac=keys.filter(k=>rc[k]).length;
-    h+=REAL.has(n)?`<div class="card" style="text-align:center">${hud(90)}<h2>Recite and compare</h2><p class="sub">You'll see an ayah. Recite it out loud yourself, then hear Sheikh Saad Al-Ghamdi and mark how you did. Ayat you need to practise come back more often.</p>
+    h+=REAL.has(n)?`<div class="card" style="text-align:center">${hud(90)}<h2>Recite and compare</h2><p class="sub">You'll see an ayah. Recite it out loud yourself, then hear ${esc(qari()[1])} and mark how you did. Ayat you need to practise come back more often.</p>
       <div class="kp"><div><b>Practised</b><span>${prac}/${keys.length}</span></div><div><b>Strong</b><span>${done}</span></div><div><b>Due</b><span>${keys.filter(k=>rc[k]&&rc[k][1]<=Date.now()).length}</span></div></div>
       <button class="btn g" id="recGo">Start practice</button></div>`
       :`<div class="card"><h2>Real recitation needed</h2><p class="sub">Recite and compare uses Sheikh Saad Al-Ghamdi's recitation, which is in Al-Fatihah and Juz ʿAmma (surahs 78 to 114) for now. Pick one of those to practise.</p></div>`;
@@ -988,8 +989,8 @@ function renderSurah(){
     h+='</div>';
     if(done>=ch.length)h+=`<p class="sub" style="text-align:center;margin-top:20px">Mashallah, you've finished every lesson in this surah. Tap any lesson to practise again.</p>`;
   } else {
-    h+=`<div class="row" style="margin-bottom:6px"><button class="btn" id="playAll" style="min-height:42px;padding:6px 14px">▶ Play surah</button><button class="btn ghost" id="togM" style="min-height:42px;padding:6px 14px">${st.mean?'Hide':'Show'} word meanings</button><a href="https://quran.com/${n}" target="_blank" rel="noopener">Listen to a qari on Quran.com</a></div>
-    <p class="note">▶ plays Sheikh Saad Al-Ghamdi's recitation. Tap a word to see its meaning.</p>
+    h+=`<div class="row" style="margin-bottom:6px"><button class="btn" id="playAll" style="min-height:42px;padding:6px 14px">▶ Play surah</button><button class="btn ghost" id="togM" style="min-height:42px;padding:6px 14px">${st.mean?'Hide':'Show'} word meanings</button><button class="btn ghost" data-qpick style="min-height:42px;padding:6px 14px">🎙️ ${esc(qari()[1])}</button></div>
+    <p class="note">▶ plays ${esc(qari()[1])}. Tap 🎙️ to change qari. Tap a word to see its meaning.</p>
     <div class="${st.mean?'':'nom'}">${(n!==1&&n!==9)?'<p class="qr" style="text-align:center;font-size:28px;margin:10px 0">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>':''}${d.ayat.map((a,i)=>`<div class="ayah" data-i="${i}"><div class="ws"><button class="pa" data-pa="${i}" aria-label="Play ayah ${i+1}">▶</button>${a[0].map(w=>`<button class="w" data-a="${esc(w[0])}" data-mn="${esc(w[1])}" data-t="${esc(w[2])}" data-k="${n}:${i+1}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}<span class="num">﴿${ARN(i+1)}﴾</span></div><div class="tr"><b>${n}:${i+1}</b> ${esc(a[1])}</div></div>`).join('')}</div>`;
   }
   h+=`<p class="note" style="margin-top:16px">Arabic: Uthmani text of the King Fahd Complex (Madinah mushaf). Word meanings: Quran.com word by word. Full translation: Saheeh International. Always check with <a href="https://quran.com/${n}" target="_blank" rel="noopener">Quran.com</a> or a teacher.</p>`;
@@ -1570,7 +1571,7 @@ function mPick(){const p=$('mPanel'),M=st.mp||{s:1,a:1};if(!p.hidden){p.hidden=t
 function mSettings(){const o=$('mset');const fz=Math.round((st.mz||1)*100);
   o.innerHTML=`<div class="msh"><button class="mic" id="msBack" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><b>Settings</b></div>
   <div class="msb">
-   <h3>Reciter</h3><div class="msrow"><span>Sheikh Saad Al-Ghamdi<small>Murattal, Hafs ʿan ʿAsim</small></span><span class="msok">✓</span></div><p class="note">Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0). Learn Arabic voice: AI voice made with tts_arabic by nipponjo, trained partly on the Arabic Speech Corpus by Nawar Halabi (CC BY 4.0), non-commercial use only.</p>
+   <h3>Reciter</h3><button class="msrow" data-qpick><span>${esc(qari()[1])}<small>Tap to choose from ${QARI.length} qaris</small></span><span class="msok">›</span></button><p class="note">Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0). Learn Arabic voice: AI voice made with tts_arabic by nipponjo, trained partly on the Arabic Speech Corpus by Nawar Halabi (CC BY 4.0), non-commercial use only.</p>
    <h3>Script</h3><div class="msrow"><span>Madani (Uthmani)<small>King Fahd Complex text</small></span><span class="msok">✓</span></div>
    <div class="msrow dim"><span>IndoPak<small>Coming soon</small></span></div>
    <h3>Display</h3>
@@ -1783,7 +1784,7 @@ function next(){
   const x=R.cur;const box=$('ex');let h='<div class="ex">';
   $('chk').textContent='Check';$('chk').className='btn g';$('chk').disabled=true;
   if(x.t==='intro'){const pc=x.k?picOf(x.k[1],x.k[2]):'';h+=`<div class="intro">${pc?x.html.replace('<p class="big',`<div class="pic" aria-hidden="true">${picHtml(pc)}</div><p class="big`):x.html}${x.speak?`<div style="margin-top:12px"><button class="btn ghost" data-say="${esc(x.speak)}"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button></div>`:''}</div>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info';if(x.speak)setTimeout(()=>R&&R.cur===x&&say(x.speak),300)}
-  else if(x.t==='read'){h+=`<div class="pill">Read and listen · ${esc(x.ref)}</div><p class="note">Read along, then play the qari.</p><button class="btn" data-ay="${esc(x.ref)}" data-txt="${esc(x.ws.map(w=>w[0]).join(' '))}" style="margin-bottom:10px;min-height:44px">▶ Play ayah${hasReal(...x.ref.split(':').map(Number))?' · Al-Ghamdi':''}</button><div class="card"><div class="ws">${x.ws.map(w=>`<button class="w" data-say="${esc(w[0])}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}</div></div><p class="tr" style="font-size:16px;color:var(--ink)">${esc(x.tr)}</p><p class="note">Saheeh International</p>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info'}
+  else if(x.t==='read'){h+=`<div class="pill">Read and listen · ${esc(x.ref)}</div><p class="note">Read along, then play the qari.</p><button class="btn" data-ay="${esc(x.ref)}" data-txt="${esc(x.ws.map(w=>w[0]).join(' '))}" style="margin-bottom:10px;min-height:44px">▶ Play ayah${hasReal(...x.ref.split(':').map(Number))?' · '+esc(qari()[1]):''}</button><div class="card"><div class="ws">${x.ws.map(w=>`<button class="w" data-say="${esc(w[0])}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}</div></div><p class="tr" style="font-size:16px;color:var(--ink)">${esc(x.tr)}</p><p class="note">Saheeh International</p>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info'}
   else if(x.t==='mcq'||x.t==='gap'){
     h+=`<p class="q">${esc(x.q)}</p>`;
     if(x.listen)h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-say="${esc(x.listen)}" style="min-width:120px;min-height:70px;font-size:26px">▶</button>${x.cant?`<div><button class="cant" data-cant="${esc(x.cant)}">Can't listen now?</button></div>`:''}</div>`;
@@ -1799,7 +1800,7 @@ function next(){
   }
   else if(x.t==='arr'){
     h+=`<p class="q">${esc(x.q)}</p>`;
-    if(x.listenAy){h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-ay="${x.listenAy}" style="min-width:120px;min-height:70px;font-size:26px">▶</button><p class="note">Sheikh Saad Al-Ghamdi · ${esc(x.ref)} · tap to hear again</p></div>`;setTimeout(()=>{const[a1,a2]=x.listenAy.split(':').map(Number);playAyah(a1,a2,'')},300)}
+    if(x.listenAy){h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-ay="${x.listenAy}" style="min-width:120px;min-height:70px;font-size:26px">▶</button><p class="note">${esc(qari()[1])} · ${esc(x.ref)} · tap to hear again</p></div>`;setTimeout(()=>{const[a1,a2]=x.listenAy.split(':').map(Number);playAyah(a1,a2,'')},300)}
     else if(x.listen){h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-say="${esc(x.listen)}" style="min-width:120px;min-height:70px;font-size:26px">▶</button><p class="note">Tap to hear it again. ${esc(x.ref)}</p>${x.cant?`<div><button class="cant" data-cant="${esc(x.cant)}">Can't listen now?</button></div>`:''}</div>`;setTimeout(()=>R&&R.cur===x&&say(x.listen),300)}
     else if(x.show)h+=`<div class="prompt">${hud(70)}<div class="say"><span class="qr">${x.pre?'… ':''}${esc(x.show.join(' '))}${x.post?' …':''}</span></div></div><p class="note">Word-by-word meanings follow the Arabic order, right to left. ${esc(x.ref)}</p>`;
     else h+=`<div class="prompt">${hud(70)}<div class="say" style="text-align:start">${esc(x.hint)}</div></div><p class="note">${esc(x.ref)}. Arabic is built right to left.</p>`;
