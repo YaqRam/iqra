@@ -108,8 +108,8 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 #rv .rvb{flex:1;overflow-y:auto;padding:8px max(4vw,14px) 20px;max-width:680px;width:100%;margin:0 auto}
 #rv .rvb *{pointer-events:none}#rv .rvb [data-ay],#rv .rvb [data-say],#rv .rvb a{pointer-events:auto}
 #rv .rvt{text-align:center;font-weight:800;color:var(--mute);margin:4px 0 10px}
-#rv .rvf{display:flex;gap:10px;padding:12px max(4vw,14px) 18px;max-width:680px;width:100%;margin:0 auto;border-top:2px solid var(--line)}
-#rv .rvf .btn{flex:1;min-height:50px}
+#rv .rvf{display:flex;gap:10px;padding:14px max(4vw,14px) calc(14px + 2*env(safe-area-inset-bottom));max-width:680px;width:100%;margin:0 auto;border-top:2px solid var(--line)}
+#rv .rvf .btn{flex:1 1 auto;min-height:50px;padding-left:10px;padding-right:10px;font-size:15px;white-space:nowrap}
 .rvfb{border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:800}.rvfb.ok{background:#22a06b22;color:var(--ok)}.rvfb.bad{background:#ff5a3c22;color:var(--coral)}
 .rcw span{border-radius:8px;padding:0 3px;transition:background .2s,color .2s}
 .rcw .ok{color:var(--ok);background:#22a06b1f}.rcw .bad{color:var(--coral);background:#ff5a3c1f;text-decoration:underline wavy}.rcw .miss{color:#e08a00;background:#ffb02e26;text-decoration:line-through}.rcw .now{box-shadow:inset 0 -3px 0 var(--gold)}
@@ -336,7 +336,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .pill{background:linear-gradient(90deg,light-dark(#fff,#1f2a5c),light-dark(#f2efe6,#161d42))}
 .pb{background:light-dark(#e9e6dd,#222a55)}.pb i{background:linear-gradient(90deg,#f2b632,#ff8a3c)}
 h2{letter-spacing:-.01em}
-.wrap,#ls>*{position:relative;z-index:1}
+.wrap,#ls>*{position:relative;z-index:1}#ls>#rv{position:absolute;z-index:3}
 .mic[hidden]{display:none}
 </style>
 </head>
@@ -1729,5 +1729,10 @@ if(/selftest/.test(location.search)){window.__iq={say,sayLetter,fsStop,mShow,mEn
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker;let had=!!sw.controller,due=0;
+// updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
+const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
+const tryIt=()=>{if(due&&calm()){due=0;location.reload()}};setInterval(tryIt,2000);
+sw.addEventListener('controllerchange',()=>{if(had)due=1;had=true;tryIt()});
+addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
