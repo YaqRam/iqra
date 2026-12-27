@@ -322,7 +322,13 @@ nav{background:var(--bg)!important}
 .card,.srow,.goal,.stk{background:var(--panel);border-color:var(--line)}
 .unit{position:relative;overflow:hidden;border-radius:14px;box-shadow:none;padding:18px 18px 20px}
 .unit::before{content:"";position:absolute;inset:0 0 0 45%;pointer-events:none;background:var(--star) right top/72px 72px;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
-.unit>*{position:relative;z-index:1}.unit b{font-weight:700;font-size:21px;letter-spacing:-.01em}.unit small{font-size:14px}
+.unit>*{position:relative;z-index:1}.unit b{font-weight:700;font-size:21px;letter-spacing:-.01em}.unit small{font-size:14px}.unit small b{display:inline;font-size:inherit}
+.pic{font-size:84px;line-height:1.25;text-align:center;animation:picIn .5s cubic-bezier(.3,1.6,.5,1) both}.pic.big1{font-size:120px;margin:4px 0 18px}.picn{font-weight:700;color:var(--lap2)}
+@keyframes picIn{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+.mgrid .opt{min-height:68px;padding-top:4px;padding-bottom:4px}.mgrid .opt[style*="36px"]{line-height:1.3;height:68px}.mgrid .opt:has(.picn){line-height:1}.opts.pics{grid-template-columns:1fr 1fr}.opts.pics .opt{font-size:58px;line-height:1.2;min-height:112px}
+.ensay{display:flex;align-items:center;gap:10px;text-align:start;color:inherit;font:inherit;font-size:20px;cursor:pointer}.ensay svg{flex:none;color:var(--lap2)}
+.cant{background:none;border:0;color:var(--mut,inherit);text-decoration:underline;min-height:44px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;opacity:.8}.cantT{font-size:26px;margin:8px 0 0;line-height:1.7}
+@media (prefers-reduced-motion:reduce){.pic{animation:none}}
 /* khatam: two squares, one turned 45 degrees */
 .nodes{gap:30px}
 .node,.node.done,.node.lock{isolation:isolate;width:58px;height:58px;border-radius:9px;background:var(--nc);box-shadow:none;font-weight:700;transition:transform .15s}
@@ -333,7 +339,7 @@ nav{background:var(--bg)!important}
 .node.cur::after{inset:-7px;border-radius:13px;border:2.500px solid var(--gold);opacity:1;animation:turn 9s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
 .bub{bottom:calc(100% + 24px);border-width:0;background:var(--gold);color:#3a2900;font-weight:600;font-size:13px;border-radius:8px}
-.nodes>div:has(.node.cur){margin-top:36px}
+.nodes>div:has(.node.cur){margin-top:44px}
 .btn{text-transform:none;letter-spacing:0;font-weight:600;border-radius:12px;box-shadow:none!important;transition:transform .12s,filter .12s}
 .btn:active{transform:scale(.97);filter:brightness(.92)}
 .btn.g{background:var(--lap2);color:#fff}.btn.r{color:#fff}.lf.ok .btn#chk{background:var(--ok);color:#fff}
@@ -608,7 +614,7 @@ async function playAyat(n,from,all){
 const MQN={'ا':'أَلِف','ل':'لَام','م':'مِيم','ر':'رَا','ص':'صَاد','ك':'كَاف','ه':'هَا','ي':'يَا','ع':'عَيْن','ط':'طَا','س':'سِين','ح':'حَا','ق':'قَاف','ن':'نُون'};
 const mqSay=t=>t.split(/\s+/).map(w=>{const b=w.replace(/[\u0653\u06E1\u0670]/g,'');return /^[المرصكهيعطسحقن]+$/.test(b)&&!/[\u064B-\u0652]/.test(w)&&b.length<=5?[...b].map(c=>MQN[c]).join(' '):w}).join(' ');
 // each word is read by a real teacher (Quran.com word-by-word recordings), never a robot voice
-let WBW=null,WBB=null;function wbwLoad(){if(!WBW)WBW=getJ('data/wbw.json').then(m=>{WBB={};for(const k in m.w){const b=bareW(k);if(!WBB[b])WBB[b]=k}return m}).catch(e=>{WBW=null;throw e});return WBW}
+let WBW=null,WBB=null;function wbwLoad(){if(!WBW)WBW=getJ('data/wbw.json').then(m=>{WBB={};for(const k in m.w){const b=bareW(k);if(!WBB[b])WBB[b]=k}WBWR=m;return m}).catch(e=>{WBW=null;throw e});return WBW}
 const wbwKey=(M,w)=>M.w[w]?w:(WBB&&WBB[bareW(w)])||null;
 let FSVO=[];function fsVoices(){try{FSVO=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang))}catch(e){}}fsVoices();try{speechSynthesis.addEventListener('voiceschanged',fsVoices)}catch(e){}
 function fsSpeak(t){try{if(!hasAr(t))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\/]/g,'، ').replace(/\.\.\./g,''));u.lang='ar-SA';if(!FSVO.length)fsVoices();const sc=v=>(/premium|enhanced|neural|natural|google/i.test(v.name)?4:0)+(/maged|majed|tarik|hamed/i.test(v.name)?2:0)+(/SA/i.test(v.lang)?1:0);const v=FSVO.slice().sort((a,b)=>sc(b)-sc(a))[0];if(v)u.voice=v;u.rate=.8;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
@@ -628,7 +634,7 @@ function fsStopW(w){const n=w.normalize('NFC');if(FKEEP.has(n)||n.replace(/[\u06
   const m=n.match(/^(.*?)([\u064B-\u0652]+)$/);if(!m||!/[\u064C-\u0650]/.test(m[2]))return w;return m[1]+(m[2].includes('\u0651')?'\u0651':'\u0652')}
 const fsStop=t=>t==='كَانَ يَا مَا كَانَ'?'كَانَ يَا مَا كَانْ':String(t).split(/([،؟?!.:\/؛]+\s*)/).map((p,i,A)=>i%2||/^\.\.\./.test(A[i+1]||'')?p:p.replace(/([^\s"«»()]+)([\s"«»()]*)$/,(x,a,b)=>fsStopW(a)+b)).join('');
 // Learn Arabic voice: every word and phrase is a ready-made clip (data/fv.json), so it sounds the same on every phone
-let FV=null;function fvLoad(){if(!FV)FV=getJ('data/fv.json').catch(e=>{FV=null;throw e});return FV}
+let FV=null;function fvLoad(){if(!FV)FV=getJ('data/fv.json').then(m=>FVR=m).catch(e=>{FV=null;throw e});return FV}
 async function fsSay(t,alt){const k=alt?t:fsStop(t);stopPlay();const tok=playTok;let c=null;try{c=(await fvLoad()).w[k]}catch(e){}if(tok!==playTok)return;
   if(!c)return fsSpeak(alt||k);try{await playRange(['fv'+c[0]+'.mp4',1,[c[1],c[2]]],1,1,tok,()=>{})}catch(e){if(tok===playTok)fsSpeak(alt||k)}}
 function warmFv(items){fvLoad().then(F=>{const n=new Set();for(const w of items){const c=F.w[fsStop(w)];if(c)n.add(c[0])}n.forEach(i=>audioUrl('audio/fv'+i+'.mp4').catch(()=>{}))}).catch(()=>{})}
@@ -1053,17 +1059,12 @@ function renderMe(){
   <h3>Daily reminder</h3><p class="sub">Get a reminder on your phone every day so you keep your streak. It's added to your phone's calendar with an alert.</p>
   <div class="row" style="align-items:center"><input id="remT" type="time" value="${st.remT||'18:00'}" style="font:800 18px Readex Pro,system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)"><button class="btn g" id="remB">⏰ Add daily reminder</button></div>
   <h3>Hearts and gems</h3><p class="sub">You get 4 hearts in every lesson and lose one for each wrong answer. Lose all 4 and you redo that lesson with 4 fresh hearts. You earn gems from lessons and chests, and spend them on streak freezes.</p>
-  <h3>Voice</h3>${arVoice?`<label class="note" for="vSel">Arabic voice on this phone</label><select class="inp" id="vSel">${VO.map(v=>`<option value="${esc(v.voiceURI)}" ${voice()===v?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>
-  <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-top:0">${[['Slow',.62],['Normal',.78],['Faster',.92]].map(r=>`<button data-rate="${r[1]}" class="${(st.rate||.78)===r[1]?'on':''}">${r[0]}</button>`).join('')}</div>
-  <button class="btn ghost" id="vTest">▶ Test: بسم الله</button><p class="note">If your phone offers an "Enhanced" or "Premium" Arabic voice, download it in your phone's speech settings. It sounds much more natural.</p>`:''}
   <h3>Starting level</h3>${levelPicker(0)}
   <h3>Settings</h3><div class="row"><button class="btn ghost" id="sfxB">Sound effects: ${st.sfx?'on':'off'}</button><button class="btn ghost" id="rst">Reset progress</button></div>
   <h3>My certificates</h3>${(st.certs||[]).length?`<div style="display:grid;gap:8px">${st.certs.map((c,i)=>`<button class="shopi" data-cert="${i}"><span class="ic">🎓</span><span><b>${esc(c.title)}</b><small>${esc(c.sub)} · ${esc(c.date)}</small></span></button>`).join('')}</div>`:'<p class="note">Finish a unit, a surah, all the phrases or the tajweed course to earn one.</p>'}
   <h3>Progress code</h3><p class="note">Save this code somewhere safe (Notes, WhatsApp to yourself). If Iqra ever starts fresh, paste it in to get everything back.</p><div class="row"><button class="btn ghost" id="pcB">Copy my progress code</button><button class="btn ghost" id="pcP">Paste a progress code</button><button class="btn ghost" id="whB">Set where I'm up to</button></div>
   <p class="note" style="margin-top:14px">All Quran audio is a real qari. Learn recitation from a teacher too.</p>`;
   $('sfxB').onclick=()=>{st.sfx=!st.sfx;save();renderMe()};
-  if($('vSel')){$('vSel').onchange=e=>{st.voice=e.target.value;save();say('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ')};$('vTest').onclick=()=>say('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ');
-    $('me').querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{st.rate=+b.dataset.rate;save();renderMe();say('بِسۡمِ ٱللَّهِ')})}
   $('pcB').onclick=async()=>{const c=progCode();try{await navigator.clipboard.writeText(c);toast('Code copied. Paste it somewhere safe.')}catch(e){showPop(`<div class="card" style="border:0"><b>Your progress code</b><p class="note">Copy all of this:</p><textarea style="width:100%;min-height:120px" readonly>${c}</textarea><button class="btn ghost full" id="pcX" style="margin-top:10px">Close</button></div>`);$('pcX').onclick=hidePop}};
   $('whB').onclick=startPick;$('pcP').onclick=()=>openWhere(0);
   $('remB').onclick=()=>addReminder($('remT').value||'18:00');
@@ -1085,7 +1086,7 @@ async function startArabic(i){
   if(L.k==='let'){
     const it=L.it;const names=LET.map(x=>x[1]);
     it.forEach((li,j)=>{const[l,nmn,snd]=LET[li];const nc=NC.includes(l);
-      ex.push({t:'intro',speak:l,html:`<div class="pill">New letter</div><p class="big ar">${l}</p><h2>${nmn}</h2><p class="sub">Sounds like ${esc(snd)}</p><div class="forms">${[[l,'Alone'],[nc?l:l+'ـ','Start'],['ـ'+l+(nc?'':'ـ'),'Middle'],['ـ'+l,'End']].map(f=>`<div>${f[0]}<small>${f[1]}</small></div>`).join('')}</div>${nc?'<p class="note">This letter never joins to the letter after it.</p>':''}`});
+      ex.push({t:'intro',k:[l,nmn,'l'],speak:l,html:`<div class="pill">New letter</div><p class="big ar">${l}</p><h2>${nmn}</h2><p class="sub">Sounds like ${esc(snd)}</p><div class="forms">${[[l,'Alone'],[nc?l:l+'ـ','Start'],['ـ'+l+(nc?'':'ـ'),'Middle'],['ـ'+l,'End']].map(f=>`<div>${f[0]}<small>${f[1]}</small></div>`).join('')}</div>${nc?'<p class="note">This letter never joins to the letter after it.</p>':''}`});
       if(j%2===1){const a=it[j-1];
         ex.push({t:'mcq',q:'What is this letter called?',show:LET[a][0],showAr:1,speak:LET[a][0],ans:LET[a][1],opts:shuf([LET[a][1],...shuf(names.filter(x=>x!==LET[a][1])).slice(0,3)])});
         ex.push({t:'mcq',q:`Which one is ${LET[li][1]}?`,ans:l,optAr:1,opts:shuf([l,...shuf(LET.filter(x=>x[0]!==l)).slice(0,3).map(x=>x[0])])});}
@@ -1094,7 +1095,7 @@ async function startArabic(i){
     const prev=it[0]>0?[it[0]-1]:[];ex.push({t:'match',pairs:[...it,...prev].map(x=>[LET[x][0],LET[x][1]])});
     ex.push({t:'mcq',q:`Which one is ${LET[it[2]][1]}?`,ans:LET[it[2]][0],optAr:1,opts:shuf(it.map(x=>LET[x][0]))});
   } else if(L.k==='har'){
-    L.it.forEach(hi=>{const h=HAR[hi];ex.push({t:'intro',speak:h[0],html:`<div class="pill">New mark</div><p class="big ar">${h[0]}</p><h2>${h[1]}</h2><p class="sub">${esc(h[3])} Say it: "${h[2]}"</p><p class="ar" style="font-size:40px">${['م','ك','ن'].map(x=>x+h[0].slice(1)).join(' ')}</p>`})});
+    L.it.forEach(hi=>{const h=HAR[hi];ex.push({t:'intro',k:[h[0],h[2],'h'],speak:h[0],html:`<div class="pill">New mark</div><p class="big ar">${h[0]}</p><h2>${h[1]}</h2><p class="sub">${esc(h[3])} Say it: "${h[2]}"</p><p class="ar" style="font-size:40px">${['م','ك','ن'].map(x=>x+h[0].slice(1)).join(' ')}</p>`})});
     L.it.forEach(hi=>{const h=HAR[hi];ex.push({t:'mcq',q:`How do you say ${h[0]}?`,show:h[0],showAr:1,speak:h[0],ans:h[2],opts:shuf(L.it.map(x=>HAR[x][2]))})});
     L.it.forEach(hi=>{const h=HAR[hi],l=pick(['م','س','ل','ك','د']);const opts=L.it.map(x=>l+HAR[x][0].slice(1));ex.push({t:'mcq',q:`Which one says "${h[2].replace(/b/g,l==='م'?'m':l==='س'?'s':l==='ل'?'l':l==='ك'?'k':'d')}"?`,ans:l+h[0].slice(1),optAr:1,opts:shuf(opts)})});
     ex.push({t:'match',pairs:L.it.map(x=>[HAR[x][0],HAR[x][1]])});
@@ -1104,7 +1105,7 @@ async function startArabic(i){
     try{for(const vi of it)ay[vi]=await ayahFor(VOC[vi][2])}catch(e){}
     const intro=vi=>{const v=VOC[vi],a=ay[vi];let sn='';
       sn=`<p class="note" style="margin-top:10px">From ayah <a href="https://quran.com/${v[2].replace(':','/')}" target="_blank" rel="noopener">${esc(v[2])}</a></p>`;
-      return{t:'intro',speak:v[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(v[0])}</p><h2>${esc(v[1])}</h2><p class="sub">Appears ${v[3]} times in the Quran in exactly this form</p>${sn}`}};
+      return{t:'intro',k:[v[0],v[1],'w'],speak:v[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(v[0])}</p><h2>${esc(v[1])}</h2><p class="sub">Appears ${v[3]} times in the Quran in exactly this form</p>${sn}`}};
     const mq=vi=>({t:'mcq',q:'What does this word mean?',show:VOC[vi][0],showQr:1,speak:VOC[vi][0],ans:VOC[vi][1],opts:vOpts(vi,3,0)});
     const mr=vi=>({t:'mcq',q:`Which word means "${VOC[vi][1]}"?`,ans:VOC[vi][0],optQr:1,opts:vOpts(vi,3,1)});
     const ls=vi=>false?{t:'mcq',q:'Listen. Which word do you hear?',listen:VOC[vi][0],ans:VOC[vi][0],optQr:1,opts:shuf([VOC[vi][0],...shuf(it.filter(x=>x!==vi)).slice(0,3).map(x=>VOC[x][0])])}:mr(vi);
@@ -1142,7 +1143,7 @@ const qvItems=i=>i===0?QVPRE.map(([a,m])=>({w:[a,m],n:0,ref:''})):QV.slice((i-1)
 const qvCov=i=>{if(i<=1)return 0;const k=Math.min((i-1)*6,QV.length);return k?QV[k-1][5]:0};
 async function startQV(i){showLesson('<div class="load">Getting your lesson ready…</div>');
   const it=qvItems(i),ex=[],pool=QV.map(q=>qvClean(q[1]));
-  const intro=x=>({t:'intro',speak:i?x.w[0]:'',html:`<div class="pill">${i?'New word':'Little letter'}</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(x.w[0])}</p><h2>${esc(x.w[1])}</h2>${i?`<p class="note">Appears <b>${x.n}</b> times in the Quran · e.g. ${esc(x.ref)}</p>`:'<p class="note">This little letter is joined onto the front of words, e.g. وَٱللَّهُ = and Allah.</p>'}`});
+  const intro=x=>({t:'intro',k:[x.w[0],x.w[1],i?'w':'x'],speak:i?x.w[0]:'',html:`<div class="pill">${i?'New word':'Little letter'}</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(x.w[0])}</p><h2>${esc(x.w[1])}</h2>${i?`<p class="note">Appears <b>${x.n}</b> times in the Quran · e.g. ${esc(x.ref)}</p>`:'<p class="note">This little letter is joined onto the front of words, e.g. وَٱللَّهُ = and Allah.</p>'}`});
   const mq=x=>({t:'mcq',q:i?'What does this word mean?':'What does this little letter mean?',show:x.w[0],showQr:1,speak:i?x.w[0]:'',ans:x.w[1],opts:shuf([x.w[1],...shuf((i?pool:QVPRE.map(p=>p[1])).filter(m=>nm(m)!==nm(x.w[1]))).slice(0,3)])});
   const mr=x=>{const o=i?QV.filter(q=>nm(qvClean(q[1]))!==nm(x.w[1])&&q[0]!==x.w[0]).map(q=>q[0]):QVPRE.map(p=>p[0]).filter(a=>a!==x.w[0]);return{t:'mcq',q:`Which ${i?'word':'letter'} means "${x.w[1]}"?`,ans:x.w[0],optQr:1,opts:shuf([x.w[0],...shuf(o).slice(0,3)])}};
   it.forEach((x,j)=>{ex.push(intro(x));if(j%2===1){ex.push(mq(it[j-1]),mr(x))}});if(it.length%2)ex.push(mq(it[it.length-1]));
@@ -1163,12 +1164,12 @@ const hasAr=t=>/[\u0600-\u06FF]/.test(t);
 function fsTaught(upTo){fsMove();const L=FSL(),o=[];for(let k=0;k<upTo&&k<L.length;k++){const x=L[k];if(x.items)o.push(...x.items);else o.push(...(FS[x.ui].nw||[]))}return o}
 function startFS(i){const L=FSL(),cur=L[i];if(!cur)return;showLesson('<div class="load">Getting your lesson ready…</div>');
   const known=fsTaught(i),U=FS[cur.ui],ex=[],learn=[];warmFv(cur.items?cur.items.map(w=>w[0]):U.d.map(d=>d[1]));
-  const intro=w=>({t:'intro',html:`<div class="pill">${w[0].includes(' ')?'New phrase':'New word'}</div><p class="big qr" style="font-size:clamp(40px,12vw,68px);line-height:1.8;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2><p class="sub">Say it: ${esc(w[2])}</p>${w[3]?`<p class="note" style="margin:14px 0 0">Word by word (tap to hear)</p>${fsBreak(w[3])}`:''}`,speak:w[0]});
+  const intro=w=>({t:'intro',k:[w[0],w[1],'f'],html:`<div class="pill">${w[0].includes(' ')?'New phrase':'New word'}</div><p class="big qr" style="font-size:clamp(40px,12vw,68px);line-height:1.8;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2><p class="sub">Say it: ${esc(w[2])}</p>${w[3]?`<p class="note" style="margin:14px 0 0">Word by word (tap to hear)</p>${fsBreak(w[3])}`:''}`,speak:w[0]});
   const enPool=a=>[...new Set([...known,...a].map(x=>x[1]))];
   const mq=(w,a)=>({t:'mcq',q:w[0].includes(' ')?'What does this mean?':'What does this word mean?',show:w[0],showQr:1,speak:w[0],ans:w[1],opts:shuf([w[1],...shuf(enPool(a).filter(m=>m!==w[1])).slice(0,3)])});
   const mr=(w,a)=>({t:'mcq',q:`How do you say "${w[1]}"?`,ans:w[0],optQr:1,opts:shuf([w[0],...shuf([...new Set([...known,...a].filter(x=>x[0]!==w[0]&&x[1]!==w[1]).map(x=>x[0]))]).slice(0,3)])});
   const build=(ar,en,a)=>{const ws=ar.replace(/[،؟.!:]/g,' ').split(/\s+/).filter(Boolean);if(ws.length<2||ws.length>8)return null;const pool=[...new Set([...known,...a].flatMap(x=>x[0].replace(/[،؟.!:]/g,' ').split(/\s+/)).filter(w=>w&&!ws.includes(w)&&!/[\/.]/.test(w)))];
-    return{t:'arr',q:'Build this in Arabic',hint:en,ans:ws,tiles:shuf([...ws,...shuf(pool).slice(0,2)]),ar:1}};
+    return{t:'arr',q:'Build this in Arabic',say:ar,hint:en,ans:ws,tiles:shuf([...ws,...shuf(pool).slice(0,2)]),ar:1}};
   // a word is checked straight away; a phrase only comes after its words, and is then built from them
   const teach=(items,a)=>{items.forEach(w=>{ex.push(intro(w));learn.push('f|'+w[0]+'|'+w[1]);const b=w[3]&&!/[\/.]{2,}|\//.test(w[0])?build(w[0],w[1],a):null;ex.push(b||mq(w,a))})};
   if(cur.items){const it=cur.items;teach(it,it);
@@ -1184,7 +1185,7 @@ function startFS(i){const L=FSL(),cur=L[i];if(!cur)return;showLesson('<div class
   run(ex,{kind:'fs',i,learn})}
 function jumpFS(to){const ks=fsTaught(to);if(ks.length<4)return toast('Nothing to test before this lesson');
   jumpRun([()=>{const w=pick(ks);return{t:'mcq',q:'What does this mean?',show:w[0],showQr:1,ans:w[1],opts:shuf([w[1],...shuf([...new Set(ks.map(x=>x[1]).filter(m=>m!==w[1]))]).slice(0,3)])}},
-    ()=>{const w=pick(ks);return{t:'mcq',q:`How do you say "${w[1]}"?`,ans:w[0],optQr:1,opts:shuf([w[0],...shuf(ks.map(x=>x[0]).filter(x=>x!==w[0])).slice(0,3)])}}],{area:'fs',to,i:to,learn:ks.map(w=>'w|'+w[0]+'|'+w[1])})}
+    ()=>{const w=pick(ks);return{t:'mcq',q:`How do you say "${w[1]}"?`,ans:w[0],optQr:1,opts:shuf([w[0],...shuf(ks.map(x=>x[0]).filter(x=>x!==w[0])).slice(0,3)])}}],{area:'fs',to,i:to,learn:ks.map(w=>'f|'+w[0]+'|'+w[1])})}
 function renderFusha(){const el=$('fpath');if(!el)return;fsMove();if(!FS.length){el.innerHTML='<div class="load">Loading…</div>';return}let h='';h+=pickBanner();{fsMemFix();const n=recapDue('fs'),tot=Object.keys(st.mem||{}).filter(k=>inArea(k,'fs')).length;if(tot>=3)h+=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:#2b5cb8"><span><b>Recap quiz</b><div class="note">${n?`${n} thing${n>1?'s':''} due to review so you don't forget`:'Quick revision of the Arabic you\'ve learnt'}</div></span><button class="btn" data-fsrecap style="min-height:44px;padding:6px 14px;background:#2b5cb8">${n?'Review':'Practise'}</button></div>`}
       {const fc='#2b5cb8',un4=st.a<9&&!(st.dev||PICK),fs=st.fs||0,L=FSL();let lastU=-1;
         h+=`<div class="unit" style="background:${fc}"><small>Speak &amp; read Fusha</small><b>Arabic for real life</b><small>${un4?'Unlocks after the vowel marks':'Talk to people in Arabic countries and read Arabic books'}</small></div>`;
@@ -1217,7 +1218,7 @@ async function startQuran(n,ci){
   const nw=[],seenB=new Set();lw.forEach(x=>{const b=bareW(x.w[0]);if(!known.has(b)&&!seenB.has(b)){seenB.add(b);nw.push(x)}});
   const mOpts=w=>shuf([w[1],...shuf(pool.filter(p=>nm(p[1])!==nm(w[1]))).slice(0,3).map(p=>p[1])]);
   const wOpts=w=>shuf([w[0],...shuf(apool.filter(p=>p[0]!==w[0]&&nm(p[1])!==nm(w[1]))).slice(0,3).map(p=>p[0])]);
-  const intro=x=>({t:'intro',speak:x.w[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(x.w[0])}</p><h2>${esc(x.w[1])}</h2>${x.w[2]?`<p class="sub">Say it: ${esc(x.w[2])}</p>`:''}<p class="note">From ayah ${x.ref}</p>`});
+  const intro=x=>({t:'intro',k:[x.w[0],x.w[1],'w'],speak:x.w[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(x.w[0])}</p><h2>${esc(x.w[1])}</h2>${x.w[2]?`<p class="sub">Say it: ${esc(x.w[2])}</p>`:''}<p class="note">From ayah ${x.ref}</p>`});
   const mq=x=>({t:'mcq',q:'What does this word mean?',show:x.w[0],showQr:1,speak:x.w[0],ans:x.w[1],opts:mOpts(x.w)});
   const mr=x=>({t:'mcq',q:`Which word means "${x.w[1]}"?`,ans:x.w[0],optQr:1,opts:wOpts(x.w)});
   const ex=[];
@@ -1323,7 +1324,7 @@ async function startPhrase(i){
   const win=(k,full)=>{const a=ay[k];if(!a)return null;const ws=a[0],s0=PH[k][4],L=PH[k][5],A=full?0:Math.max(0,s0-3),B=full?ws.length:Math.min(ws.length,s0+L+3);return{ws,s0,L,A,B,pre:A>0,post:B<ws.length}};
   const intro=k=>{const P=PH[k],w=win(k,1);const[n,a]=P[3].split(':').map(Number);let sn='';
     sn=(w?wbw(w.ws.slice(w.s0,w.s0+w.L)):'')+`<p class="note" style="margin-top:10px">From ayah <a href="https://quran.com/${n}/${a}" target="_blank" rel="noopener">${P[3]}</a></p>`;
-    return{t:'intro',phk:k,speak:P[0],html:`<div class="pill">New phrase</div><p class="big qr" style="font-size:clamp(40px,11vw,60px);line-height:1.9;margin-bottom:4px">${esc(P[0])}</p><h2>${esc(P[1])}</h2><p class="sub">Appears ${P[2]} times in the Quran</p>${sn}`}};
+    return{t:'intro',k:[P[0],P[1],'p'],phk:k,speak:P[0],html:`<div class="pill">New phrase</div><p class="big qr" style="font-size:clamp(40px,11vw,60px);line-height:1.9;margin-bottom:4px">${esc(P[0])}</p><h2>${esc(P[1])}</h2><p class="sub">Appears ${P[2]} times in the Quran</p>${sn}`}};
   const mq=k=>({t:'mcq',q:'What does this phrase mean?',show:PH[k][0],showQr:1,speak:PH[k][0],ans:PH[k][1],opts:shuf([PH[k][1],...shuf(others(k)).slice(0,3).map(x=>x[1])])});
   const mr=k=>({t:'mcq',q:`Which phrase means "${PH[k][1]}"?`,ans:PH[k][0],optQr:1,opts:shuf([PH[k][0],...shuf(others(k)).slice(0,3).map(x=>x[0])])});
   const ar=k=>{const ws=PH[k][0].split(' '),dis=shuf(others(k).flatMap(x=>x[0].split(' ')).filter(x=>!ws.includes(x))).slice(0,2);return{t:'arr',q:'Build this phrase',hint:PH[k][1],ref:PH[k][3],ans:ws,tiles:shuf([...ws,...dis]),ar:1}};
@@ -1338,7 +1339,7 @@ async function startPhrase(i){
     try{for(let j=0;j<i*6&&j<PH.length;j++){const[n2,a2]=PH[j][3].split(':').map(Number);const A2=(await surah(n2)).ayat[a2-1][0];A2.slice(PH[j][4],PH[j][4]+PH[j][5]).forEach(w=>known.add(key(w)))}}catch(e){}
     const pw=k=>{const w=win(k,1);return w?w.ws.slice(w.s0,w.s0+w.L):[]};
     const allW=idx.flatMap(pw);
-    const wIntro=(w,k)=>({t:'intro',speak:w[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2>${w[2]?`<p class="sub">Say it: ${esc(w[2])}</p>`:''}<p class="note">Part of ${esc(PH[k][0])}</p>`});
+    const wIntro=(w,k)=>({t:'intro',k:[w[0],w[1],'w'],speak:w[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2>${w[2]?`<p class="sub">Say it: ${esc(w[2])}</p>`:''}<p class="note">Part of ${esc(PH[k][0])}</p>`});
     const wMq=w=>{const o=[...new Set(allW.map(x=>x[1]).filter(m=>nm(m)!==nm(w[1])))];const extra=shuf(PH.map(x=>x[1]).filter(m=>nm(m)!==nm(w[1])&&!o.includes(m)));return{t:'mcq',q:'What does this word mean?',show:w[0],showQr:1,speak:w[0],ans:w[1],opts:shuf([w[1],...shuf(o).concat(extra).slice(0,3)])}};
     const out=[];for(const x of ex){if(x.phk!==undefined){const nw=pw(x.phk).filter(w=>!known.has(key(w)));nw.forEach(w=>{known.add(key(w));out.push(wIntro(w,x.phk))});nw.forEach(w=>out.push(wMq(w)))}out.push(x)}
     ex.length=0;ex.push(...out)}
@@ -1614,18 +1615,90 @@ $('mv').addEventListener('click',e=>{const M=st.mp||{s:1,a:1};const id=(e.target
   const ay=e.target.closest('#mv .ayah');if(ay){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));ay.classList.add('sel');st.mp={s:+ay.dataset.su,a:+ay.dataset.i+1};save();mTitle();return}
 });
 
+// ---------- DRILLS: every new word is tested straight after it's taught, then again a different way ----------
+// a drill is [arabic, meaning, kind]: f Fusha, w Quran word, x joined-on letter, p Quran phrase, l letter, h vowel mark
+const PICS={};('water:💧 bread:🍞 tea:🍵 coffee:☕ meat:🥩 chicken:🍗 book:📖 house:🏠 mosque:🕌 hotel:🏨 airport:🛫 toilet / bathroom:🚽 right:➡️ left:⬅️ car:🚗 bill:🧾 hungry:😋 thirsty:🥤 table:🪑 '
++'one:1 two:2 three:3 four:4 five:5 six:6 seven:7 eight:8 nine:9 ten:10 twenty:20 thirty:30 forty:40 fifty:50 sixty:60 seventy:70 eighty:80 ninety:90 one hundred:100 two hundred:200 one thousand:1000 '
++'ticket:🎫 plane:✈️ bag:🧳 key:🔑 night:🌙 doctor:👨‍⚕️ hospital:🏥 pharmacy:⚕️ medicine:💊 hand:✋ leg / foot:🦵 eye:👁️ tooth:🦷 ambulance:🚑 hot:🥵 cold:🥶 sun:☀️ rain:🌧️ wind:💨 sky:🌤️ earth / ground:🌍 sea:🌊 mountain:⛰️ tree:🌳 moon:🌕 '
++'white:⬜ black:⬛ red:🟥 green:🟩 blue:🟦 yellow:🟨 train:🚆 happy:😄 sad:😢 tired:🥱 angry:😡 scared:😨 idea:💡 boy:👦 girl:👧 grandfather:👴 grandmother:👵 makkah:🕋 shop:🏪 ball:⚽ foot:🦶 '
++'shirt:👕 trousers:👖 shoes:👟 hat:🧢 coat:🧥 hijab:🧕 glasses:👓 watch / hour:⌚ ring:💍 door:🚪 window:🪟 garden:🏡 bed:🛏️ chair:🪑 lamp:💡 engineer:👷 mechanic:🧑‍🔧 police officer:👮 cook / chef:🧑‍🍳 farmer:🧑‍🌾 lawyer:🧑‍⚖️ teacher:🧑‍🏫 '
++'school:🏫 pen:🖊️ notebook:📓 question:❓ phone:📱 message / letter:✉️ internet:🌐 charger:🔌 signal / network:📶 battery:🔋 sound / voice:🔊 card:💳 bus:🚌 station:🚉 bicycle:🚲 map:🗺️ '
++'rice:🍚 fish:🐟 salad:🥗 fruit:🍎 juice:🧃 milk:🥛 salt:🧂 gift:🎁 new moon:🌒 money:💵 wallet:👛 britain:🇬🇧 breakfast:🍳 '
++'earth:🌍 rivers:🏞️ ship:⛵ bird:🐦 stars:⭐ fruits:🍇 date-palms:🌴 eyes:👀 ears:👂 feet:🦶 bones:🦴 houses:🏠 hearts:❤️ stones:🪨 gates:🚪 way:🛤️ path:🛤️ city:🏙️').match(/[a-z][a-z \/-]*:\S+/g).forEach(p=>{const i=p.indexOf(':');PICS[p.slice(0,i).trim()]=p.slice(i+1)});
+delete PICS.table;delete PICS.hungry;delete PICS.thirsty;delete PICS.pharmacy;
+// Quran words only ever get pictures of nature and everyday objects
+const WPIC=new Set('water,book,sun,moon,night,sea,mountain,tree,wind,earth,rivers,ship,bird,stars,fruits,date-palms,eyes,ears,feet,bones,meat,houses,house,hearts,stones,gates,way,path,city,two,three,seven'.split(','));
+// pictures too alike to sit next to each other as choices
+const PLIKE=['📖📓','🏠🏡🏪🏫🏨🏥🏙️','🛫✈️','🦵🦶','👁️👀👓','🌙🌕🌒','👷🧑‍🔧🧑‍🏫🧑‍⚖️🧑‍🍳🧑‍🌾👮👨‍⚕️','🚆🚉🚌','☀️🌤️','🌊💧🏞️🥛🧃','📶🌐','🎫💳🧾','🍵☕','🍎🍇','🌳🌴','⌚💍'];
+const picKey=m=>nm(String(m).replace(/\([^)]*\)/g,'')).replace(/\s+/g,' ').replace(/^(a|an|the) /,'').replace(/[.!?]/g,'').trim();
+const picOf=(m,kd)=>{const k=picKey(m);return kd==='f'?PICS[k]||'':kd==='w'&&WPIC.has(k)?PICS[k]||'':''};
+const picClash=(a,b)=>a===b||PLIKE.some(g=>g.includes(a)&&g.includes(b));
+const picHtml=p=>/^\d+$/.test(p)?`<span class="picn">${p}</span>`:p;
+let WBWR=null,FVR=null;
+const canHear=(a,kd)=>kd==='x'?false:kd==='w'?!!(WBWR&&wbwKey(WBWR,a)):kd==='p'?PH.some(p=>p[0]===a):!!(FVR&&(FVR.w[kd==='l'?'#'+a:fsStop(a)])||(FSVO.length&&kd==='f'));
+// letters that sound close, so a listening question never asks you to split hairs
+const LLIKE=['تطد','سصث','حهخ','ذزظضد','كق','اعء','غخر'];
+const mParts=m=>nm(m).split(/\s*[\/,]\s*/).filter(Boolean);
+function dOthers(k,near,far,n,extra){const[a,m,kd]=k,out=[],sp=a.includes(' '),mine=new Set(mParts(m)),bare=x=>kd==='l'||kd==='h'?x:bareW(x);
+  const ok=x=>x&&x[0]&&x[1]&&bare(x[0])!==bare(a)&&!mParts(x[1]).some(p=>mine.has(p))&&!out.some(o=>bare(o[0])===bare(x[0])||nm(o[1])===nm(x[1]))&&(!extra||extra(x,out));
+  const take=(L,c)=>{for(const x of L){if(out.length>=c)return;if(ok(x))out.push(x)}};
+  const same=L=>shuf(L.filter(x=>x[0].includes(' ')===sp));
+  take(same(near),Math.min(n,2));take(same(far),n);take(same(near),n);take(shuf(far),n);take(shuf(near),n);return out}
+function dPool(kd){if(kd==='l')return LET;if(kd==='h')return HAR.map(h=>[h[0],h[2]]);if(kd==='p')return PH;if(kd==='x')return QVPRE;
+  if(kd==='f')return fsTaught(Math.max(st.fs||0,8)).concat((FS[0]||{L:[]}).L.flat());return VOC.concat(QV.map(q=>[q[0],qvClean(q[1])]))}
+// makes one question about a word, never the same type as the last one and not one this word has already had
+function drillQ(D){const[a,m,kd]=D.k,sp=a.includes(' '),far=D.far||dPool(kd),near=(D.near||[]).filter(x=>x[0]!==a),pic=picOf(m,kd),hear=canHear(a,kd),qr=kd==='l'||kd==='h'?{showAr:1}:{showQr:1},oq=kd==='l'||kd==='h'?{optAr:1}:{optQr:1};
+  const wd=kd==='l'?'letter':sp?'phrase':'word',sk=kd==='x'?'':a,oth=(n,f)=>dOthers(D.k,near,far,n,f);
+  const ens=()=>shuf([m,...oth(3).map(x=>x[1])]),ars=f=>shuf([a,...oth(3,f).map(x=>x[0])]);
+  const pics=()=>{const o=dOthers(D.k,near,far.concat(kd==='f'?FS.flatMap(u=>u.L.flat()):[]),3,(x,out)=>{const p=picOf(x[1],kd);return p&&!picClash(p,pic)&&/^\d/.test(p)===/^\d/.test(pic)&&!out.some(y=>picClash(picOf(y[1],kd),p))});return o.length<2?null:shuf([pic,...o.map(x=>picOf(x[1],kd))])};
+  const far2=(x,out)=>kd!=='l'||!LLIKE.some(g=>g.includes(a)&&g.includes(x[0])||out.some(y=>g.includes(y[0])&&g.includes(x[0])));
+  const G={
+    arEn:()=>({q:kd==='l'?'What is this letter called?':kd==='h'?'How do you say this?':`What does this ${wd} mean?`,show:a,...qr,speak:sk,ans:m,opts:ens()}),
+    enAr:()=>({q:kd==='l'?`Tap the letter ${m}`:kd==='h'?`Which one says "${m}"?`:kd==='f'?`How do you say "${m}"?`:`Which ${kd==='x'?'letter':wd} means "${m}"?`,ans:a,...oq,opts:ars()}),
+    tf:()=>{const y=Math.random()<.5,o=oth(1)[0];if(!o)return null;const s=y?m:o[1];return{q:kd==='l'?`Is this letter called ${s}?`:kd==='h'?`Do you say this "${s}"?`:`Does this mean "${s}"?`,show:a,...qr,speak:sk,ans:y?'Yes':'No',opts:['Yes','No']}}};
+  if(kd!=='l'&&kd!=='h')G.sayEn=()=>({q:'Listen to the English, tap the Arabic',en:m,ans:a,...oq,opts:ars()});
+  if(hear){G.hearAr=()=>({q:`Tap the ${kd==='h'?'sound':wd} you hear`,listen:a,cant:m,mute:1,ans:a,...oq,opts:ars(far2)});
+    if(kd!=='l'&&kd!=='h')G.hearEn=()=>({q:'Listen. What does it mean?',listen:a,cant:a,ans:m,opts:ens()});
+    const ws=a.replace(/[،؟.!:]/g,' ').split(/\s+/).filter(Boolean);if(sp&&ws.length>1&&ws.length<6&&!/[\/]|\.\./.test(a))G.hearB=()=>{const ex=[...new Set(oth(3).flatMap(x=>x[0].replace(/[،؟.!:]/g,' ').split(/\s+/)))].filter(w=>w&&!/[\/.]/.test(w)&&!ws.some(z=>bareW(z)===bareW(w)));return{t:'arr',q:'Tap the words you hear, in order',say:a,listen:a,cant:m,mute:1,ref:'',ans:ws,tiles:shuf([...ws,...shuf(ex).slice(0,2)]),ar:1}}}
+  if(pic){G.picAr=()=>({q:'What is this in Arabic?',pic,ans:a,...oq,opts:ars(x=>{const p=picOf(x[1],kd);return!p||!picClash(p,pic)})});
+    G.arPic=()=>{const o=pics();return o&&{q:'Tap the right picture',show:a,...qr,speak:sk,ans:pic,optPic:1,opts:o}};
+    if(hear)G.hearPic=()=>{const o=pics();return o&&{q:'Listen and tap the right picture',listen:a,cant:a,ans:pic,optPic:1,opts:o}}}
+  D.used=D.used||[];const last=(R&&R.dt)||[];let ts=shuf(Object.keys(G));
+  const cost=t=>(D.used.includes(t)?4:0)+(last[0]===t?6:last[1]===t?2:0)-(/pic/i.test(t)&&!D.used.some(u=>/pic/i.test(u))?1:0);ts.sort((x,y)=>cost(x)-cost(y));
+  for(const t of ts){const x=G[t]();if(!x)continue;D.used.push(t);if(R)R.dt=[t,...last].slice(0,2);if(x.pic&&!x.q)continue;
+    return Object.assign({t:'mcq'},x,{q:(D.rk?'Recap · ':'')+x.q,src:D,dty:t,rk:D.rk,tell:`${a} ${kd==='l'||kd==='h'?'is':'means'} ${m}`})}}
+// takes a lesson and puts a question straight after each new thing, a second one a bit later, and a mixed round at the end
+function drill(ex,kind){const ks=ex.filter(x=>x.k).map(x=>x.k);if(!ks.length)return;
+  const isK=x=>x.t==='mcq'&&!x.rk&&!x.showHtml&&!x.long&&ks.some(k=>(x.show===k[0]&&(x.ans===k[1]))||(x.ans===k[0]&&(x.optQr||x.optAr)&&/^(Which (word|letter|phrase|one)|How do you say)/.test(x.q)));
+  const src=ex.filter(x=>!isK(x)),out=[],D=new Map();const mk=k=>{if(!D.has(k))D.set(k,{t:'dq',k,near:ks,used:[]});const d=D.get(k);return{t:'dq',k,near:ks,used:d.used}};
+  let wait=[];const seen=[];
+  src.forEach((x,i)=>{
+    if(!x.k){const pv=src[i-1];while(wait.length&&kind!=='t'&&!(x.t==='arr'&&pv&&pv.k)){out.push(mk(wait.shift()))}
+      if(x.t==='match'&&x.pairs.every(p=>ks.some(k=>k[0]===p[0])))x.mk=x.pairs.map(p=>ks.find(k=>k[0]===p[0]));out.push(x);return}
+    out.push(x);seen.push(x.k);const nx=src[i+1];
+    if(nx&&nx.t==='arr'&&nx.ar&&nx.ans.length>1&&bareW(nx.ans.join(' '))===bareW(x.k[0].replace(/[،؟.!:]/g,' ').split(/\s+/).filter(Boolean).join(' ')))return;
+    out.push(mk(x.k));if(wait.length>=1)out.push(mk(wait.shift()));else if(!/[ ]/.test(x.k[0])||kind==='ph')wait.push(x.k)});
+  if(kind!=='t')while(wait.length)out.push(mk(wait.shift()));
+  const n=kind==='fs'?(ex.some(x=>x.long)?0:Math.min(4,ks.length)):kind==='q'?2:kind==='t'?0:kind==='ph'?3:4;
+  let at=kind==='q'?out.findIndex(x=>x.t==='match')+1:out.findIndex(x=>x.end);if(at<=0)at=out.length;
+  const f=shuf(ks).slice(0,n).map(mk);if(at>0&&out[at-1].t==='dq'&&f.length>1&&f[0].k===out[at-1].k)f.push(f.shift());out.splice(at,0,...f);
+  ex.length=0;ex.push(...out)}
+// matching can be words to meanings, words to pictures, or sounds to meanings
+function matchKind(x){if(!x.mk||x.mv)return;x.mv=1;const p=[];x.mk.forEach((k,i)=>{const e=picOf(k[1],k[2]);if(e&&!p.some(q=>picClash(q[1],e)))p.push([k[0],e])});
+  if(p.length>=3){x.pairs=p;x.pic=1}else if(x.mk.length>2&&Math.random()<.6&&x.mk.every(k=>canHear(k[0],k[2])))x.aud=1}
+function sayEn(t){stopPlay();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\s*\/\s*/g,', or ').replace(/[()\[\]]/g,' '));u.lang='en-GB';const v=speechSynthesis.getVoices().filter(v=>/^en[-_]GB/i.test(v.lang)).sort((a,b)=>/premium|enhanced|natural|google/i.test(b.name)-/premium|enhanced|natural|google/i.test(a.name))[0];if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 // ---------- LESSON RUNNER ----------
 let R;
 function lessonPop(){if($('rv')&&!$('rv').hidden){rvClose();navPush('lesson',lessonPop);return}
   if(R&&!R.ended&&R.pos>0&&R.state!=='fin'&&!R.bq){R.bq=1;toast('Go back again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>{if(R)R.bq=0},2500);navPush('lesson',lessonPop);return}
   closeLesson(1);R=null}
-function showLesson(h){stopPlay();warmClips();warmWbw();if(!$('ls').classList.contains('on')){navPush('lesson',lessonPop);setTimeout(fxStart,150)}$('lPrev').hidden=true;rvClose();$('ls').classList.add('on');$('ex').innerHTML=h;$('lBar').style.width='0%';$('lHt').textContent=st.hearts;$('lf').className='lf';$('chk').disabled=true;document.body.style.overflow='hidden'}
+function showLesson(h){stopPlay();warmClips();warmWbw();fvLoad().catch(()=>{});if(!$('ls').classList.contains('on')){navPush('lesson',lessonPop);setTimeout(fxStart,150)}$('lPrev').hidden=true;rvClose();$('ls').classList.add('on');$('ex').innerHTML=h;$('lBar').style.width='0%';$('lHt').textContent=st.hearts;$('lf').className='lf';$('chk').disabled=true;document.body.style.overflow='hidden'}
 function closeLesson(fromPop){finStop();if(!fromPop)navDrop('lesson');rvClose();$('lPrev').hidden=true;$('ls').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
 $('lX').onclick=()=>{if(R&&!R.ended&&R.pos>0&&!$('lX').dataset.c){$('lX').dataset.c=1;toast('Tap ✕ again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>delete $('lX').dataset.c,2500);return}closeLesson();R=null};
 const bareW=t=>String(t).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2\u0640]/g,'').replace(/ٱ/g,'ا');
 function knownBare(){const k=new Set();for(const x of Object.keys(st.mem||{})){if(x.startsWith('w|'))k.add(bareW(x.split('|')[1]));else if(x.startsWith('v:')&&VOC[+x.slice(2)])k.add(bareW(VOC[+x.slice(2)][0]))}return k}
 // one new word card + its check, used everywhere before words get joined
-const wordIntro=(w,from)=>({t:'intro',speak:w[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2>${w[2]?`<p class="sub">Say it: ${esc(w[2])}</p>`:''}${from?`<p class="note">${from}</p>`:''}`});
+const wordIntro=(w,from)=>({t:'intro',k:[w[0],w[1],'w'],speak:w[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2>${w[2]?`<p class="sub">Say it: ${esc(w[2])}</p>`:''}${from?`<p class="note">${from}</p>`:''}`});
 const wordCheck=w=>({t:'mcq',q:'What does this word mean?',show:w[0],showQr:1,speak:w[0],ans:w[1],opts:shuf([w[1],...shuf(VOC.map(v=>v[1]).filter(m=>nm(m)!==nm(w[1]))).slice(0,3)])});
 // ---------- RECAP: old things come back so you don't forget ----------
 const MINT=[0,1,3,7,14,30];
@@ -1638,6 +1711,8 @@ function memBackfill(){if(st.mem||!LESS.length||!PH.length)return;st.mem={};cons
   memAdd(k)}
 function recapQ(k){
   const tag='Recap · ';
+  {const e=k[0]==='v'?VOC[+k.slice(2)]:k[0]==='l'?LET[+k.slice(2)]:k[0]==='p'?PH[+k.slice(2)]:/^[fw]\|/.test(k)?k.split('|').slice(1):null,kd=k[0]==='v'?'w':k[0];
+    if(e&&e[0]&&e[1]){const near=kd==='f'||kd==='w'?Object.keys(st.mem||{}).filter(x=>x.startsWith(kd+'|')).map(x=>x.split('|').slice(1)):[];return{t:'dq',rk:k,k:[e[0],e[1],kd],near,used:[]}}}
   if(k.startsWith('v:')){const i=+k.slice(2);if(!VOC[i])return null;return{t:'mcq',rk:k,q:tag+'What does this word mean?',show:VOC[i][0],showQr:1,ans:VOC[i][1],opts:vOpts(i,3,0)}}
   if(k.startsWith('p:')){const i=+k.slice(2),P=PH[i];if(!P)return null;return{t:'mcq',rk:k,q:tag+'What does this phrase mean?',show:P[0],showQr:1,ans:P[1],opts:shuf([P[1],...shuf(PH.filter(x=>x!==P)).slice(0,3).map(x=>x[1])])}}
   if(k.startsWith('l:')){const i=+k.slice(2),Lt=LET[i];if(!Lt)return null;return{t:'mcq',rk:k,q:tag+'What is this letter called?',show:Lt[0],showAr:1,ans:Lt[1],opts:shuf([Lt[1],...shuf(LET.filter(x=>x!==Lt)).slice(0,3).map(x=>x[1])])}}
@@ -1655,13 +1730,14 @@ function recapPick(n,skip,area){fsMemFix();const m=st.mem||{},now=Date.now(),sk=
   const out=[];for(const k of [...due,...rest]){if(out.length>=n)break;const q=recapQ(k);if(q)out.push(q)}return out}
 const recapDue=area=>{fsMemFix();const m=st.mem||{},now=Date.now();return Object.keys(m).filter(k=>inArea(k,area)&&m[k][1]<=now).length};
 // older saves stored Fusha words with the Quran ones: move them to their own course
-function fsMemFix(){if(!FS.length||!st.mem||st.fsmem)return;const F=new Set(FS.flatMap(u=>[...u.L.flat(),...(u.nw||[])]).map(x=>x[0]+'|'+x[1]));for(const k of Object.keys(st.mem)){if(k.startsWith('w|')&&F.has(k.slice(2))){st.mem['f|'+k.slice(2)]=st.mem[k];delete st.mem[k]}}st.fsmem=1;save()}
+function fsMemFix(){if(!FS.length||!st.mem||st.fsmem===2)return;const F=new Set(FS.flatMap(u=>[...u.L.flat(),...(u.nw||[])]).map(x=>x[0]+'|'+x[1]));for(const k of Object.keys(st.mem)){if(k.startsWith('w|')&&F.has(k.slice(2))){st.mem['f|'+k.slice(2)]=st.mem[k];delete st.mem[k]}}st.fsmem=2;save()}
 function startRecap(area){memBackfill();const q=recapPick(10,[],area);if(q.length<3)return toast('Finish a few lessons first, then come back to recap');showLesson('');run(q,{kind:'rev',i:0,area:area||''})}
 function run(ex,meta){
   memBackfill();
+  if(!['jump','rec','rev'].includes(meta.kind))drill(ex,meta.kind);
   // mix 3 recap questions from earlier lessons into every normal lesson
   if(['a','q','t','ph','qv','fs'].includes(meta.kind)){const rq=recapPick(3,meta.learn,meta.kind==='fs'?'fs':'');if(rq.length){const endAt=ex.findIndex(x=>x.end);const L=endAt<0?ex.length:endAt;
-    const spots=[Math.floor(L*.35),Math.floor(L*.65),L].slice(0,rq.length).reverse();rq.slice().reverse().forEach((q,j)=>ex.splice(Math.max(1,spots[j]),0,q))}}
+    const spots=[Math.floor(L*.35),Math.floor(L*.65),L].slice(0,rq.length).reverse();rq.slice().reverse().forEach((q,j)=>{let at=Math.max(1,spots[j]);while(ex[at-1]&&ex[at-1].k&&ex[at-1].t==='intro'&&at<ex.length)at++;ex.splice(at,0,q)})}}
   refill();
   st.hearts=HMAX;
   {const seen=new Set();for(const x of ex){const r=x.listenAy||x.ref||(x.n&&x.a?x.n+':'+x.a:'');if(r&&/^\d+:\d+$/.test(r)&&!seen.has(r)){seen.add(r);const[s1,a1]=r.split(':').map(Number);prefetch(s1,a1)}}}
@@ -1675,26 +1751,28 @@ function next(){
   $('lf').className='lf';$('lX').dataset.c='';$('chk').style.display='';
   $('lBar').style.width=(R.pos/R.total*100)+'%';
   if(!R.q.length)return finish();
-  R.cur=R.q.shift();R.sel=null;R.state='ask';
+  R.cur=R.q.shift();if(R.cur.t==='dq')R.cur=drillQ(R.cur);if(R.cur.t==='match')matchKind(R.cur);R.sel=null;R.state='ask';
   const x=R.cur;const box=$('ex');let h='<div class="ex">';
   $('chk').textContent='Check';$('chk').className='btn g';$('chk').disabled=true;
-  if(x.t==='intro'){h+=`<div class="intro">${x.html}${x.speak?`<div style="margin-top:12px"><button class="btn ghost" data-say="${esc(x.speak)}"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button></div>`:''}</div>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info';if(x.speak)setTimeout(()=>say(x.speak),300)}
+  if(x.t==='intro'){const pc=x.k?picOf(x.k[1],x.k[2]):'';h+=`<div class="intro">${pc?x.html.replace('<p class="big',`<div class="pic" aria-hidden="true">${picHtml(pc)}</div><p class="big`):x.html}${x.speak?`<div style="margin-top:12px"><button class="btn ghost" data-say="${esc(x.speak)}"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button></div>`:''}</div>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info';if(x.speak)setTimeout(()=>R&&R.cur===x&&say(x.speak),300)}
   else if(x.t==='read'){h+=`<div class="pill">Read and listen · ${esc(x.ref)}</div><p class="note">Read along, then play the qari.</p><button class="btn" data-ay="${esc(x.ref)}" data-txt="${esc(x.ws.map(w=>w[0]).join(' '))}" style="margin-bottom:10px;min-height:44px">▶ Play ayah${hasReal(...x.ref.split(':').map(Number))?' · Al-Ghamdi':''}</button><div class="card"><div class="ws">${x.ws.map(w=>`<button class="w" data-say="${esc(w[0])}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}</div></div><p class="tr" style="font-size:16px;color:var(--ink)">${esc(x.tr)}</p><p class="note">Saheeh International</p>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info'}
   else if(x.t==='mcq'||x.t==='gap'){
     h+=`<p class="q">${esc(x.q)}</p>`;
-    if(x.listen)h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-say="${esc(x.listen)}" style="min-width:120px;min-height:70px;font-size:26px">▶</button></div>`;
+    if(x.listen)h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-say="${esc(x.listen)}" style="min-width:120px;min-height:70px;font-size:26px">▶</button>${x.cant?`<div><button class="cant" data-cant="${esc(x.cant)}">Can't listen now?</button></div>`:''}</div>`;
+    if(x.en)h+=`<div class="prompt">${hud(70)}<button class="say ensay" data-en="${esc(x.en)}"><svg width="24" height="24" aria-hidden="true"><use href="#ispk"/></svg><span>${esc(x.en)}</span></button></div>`;
+    if(x.pic)h+=`<div class="pic big1">${picHtml(x.pic)}</div>`;
     if(x.show)h+=`<div class="prompt">${hud(70)}<div class="say ${x.showAr?'ar':''}" data-say="${esc(x.speak||'')}">${x.showQr?`<span class="qr">${esc(x.show)}</span>`:esc(x.show)}</div></div>`;
     if(x.showHtml)h+=`<div class="prompt">${hud(70)}<div class="say" style="font-size:32px;line-height:2" data-say="${esc(x.speak||'')}">${x.showHtml}</div></div>`;
     if(x.ayah)h+=`<div class="card" style="margin-bottom:14px"><div class="qr" style="font-size:26px;line-height:2">${esc(x.ayah)}</div>${x.wm?`<div class="note" style="margin-top:4px">Word by word: ${esc(x.wm)}</div><div class="note" style="font-size:12px">Translations word the meaning a bit more smoothly, so pick the closest.</div>`:''}<div class="note">${esc(x.ref)}</div></div>`;
     if(x.t==='gap')h+=`<div class="card gapbox qr" style="margin-bottom:8px">${x.pre?'… ':''}${x.words.map((w,i)=>i===x.gi?'<span class="blank" id="gb">&nbsp;</span>':esc(w)).join(' ')}${x.post?' …':''}</div><p class="note">${esc(x.mean)} · ${esc(x.ref)}</p>`;
     const ar=x.optAr||x.optQr||x.t==='gap';
-    h+=`<div class="opts" style="${x.long?'':'grid-template-columns:repeat(auto-fit,minmax(min(100%,'+(ar?'120px':'200px')+'),1fr))'}">${x.opts.map((o,i)=>`<button class="opt ${x.optAr?'ar':''}" data-o="${i}" style="${x.long?'text-align:start;font-weight:700':''}">${x.optQr||x.t==='gap'?`<span class="qr">${esc(o)}</span>`:esc(o)}</button>`).join('')}</div>`;
-    if(x.listen)setTimeout(()=>say(x.listen),300);else if(x.speak)setTimeout(()=>say(x.speak),300);
+    h+=x.optPic?`<div class="opts pics">${x.opts.map((o,i)=>`<button class="opt" data-o="${i}">${picHtml(o)}</button>`).join('')}</div>`:`<div class="opts" style="${x.long?'':'grid-template-columns:repeat(auto-fit,minmax(min(100%,'+(ar?'120px':'200px')+'),1fr))'}">${x.opts.map((o,i)=>`<button class="opt ${x.optAr?'ar':''}" data-o="${i}" style="${x.long?'text-align:start;font-weight:700':''}">${x.optQr||x.t==='gap'?`<span class="qr">${esc(o)}</span>`:esc(o)}</button>`).join('')}</div>`;
+    if(x.en)setTimeout(()=>R&&R.cur===x&&sayEn(x.en),300);else if(x.listen)setTimeout(()=>R&&R.cur===x&&say(x.listen),300);else if(x.speak)setTimeout(()=>R&&R.cur===x&&say(x.speak),300);
   }
   else if(x.t==='arr'){
     h+=`<p class="q">${esc(x.q)}</p>`;
     if(x.listenAy){h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-ay="${x.listenAy}" style="min-width:120px;min-height:70px;font-size:26px">▶</button><p class="note">Sheikh Saad Al-Ghamdi · ${esc(x.ref)} · tap to hear again</p></div>`;setTimeout(()=>{const[a1,a2]=x.listenAy.split(':').map(Number);playAyah(a1,a2,'')},300)}
-    else if(x.listen){h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-say="${esc(x.listen)}" style="min-width:120px;min-height:70px;font-size:26px">▶</button><p class="note">Tap to hear it again. ${esc(x.ref)}</p></div>`;setTimeout(()=>say(x.listen),300)}
+    else if(x.listen){h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-say="${esc(x.listen)}" style="min-width:120px;min-height:70px;font-size:26px">▶</button><p class="note">Tap to hear it again. ${esc(x.ref)}</p>${x.cant?`<div><button class="cant" data-cant="${esc(x.cant)}">Can't listen now?</button></div>`:''}</div>`;setTimeout(()=>R&&R.cur===x&&say(x.listen),300)}
     else if(x.show)h+=`<div class="prompt">${hud(70)}<div class="say"><span class="qr">${x.pre?'… ':''}${esc(x.show.join(' '))}${x.post?' …':''}</span></div></div><p class="note">Word-by-word meanings follow the Arabic order, right to left. ${esc(x.ref)}</p>`;
     else h+=`<div class="prompt">${hud(70)}<div class="say" style="text-align:start">${esc(x.hint)}</div></div><p class="note">${esc(x.ref)}. Arabic is built right to left.</p>`;
     R.picked=[];
@@ -1707,9 +1785,9 @@ function next(){
     $('chk').style.display='none';R.state='rec';
   }
   else if(x.t==='match'){
-    h+=`<p class="q">Tap the matching pairs</p>`;
+    h+=`<p class="q">${x.pic?'Match the words to the pictures':x.aud?'Tap a sound, then its meaning':'Tap the matching pairs'}</p>`;
     const L=shuf(x.pairs.map((p,i)=>i)),Rr=shuf(x.pairs.map((p,i)=>i));R.mleft=x.pairs.length;R.mpick=null;
-    h+=`<div class="mgrid"><div>${L.map(i=>`<button class="opt ${x.qr?'':'ar'}" data-ma="${i}">${x.qr?`<span class="qr">${esc(x.pairs[i][0])}</span>`:esc(x.pairs[i][0])}</button>`).join('')}</div><div>${Rr.map(i=>`<button class="opt" data-mb="${i}">${esc(x.pairs[i][1])}</button>`).join('')}</div></div>`;
+    h+=`<div class="mgrid"><div>${L.map(i=>`<button class="opt ${x.qr?'':'ar'}" data-ma="${i}">${x.qr?x.aud?'<svg width="28" height="28" aria-label="Play sound"><use href="#ispk"/></svg>':`<span class="qr">${esc(x.pairs[i][0])}</span>`:esc(x.pairs[i][0])}</button>`).join('')}</div><div>${Rr.map(i=>`<button class="opt" data-mb="${i}" ${x.pic?'style="font-size:36px"':''}>${x.pic?picHtml(x.pairs[i][1]):esc(x.pairs[i][1])}</button>`).join('')}</div></div>`;
     R.state='match';$('chk').disabled=true;
   }
   box.innerHTML=h+'</div>';box.scrollTop=0;
@@ -1717,6 +1795,8 @@ function next(){
 $('ex').onclick=e=>{
   const ay=e.target.closest('[data-ay]');if(ay){const[an,aa]=ay.dataset.ay.split(':').map(Number);if(ay.dataset.w)playClip(an,aa,ay.dataset.w);else playAyah(an,aa,ay.dataset.txt||'');return}
   const sy=e.target.closest('[data-say]');if(sy&&sy.dataset.say)say(sy.dataset.say);
+  const en=e.target.closest('[data-en]');if(en)sayEn(en.dataset.en);
+  const cn=e.target.closest('[data-cant]');if(cn){const d=document.createElement('p');d.className=/[\u0600-\u06FF]/.test(cn.dataset.cant)?'qr cantT':'cantT';d.textContent=cn.dataset.cant;cn.replaceWith(d);return}
   if(!R||R.state==='done')return;const x=R.cur;
   if(R.state==='rec'){
     if(e.target.closest('#recM'))return recCheck(x);
@@ -1727,10 +1807,10 @@ $('ex').onclick=e=>{
     return}
   const o=e.target.closest('[data-o]');
   if(o&&R.state==='ask'){tsfx('tap');document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));o.classList.add('sel');R.sel=x.opts[+o.dataset.o];$('chk').disabled=false;
-    if(x.t==='gap')$('gb').textContent=R.sel;if(x.optAr||x.optQr||x.t==='gap')say(R.sel);return}
+    if(x.t==='gap')$('gb').textContent=R.sel;if((x.optAr||x.optQr||x.t==='gap')&&!x.mute)say(R.sel);return}
   const t=e.target.closest('[data-ti]');
   if(t&&R.state==='ask'){const i=+t.dataset.ti;
-    if(t.parentElement.id==='bank'){if(t.classList.contains('ph'))return;tsfx('pop');R.picked.push(i);t.classList.add('ph');const c=document.createElement('button');c.className='tile '+(x.ar?'qr':'');c.dataset.ti=i;c.textContent=x.tiles[i];$('ans').appendChild(c);if(x.ar)say(x.tiles[i])}
+    if(t.parentElement.id==='bank'){if(t.classList.contains('ph'))return;tsfx('pop');R.picked.push(i);t.classList.add('ph');const c=document.createElement('button');c.className='tile '+(x.ar?'qr':'');c.dataset.ti=i;c.textContent=x.tiles[i];$('ans').appendChild(c);if(x.ar&&!x.mute)say(x.tiles[i])}
     else{tsfx('unpop');R.picked.splice(R.picked.indexOf(i),1);t.remove();$('bank').querySelector(`[data-ti="${i}"]`).classList.remove('ph')}
     $('chk').disabled=!R.picked.length;return}
   const ma=e.target.closest('[data-ma],[data-mb]');
@@ -1740,7 +1820,7 @@ $('ex').onclick=e=>{
     if(!R.mpick||R.mpick.side===side){document.querySelectorAll('.mgrid .sel').forEach(b=>b.classList.remove('sel'));ma.classList.add('sel');R.mpick={side,id,el:ma};return}
     const other=R.mpick;R.mpick=null;
     const pa=side==='a'?x.pairs[id]:x.pairs[other.id],pb=side==='b'?x.pairs[id]:x.pairs[other.id];
-    if(other.id===id||nm(pa[1])===nm(pb[1])){[ma,other.el].forEach(b=>{b.classList.remove('sel');b.classList.add('good')});sfx(1);setTimeout(()=>[ma,other.el].forEach(b=>b.classList.add('gone')),300);
+    if(other.id===id||(!x.pic&&nm(pa[1])===nm(pb[1]))){if(x.aud){const L0=side==='a'?ma:other.el;L0.innerHTML=x.qr?`<span class="qr">${esc(pa[0])}</span>`:esc(pa[0])}[ma,other.el].forEach(b=>{b.classList.remove('sel');b.classList.add('good')});sfx(1);setTimeout(()=>[ma,other.el].forEach(b=>b.classList.add('gone')),300);
       if(--R.mleft===0){R.answered++;R.pos++;feedback(true)}}
     else{[ma,other.el].forEach(b=>{b.classList.remove('sel');b.classList.add('bad')});sfx(0);R.matchMiss=1;setTimeout(()=>[ma,other.el].forEach(b=>b.classList.remove('bad')),500)}
   }
@@ -1748,7 +1828,7 @@ $('ex').onclick=e=>{
 const PRAISE=['Excellent!','Mashallah!','Nice one!','Spot on!','Brilliant!','Keep going!','Great work!'];
 function feedback(ok,ansText){
   R.state='done';const lf=$('lf');lf.className='lf '+(ok?'ok':'bad');
-  $('fbT').textContent=ok?pick(PRAISE):'Not quite';$('fbS').textContent=(ok?'':'Correct answer: '+ansText)+(R.cur&&R.cur.full?(ok?'':' · ')+'Whole ayah: '+R.cur.full:'');
+  $('fbT').textContent=ok?pick(PRAISE):'Not quite';$('fbS').textContent=R.cur&&R.cur.tell?R.cur.tell:(ok?'':'Correct answer: '+ansText)+(R.cur&&R.cur.full?(ok?'':' · ')+'Whole ayah: '+R.cur.full:'');
   lf.querySelector('.hud').classList.toggle('happy',ok);
   $('chk').textContent='Continue';$('chk').className='btn '+(ok?'g':'r');$('chk').disabled=false;
   $('lBar').style.width=(R.pos/R.total*100)+'%';
@@ -1767,8 +1847,8 @@ $('chk').onclick=()=>{
   if(x.t==='arr'){const got=R.picked.map(i=>x.tiles[i]);ok=got.length===x.ans.length&&got.every((g,i)=>g===x.ans[i]);ans=x.ans.join(x.ar?' ':' · ')}
   else{ok=R.sel===x.ans;ans=x.ans;document.querySelectorAll('.opt').forEach(b=>{const v=x.opts[+b.dataset.o];if(v===x.ans)b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('bad')})}
   R.answered++;sfx(ok);if(x.rk)memMark(x.rk,ok);
-  if(ok){R.pos++;if(x.t==='arr'&&x.ar&&!x.listenAy)say(x.ans.join(' '),x.ref)}
-  else{R.wrong++;if(R.jump){R.pos++;if(R.wrong>Math.floor(R.total*.25))R.q=[]}else{const j=x.end?-1:R.q.findIndex(y=>y.end);if(j<0)R.q.push(x);else R.q.splice(j,0,x)}if(!R.practice){setTimeout(()=>tsfx('thud'),450);st.hearts--;if(st.hearts<5&&st.hearts===4)st.heartT=Date.now();$('lHt').textContent=st.hearts;bar()}}
+  if(ok){R.pos++;if(x.t==='arr'&&x.ar&&!x.listenAy)say(x.say||x.ans.join(' '),x.ref)}
+  else{R.wrong++;if(R.jump){R.pos++;if(R.wrong>Math.floor(R.total*.25))R.q=[]}else{const j=x.end?-1:R.q.findIndex(y=>y.end);const y=x.src||x;if(j<0)R.q.push(y);else R.q.splice(j,0,y)}if(!R.practice){setTimeout(()=>tsfx('thud'),450);st.hearts--;if(st.hearts<5&&st.hearts===4)st.heartT=Date.now();$('lHt').textContent=st.hearts;bar()}}
   feedback(ok,ans);
 };
 function outOfHearts(){
@@ -1785,7 +1865,7 @@ $('lPrev').onclick=()=>{if(!R||!R.hist)return;rvShow($('rv').hidden?R.hist.lengt
 $('rv').onclick=e=>{const id=(e.target.closest('button')||{}).id;
   if(id==='rvP')return rvShow(R.rvi-1);if(id==='rvN')return rvShow(R.rvi+1);if(id==='rvC'){stopPlay();return rvClose()}
   const ay=e.target.closest('[data-ay]');if(ay){const[an,aa]=ay.dataset.ay.split(':').map(Number);if(ay.dataset.w)playClip(an,aa,ay.dataset.w);else playAyah(an,aa);return}
-  const sy=e.target.closest('[data-say]');if(sy&&sy.dataset.say)say(sy.dataset.say)};
+  const sy=e.target.closest('[data-say]');if(sy&&sy.dataset.say)say(sy.dataset.say);const en=e.target.closest('[data-en]');if(en)sayEn(en.dataset.en)};
 function finish(){
   $('lPrev').hidden=true;rvClose();
   R.state='ended';R.ended=true;const m=R.meta;
