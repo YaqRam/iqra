@@ -337,6 +337,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .pb{background:light-dark(#e9e6dd,#222a55)}.pb i{background:linear-gradient(90deg,#f2b632,#ff8a3c)}
 h2{letter-spacing:-.01em}
 .wrap,#ls>*{position:relative;z-index:1}#ls>#rv{position:absolute;z-index:3}
+/* fast double taps must not zoom the page; the mushaf handles its own pinch */
+*,*::before,*::after{touch-action:manipulation}.mpage,.mpage *{touch-action:pan-y}textarea{font-size:16px}
 .mic[hidden]{display:none}
 </style>
 </head>
