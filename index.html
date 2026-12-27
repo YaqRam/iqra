@@ -640,7 +640,9 @@ async function say(t,ref){t=String(t||'').trim();if(!t)return;if(fsOn())return f
   stopPlay();const tok=playTok;for(const c of clips){if(tok!==playTok)return;try{await playRange([M.f[c[0]]+'.mp4',1,[c[1],c[2]]],1,1,tok,()=>{})}catch(e){return}}}
 function warmWbw(){wbwLoad().then(M=>{if(M.f.length===1)audioUrl('audio/'+M.f[0]+'.mp4')}).catch(()=>{})}
 // Funny cartoon sounds, made in code to copy real-world noises (no instruments, no tunes)
-let ac,OUT,OUTG;function out(){if(!OUT){const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=6;c.attack.value=.002;c.release.value=.12;const g=ac.createGain();g.gain.value=1.9;c.connect(g).connect(ac.destination);OUT=c;OUTG=g}return OUT}
+let ac,OUT,OUTG;function out(){if(!OUT){const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=6;c.attack.value=.002;c.release.value=.12;const g=ac.createGain();g.gain.value=1.9;// limiter, then a soft ceiling: as loud as it can be without crackling
+  const l=ac.createDynamicsCompressor(),h=ac.createGain(),w=ac.createWaveShaper(),k=new Float32Array(2049);l.threshold.value=-10;l.knee.value=4;l.ratio.value=20;l.attack.value=.001;l.release.value=.09;h.gain.value=.2;for(let i=0;i<2049;i++)k[i]=.96*Math.tanh((i/1024-1)*10);w.curve=k;
+  c.connect(g).connect(l).connect(h).connect(w).connect(ac.destination);OUT=c;OUTG=g}return OUT}
 function nbuf(d){const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*d),ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;return b}
 function env(g,t,d,v){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d)}
 function noise(t,d,fr,v,to,type,q){const n=ac.createBufferSource();n.buffer=nbuf(d);const f=ac.createBiquadFilter(),g=ac.createGain();f.type=type||'lowpass';if(q)f.Q.value=q;f.frequency.setValueAtTime(fr,t);if(to)f.frequency.exponentialRampToValueAtTime(to,t+d);env(g,t,d,v);n.connect(f).connect(g).connect(out());n.start(t);n.stop(t+d)}
@@ -679,11 +681,11 @@ function tsfx(k){if(!st.sfx)return;try{ac=ac||new AudioContext();if(ac.state==='
 const pickFx=a=>a[Math.floor(Math.random()*a.length)];
 // play named noises (never on top of the qari)
 // same as fx but turned right up
-function fxLoud(list,d=1.6){if(!st.sfx)return;try{ac=ac||new AudioContext();out();const t=ac.currentTime;OUTG.gain.cancelScheduledValues(t);OUTG.gain.setValueAtTime(4,t);OUTG.gain.setValueAtTime(4,t+d);OUTG.gain.linearRampToValueAtTime(1.9,t+d+.2)}catch(e){}fx(list)}
+function fxLoud(list,d=1.6,v=4){if(!st.sfx)return;try{ac=ac||new AudioContext();out();const t=ac.currentTime;OUTG.gain.cancelScheduledValues(t);OUTG.gain.setValueAtTime(v,t);OUTG.gain.setValueAtTime(v,t+d);OUTG.gain.linearRampToValueAtTime(1.9,t+d+.2)}catch(e){}fx(list)}
 function fx(list){if(!st.sfx)return;try{if(AU&&!AU.paused)return;ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.01;for(const[k,d,a]of list)FX[k](t+(d||0),a)}catch(e){}}
 const fxStart=()=>fx([[pick(['patter','boink','squeak','slurp'])]]);
 // the end of a lesson: every noise lands on a movement in .fin (bird lands .57s, tiles slam from 1.15s, fireworks from 1.9s)
-const fxWin=perfect=>{stopPlay();fxLoud([['whoosh'],['boom',.55],['quack',.8],['slam',1.2],['slam',1.5],['slam',1.8],['slam',2.1],['rocket',1.9],['crowd',2.45],['applause',2.45,3],['squeak',3],['quack',3.5],...(perfect?[['rocket',2.9],['boom',3.5],['boink',4.1],['crowd',4],['rocket',3.9]]:[])],perfect?6.5:5)};
+const fxWin=perfect=>{stopPlay();fxLoud([['whoosh'],['boom',.55],['quack',.8],['slam',1.2],['slam',1.5],['slam',1.8],['slam',2.1],['rocket',1.9],['crowd',2.45],['applause',2.45,3],['squeak',3],['quack',3.5],...(perfect?[['rocket',2.9],['boom',3.5],['boink',4.1],['crowd',4],['rocket',3.9]]:[])],perfect?6.5:5,2.2)};
 // leaving early cuts the noise off instead of letting it run into the next screen
 function fxHush(){if(!OUT||!ac)return;const g=OUTG,c=OUT;OUT=OUTG=null;try{g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(0,ac.currentTime,.04)}catch(e){}setTimeout(()=>{try{c.disconnect();g.disconnect()}catch(e){}},400)}
 const fxFail=()=>fx([['crickets'],['deflate',.95]]);
