@@ -542,7 +542,7 @@ function fsSpeak(t){try{if(!hasAr(t))return;speechSynthesis.cancel();const u=new
 const LNAME={'ا':'أَلِف','ب':'باء','ت':'تاء','ث':'ثاء','ج':'جيم','ح':'حاء','خ':'خاء','د':'دال','ذ':'ذال','ر':'راء','ز':'زاي','س':'سين','ش':'شين','ص':'صاد','ض':'ضاد','ط':'طاء','ظ':'ظاء','ع':'عين','غ':'غين','ف':'فاء','ق':'قاف','ك':'كاف','ل':'لام','م':'ميم','ن':'نون','ه':'هاء','و':'واو','ي':'ياء','ء':'هَمْزَة'};
 // letters and short sounds (بَ بِ بُ) have no qari recording, so the phone's Arabic voice says them
 const isLetterBit=t=>{const b=String(t).replace(/[\u064B-\u0652\u0670\u0640ـ\s]/g,'');return b.length>0&&b.length<=2};
-function sayLetter(t){t=String(t).trim();const b=t.replace(/[\u0640ـ]/g,'');fsSpeak(LNAME[b]||t)}
+function sayLetter(t){t=String(t).trim();const b=t.replace(/[\u0640ـ]/g,'');fsSay('#'+b,LNAME[b]||t)}
 const fsOn=()=>typeof R!=='undefined'&&R&&R.meta&&(R.meta.kind==='fs'||R.meta.area==='fs');
 // Fusha is said the way you stop on a word: آسِفٌ is "aasif", not "aasifun". Spelling on screen keeps its full endings.
 // These keep their last vowel because it carries the meaning (anta/anti, dhahabtu/dhahabta) or the word always joins on to the next one
@@ -554,9 +554,15 @@ function fsStopW(w){const n=w.normalize('NFC');if(FKEEP.has(n)||n.replace(/[\u06
   if(/\u064B[اى]?$|\u064B\u0651?$/.test(n))return w; // shukran, ghadan, jiddan
   const m=n.match(/^(.*?)([\u064B-\u0652]+)$/);if(!m||!/[\u064C-\u0650]/.test(m[2]))return w;return m[1]+(m[2].includes('\u0651')?'\u0651':'\u0652')}
 const fsStop=t=>t==='كَانَ يَا مَا كَانَ'?'كَانَ يَا مَا كَانْ':String(t).split(/([،؟?!.:\/؛]+\s*)/).map((p,i,A)=>i%2||/^\.\.\./.test(A[i+1]||'')?p:p.replace(/([^\s"«»()]+)([\s"«»()]*)$/,(x,a,b)=>fsStopW(a)+b)).join('');
-async function say(t){t=String(t||'').trim();if(!t)return;if(fsOn())return fsSpeak(fsStop(t));const ws=t.split(/\s+/);
+// Learn Arabic voice: every word and phrase is a ready-made clip (data/fv.json), so it sounds the same on every phone
+let FV=null;function fvLoad(){if(!FV)FV=getJ('data/fv.json').catch(e=>{FV=null;throw e});return FV}
+async function fsSay(t,alt){const k=alt?t:fsStop(t);stopPlay();const tok=playTok;let c=null;try{c=(await fvLoad()).w[k]}catch(e){}if(tok!==playTok)return;
+  if(!c)return fsSpeak(alt||k);try{await playRange(['fv'+c[0]+'.mp4',1,[c[1],c[2]]],1,1,tok,()=>{})}catch(e){if(tok===playTok)fsSpeak(alt||k)}}
+function warmFv(items){fvLoad().then(F=>{const n=new Set();for(const w of items){const c=F.w[fsStop(w)];if(c)n.add(c[0])}n.forEach(i=>audioUrl('audio/fv'+i+'.mp4').catch(()=>{}))}).catch(()=>{})}
+// ref = the ayah it comes from: joined Quran words are only ever recited by a real qari, never the AI voice
+async function say(t,ref){t=String(t||'').trim();if(!t)return;if(fsOn())return fsSay(t);const ws=t.split(/\s+/);
   // more than one word: words join with tajweed (idgham, wasl...), so use the qari reading them together, never stitched single words
-  if(ws.length>1){const P=PH.find(p=>p[0]===t);if(P){const[n,a]=P[3].split(':').map(Number);return playClip(n,a,P[4]+'-'+(P[4]+P[5]-1))}return fsSpeak(t)}
+  if(ws.length>1){const P=PH.find(p=>p[0]===t);if(P){const[n,a]=P[3].split(':').map(Number);return playClip(n,a,P[4]+'-'+(P[4]+P[5]-1))}const q=/^(\d+):(\d+)$/.exec(ref||'');if(q)return playAyah(+q[1],+q[2]);return fsSpeak(t)}
   if(ws.length===1&&isLetterBit(t)&&!/[\u064B-\u0652]/.test(t)){return sayLetter(t)}
   let M;try{M=await wbwLoad()}catch(e){return}
   const clips=ws.map(w=>{const k=wbwKey(M,w);return k?M.w[k]:null}).filter(Boolean);if(!clips.length){if(isLetterBit(t))sayLetter(t);else fsSpeak(t);return}
@@ -1054,7 +1060,7 @@ const FSL=()=>{const o=[];FS.forEach((u,ui)=>{u.L.forEach((l,li)=>o.push({ui,li,
 const hasAr=t=>/[\u0600-\u06FF]/.test(t);
 function fsTaught(upTo){const L=FSL(),o=[];for(let k=0;k<upTo&&k<L.length;k++){const x=L[k];if(x.items)o.push(...x.items);else o.push(...(FS[x.ui].nw||[]))}return o}
 function startFS(i){const L=FSL(),cur=L[i];if(!cur)return;showLesson('<div class="load">Getting your lesson ready…</div>');
-  const known=fsTaught(i),U=FS[cur.ui],ex=[],learn=[];
+  const known=fsTaught(i),U=FS[cur.ui],ex=[],learn=[];warmFv(cur.items?cur.items.map(w=>w[0]):U.d.map(d=>d[1]));
   const intro=w=>({t:'intro',html:`<div class="pill">${w[0].includes(' ')?'New phrase':'New word'}</div><p class="big qr" style="font-size:clamp(40px,12vw,68px);line-height:1.8;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2><p class="sub">Say it: ${esc(w[2])}</p>`,speak:w[0]});
   const enPool=a=>[...new Set([...known,...a].map(x=>x[1]))];
   const mq=(w,a)=>({t:'mcq',q:w[0].includes(' ')?'What does this mean?':'What does this word mean?',show:w[0],showQr:1,speak:w[0],ans:w[1],opts:shuf([w[1],...shuf(enPool(a).filter(m=>m!==w[1])).slice(0,3)])});
@@ -1433,7 +1439,7 @@ function mPick(){const p=$('mPanel'),M=st.mp||{s:1,a:1};if(!p.hidden){p.hidden=t
 function mSettings(){const o=$('mset');const fz=Math.round((st.mz||1)*100);
   o.innerHTML=`<div class="msh"><button class="mic" id="msBack" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><b>Settings</b></div>
   <div class="msb">
-   <h3>Reciter</h3><div class="msrow"><span>Sheikh Saad Al-Ghamdi<small>Murattal, Hafs ʿan ʿAsim</small></span><span class="msok">✓</span></div><p class="note">Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0).</p>
+   <h3>Reciter</h3><div class="msrow"><span>Sheikh Saad Al-Ghamdi<small>Murattal, Hafs ʿan ʿAsim</small></span><span class="msok">✓</span></div><p class="note">Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0). Learn Arabic voice: AI voice made with tts_arabic by nipponjo, trained partly on the Arabic Speech Corpus by Nawar Halabi (CC BY 4.0), non-commercial use only.</p>
    <h3>Script</h3><div class="msrow"><span>Madani (Uthmani)<small>King Fahd Complex text</small></span><span class="msok">✓</span></div>
    <div class="msrow dim"><span>IndoPak<small>Coming soon</small></span></div>
    <h3>Display</h3>
@@ -1657,7 +1663,7 @@ $('chk').onclick=()=>{
   if(x.t==='arr'){const got=R.picked.map(i=>x.tiles[i]);ok=got.length===x.ans.length&&got.every((g,i)=>g===x.ans[i]);ans=x.ans.join(x.ar?' ':' · ')}
   else{ok=R.sel===x.ans;ans=x.ans;document.querySelectorAll('.opt').forEach(b=>{const v=x.opts[+b.dataset.o];if(v===x.ans)b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('bad')})}
   R.answered++;sfx(ok);if(x.rk)memMark(x.rk,ok);
-  if(ok){R.pos++;if(x.t==='arr'&&x.ar&&!x.listenAy)say(x.ans.join(' '))}
+  if(ok){R.pos++;if(x.t==='arr'&&x.ar&&!x.listenAy)say(x.ans.join(' '),x.ref)}
   else{R.wrong++;if(R.jump){R.pos++;if(R.wrong>Math.floor(R.total*.25))R.q=[]}else{const j=x.end?-1:R.q.findIndex(y=>y.end);if(j<0)R.q.push(x);else R.q.splice(j,0,x)}if(!R.practice){setTimeout(()=>tsfx('thud'),450);st.hearts--;if(st.hearts<5&&st.hearts===4)st.heartT=Date.now();$('lHt').textContent=st.hearts;bar()}}
   feedback(ok,ans);
 };
@@ -1706,7 +1712,7 @@ function finish(){
   R.state='fin';
 }
 
-if(/selftest/.test(location.search)){window.__iq={fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st}}
+if(/selftest/.test(location.search)){window.__iq={say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st}}
 {let n=0,t;$('logo').addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);if(n>=7){n=0;setDev(!st.dev)}})}
 // ---------- BOOT ----------
 (async()=>{
