@@ -359,6 +359,9 @@ body.mus .top{display:none}body.mus .mbar{top:0;padding-top:calc(10px + env(safe
 </div>
 
 <script>
+const RESTORE_H=location.hash.startsWith('#restore=')?location.hash:'';
+window.addEventListener('load',()=>{const t=()=>{if(!RESTORE_H)return;if(document.getElementById('splash'))return setTimeout(t,500);hashRestore()};setTimeout(t,1500)});
+
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -853,7 +856,7 @@ function natureStop(){if(!NAT||!ac)return;try{const t=ac.currentTime;NAT.gain.ca
   const go=()=>{if(heard||!st.sfx)return;heard=1;IA.play().catch(()=>{heard=0;try{ac=ac||new AudioContext();ac.resume().then(()=>{if(!heard&&ac.state==='running'){heard=1;natureSound()}}).catch(()=>{})}catch(e){}})};
   if(st.sfx)go();
   const touch=()=>{go();document.removeEventListener('pointerdown',touch,true)};document.addEventListener('pointerdown',touch,true);
-  const end=()=>{if(done)return;done=1;sp.classList.add('out');setTimeout(async()=>{sp.remove();await Promise.race([CLOUD,new Promise(r=>setTimeout(r,3500))]);if(FRESH)openWhere(1)},460)};sp.addEventListener('click',end);setTimeout(end,2700)})();
+  const end=()=>{if(done)return;done=1;sp.classList.add('out');setTimeout(async()=>{sp.remove();await Promise.race([CLOUD,new Promise(r=>setTimeout(r,3500))]);if(RESTORE_H)hashRestore();else if(FRESH)openWhere(1)},460)};sp.addEventListener('click',end);setTimeout(end,2700)})();
 // ---------- WHERE DID YOU LEAVE OFF? (tap the box you were on) ----------
 let PICK=0;
 function startPick(){PICK=1;st.onb=1;closeWhere();goTab('tLearn');renderPath();if(qOpen)renderSurah();scrollTo(0,0);showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0003;text-align:center">${hud(90,'happy')}<b style="font-size:22px;display:block;margin-top:6px">Please click where you left off</b><div class="note">Tap the lesson you were on and Iqra will carry on from there.</div><button class="btn g full" id="pkOk" style="margin-top:12px">OK</button></div>`);$('pkOk').onclick=hidePop}
@@ -881,6 +884,11 @@ async function openWhere(first){const w=$('where');w.hidden=false;document.body.
   $('wR').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('wC').value.trim()))));if(typeof o!=='object'||o.a===undefined)throw 0;Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o);save();location.reload()}catch(e){toast('That code didn\'t work. Check you copied all of it.')}}}
 function closeWhere(){$('where').hidden=true;$('where').innerHTML='';document.body.style.overflow='';bar()}
 const progCode=()=>btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+// a link ending in #restore=CODE brings progress across in one tap
+let hrDone=0;function hashRestore(){const h=RESTORE_H;if(!h||hrDone)return;hrDone=1;let o;try{o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h.slice(9))))));if(typeof o!=='object'||o.a===undefined)throw 0}catch(e){history.replaceState(null,'',location.pathname);return toast('That restore link didn\'t work.')}
+  showPop(`<div class="card" style="border:0"><b>Restore your progress?</b><p class="note">This puts back a ${o.streak||0}-day streak, ${o.xp||0} XP and ${o.gems||0} gems. It replaces what's on this phone now.</p><div class="row"><button class="btn g" id="hrY">Restore</button><button class="btn ghost" id="hrN">Not now</button></div></div>`);
+  $('hrY').onclick=()=>{Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o);save();history.replaceState(null,'',location.pathname);location.reload()};
+  $('hrN').onclick=()=>{history.replaceState(null,'',location.pathname);hidePop()}}
 function addReminder(tm){st.remT=tm;save();const[h,mi]=tm.split(':').map(Number);const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,'0');
   const day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',link=window.claude?'https://claude.ai/artifact/C75AxYT4dccKQxtLb7jgp6':location.href.split('#')[0].split('?')[0];
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Iqra//Daily reminder//EN','BEGIN:VEVENT',`UID:iqra-daily-${Date.now()}@iqra`,`DTSTAMP:${now}`,`DTSTART:${day}T${p(h)}${p(mi)}00`,'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:Iqra 🔥 Keep your streak!',`DESCRIPTION:A few minutes of Quranic Arabic today. Open Iqra: ${link}`,`URL:${link}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Time for Iqra!','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
