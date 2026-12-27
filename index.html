@@ -338,6 +338,8 @@ nav{background:var(--bg)!important}
 .btn:active{transform:scale(.97);filter:brightness(.92)}
 .btn.g{background:var(--lap2);color:#fff}.btn.r{color:#fff}.lf.ok .btn#chk{background:var(--ok);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink)}
+/* on a coloured pop-up: solid white, with the card colour as text (set inline) */
+#pop .card[style*="color:#fff"] .btn.ghost{background:#fff;border-color:#fff}
 .btn:disabled{background:light-dark(#e4eaef,#1c3850);color:var(--mute)}
 .opt,.tile{background:var(--panel);border-radius:12px;border-bottom-width:1.500px;font-weight:500}
 .opt{min-height:60px;transition:border-color .12s,background .12s}.tile{min-height:50px}
@@ -349,7 +351,7 @@ nav{background:var(--bg)!important}
 .srow b{font-weight:600}.srow .no{border-radius:8px;background:light-dark(#e6eefc,#1c3f6e);color:var(--lap2);font-weight:600}
 .srow,.card,.goal,.stk,.badge,.shopi{border-radius:14px}
 .wbw>div{border-radius:10px}.wbw b{line-height:2.45}.wbw small,.w small{font-weight:400}
-nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-weight:600}
+nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dark(#a86f00,var(--gold))}
 .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp div{display:flex;flex-direction:column-reverse;align-items:flex-start;padding:12px 14px;border:1.500px solid var(--line);border-radius:14px;background:var(--panel);text-align:start}
 .kp b{background:none;color:var(--mute);font-weight:400;font-size:14px;padding:0}.kp span{font-size:26px;font-weight:700;padding:0;letter-spacing:-.02em}
 .badge.got{background:light-dark(#fff6df,#33372c)}
