@@ -126,7 +126,7 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .pchest.ready{border-color:var(--gold);animation:wob 1.2s infinite}.pchest.lock{filter:grayscale(1);opacity:.45}.pchest.got{opacity:.35}
 .chestOpen{font-size:110px;animation:sbump .7s ease}
 .shopi{width:100%;display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:10px;text-align:left;color:var(--ink)}
-.shopi .ic{font-size:34px}.shopi span{flex:1}.shopi small{display:block;color:var(--mute);font-weight:700}
+.shopi .ic{font-size:34px;flex:none}.shopi>b{flex:none}.shopi:disabled{opacity:.6}.shopi .poor{color:var(--mute)}.shop{border:0;box-shadow:0 8px 30px #0003;max-height:calc(100dvh - var(--navb,150px) - 32px);overflow:auto;overscroll-behavior:contain}.hintB{display:block;margin:16px auto 0;min-height:44px;padding:8px 18px;border:1.500px solid var(--gold);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}.shopi span{flex:1}.shopi small{display:block;color:var(--mute);font-weight:700}
 .wk .fz i{background:#5ec8f2;border-color:#5ec8f2;color:#fff}
 .stk{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
 .stk .fl{width:58px;height:58px;flex:0 0 auto}.stk .fl.off{filter:grayscale(1);opacity:.45}
@@ -204,7 +204,7 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .badge b{display:block}
 #pop{position:fixed;left:50%;bottom:calc(var(--navb,150px) + 12px);transform:translateX(-50%);z-index:30;width:min(92vw,420px);display:none}
 #pop.on{display:block;animation:slide .25s}
-.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:900;padding:10px 18px;border-radius:99px;z-index:40;animation:slide .3s;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:900;padding:10px 18px;border-radius:20px;z-index:40;animation:slide .3s;width:max-content;max-width:min(88vw,400px);text-align:center}
 .spark{position:fixed;pointer-events:none;z-index:50;width:10px;height:10px;border-radius:3px;animation:burst .9s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 .note{font-size:13px;color:var(--mute)}
@@ -441,7 +441,7 @@ nav button.tapfx{animation:none}nav button.tapfx .ar{animation:navHop .5s cubic-
 
 <div class="top">
   <span class="ar" id="logo" style="font-size:26px;color:var(--lap2)">إقرأ</span>
-  <div class="st"><span title="Day streak"><svg><use href="#ifire"/></svg><b id="tSt">0</b></span><span title="Gems"><svg><use href="#igem"/></svg><b id="tGm">0</b></span><span title="Hearts"><svg><use href="#iheart"/></svg><b id="tHt">5</b></span></div>
+  <div class="st"><span title="Day streak"><svg><use href="#ifire"/></svg><b id="tSt">0</b></span><span title="Gems: open the shop" id="gemB" role="button" tabindex="0" style="cursor:pointer"><svg><use href="#igem"/></svg><b id="tGm">0</b></span><span title="Hearts"><svg><use href="#iheart"/></svg><b id="tHt">5</b></span></div>
 </div>
 
 <main class="wrap">
@@ -700,7 +700,7 @@ const fxFail=()=>fx([['crickets'],['deflate',.95]]);
 function sfx(ok,big){if(!st.sfx)return;try{if(AU&&!AU.paused)return;ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.01;
   if(big){FX.cork(t);FX.spring(t+.3);FX.drops(t+.8);FX.quack(t+1.1)}
   else FX[ok?pickFx(['quack','cork','drops','spring','squeak','boink','slurp']):pickFx(['bonk','splat','raspberry','deflate','crickets','squelch'])](t)}catch(e){}}
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),Math.max(2400,t.length*55))}
 const calmMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 // the whole finish show: shaking on impact, numbers counting up, confetti cannons from both sides
 let FINT=[];
@@ -736,7 +736,7 @@ async function renderAotd(){const el=$('aotd');if(!el)return;try{
 document.addEventListener('click',e=>{const sy=e.target.closest('#pop [data-say],#aotd [data-say]');if(sy){say(sy.dataset.say);return}});
 document.addEventListener('click',e=>{const b=e.target.closest('#aotd [data-ay]');if(b){const[n,a]=b.dataset.ay.split(':').map(Number);playAyah(n,a)}});
 // ---------- DAY STREAK ----------
-document.addEventListener('click',e=>{if(e.target.closest('#shopB'))return openShop();
+document.addEventListener('click',e=>{if(e.target.closest('#shopB,#gemB'))return openShop();
   if(e.target.closest('#gC')){if(st.gc===today())return toast('You opened today\'s chest. Come back tomorrow!');if(st.dxp<30)return toast(`Earn ${30-st.dxp} more XP today to open this chest`);st.gc=today();openChest('d'+today(),'Daily goal chest')}});
 function wkDays(){const d=new Date(),dow=(d.getDay()+6)%7,out=[];for(let i=0;i<7;i++){const x=new Date(d);x.setDate(d.getDate()-dow+i);out.push(x)}return out}
 function wkHtml(){const done=new Set(st.days||[]),t=today();return `<div class="wk">${wkDays().map(x=>{const k=dstr(x);const fz=(st.fz||[]).includes(k);return `<div class="${fz?'fz':done.has(k)?'on':''} ${k===t?'td':''}">${'MTWTFSS'[(x.getDay()+6)%7]}<i>${fz?'❄':done.has(k)?'✓':''}</i></div>`}).join('')}</div>`}
@@ -749,14 +749,32 @@ function checkStreak(){const upd=st.ver&&st.ver!==APP_VER;if(st.ver!==APP_VER){s
   if(upd){const gap0=Math.round((pday(yest())-pday(st.last))/864e5);if(gap0>0&&gap0<=2){st.fz=st.fz||[];for(let i=1;i<=gap0;i++){const x=pday(st.last);x.setDate(x.getDate()+i);st.fz.push(dstr(x))}st.days=[...(st.days||[]),...st.fz.slice(-gap0)].slice(-120);st.last=yest();setTimeout(()=>toast(`Iqra was updated. Your ${st.streak} day streak is safe!`),700);return}}
   const gap=Math.round((pday(yest())-pday(st.last))/864e5);const f=st.frz||0;
   if(gap>0&&f>=gap){st.frz=f-gap;st.fz=st.fz||[];for(let i=1;i<=gap;i++){const x=pday(st.last);x.setDate(x.getDate()+i);st.fz.push(dstr(x))}st.fz=st.fz.slice(-60);st.days=[...(st.days||[]),...st.fz.slice(-gap)].slice(-120);st.last=yest();setTimeout(()=>toast(`Streak freeze used. Your ${st.streak} day streak is safe!`),600)}
-  else{if(st.streak>1)setTimeout(()=>toast(`You missed a day and lost your ${st.streak} day streak. Start a new one today!`),600);st.streak=0}}
-function openShop(){const g=st.dev?'∞':st.gems,f=st.frz||0;
-  showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0003"><b style="font-size:20px">Shop</b><div class="note">You have <b>${g}</b> gems 💎</div>
-  <button class="shopi" id="buyF" ${f>=MAXFRZ?'disabled':''}><span class="ic">🧊</span><span><b>Streak freeze</b><small>Keeps your streak safe if you miss a day. You have ${f} of ${MAXFRZ}.</small></span><b>${f>=MAXFRZ?'Full':FREEZE_COST+' 💎'}</b></button>
-
+  else{if(st.streak>1){const n=st.streak;if(gap<=FIXGAP&&!(lostOk()&&st.lost.n>n))st.lost={n,last:st.last,on:today()};setTimeout(()=>{toast(`You missed a day and lost your ${n} day streak.`+(lostOk()?' You can repair it in the shop.':' Start a new one today!'))},600)}st.streak=0}}
+// ---------- SHOP: power-ups bought with gems. Never add a bet or lucky draw here. ----------
+const FIXGAP=7,FIXDAYS=3,COST={freeze:FREEZE_COST,fix:200,hearts:30,xp:40,hint:20,refill:30},HINTMAX=9;
+const lostOk=()=>!!(st.lost&&st.lost.n>1&&Math.round((pday(today())-pday(st.lost.on))/864e5)<=FIXDAYS);
+const x2Left=()=>Math.max(0,Math.ceil(((st.x2||0)-Date.now())/6e4));
+function pay(n){if(st.dev)return true;if(st.gems<n){toast(`You need ${n-st.gems} more gems. Do lessons and open chests to earn them.`);return false}st.gems-=n;return true}
+// puts the lost streak back and joins it to any new days since
+function fixStreak(){const L=st.lost,a=pday(L.last),days=new Set(st.days||[]);st.fz=st.fz||[];for(let i=1;i<400;i++){const x=new Date(a);x.setDate(a.getDate()+i);const k=dstr(x);if(k===today())break;if(!days.has(k)){days.add(k);st.fz.push(k)}}
+  st.fz=st.fz.slice(-60);st.days=[...days].sort((x,y)=>pday(x)-pday(y)).slice(-120);st.streak=L.n+st.streak;if(st.last!==today())st.last=yest();st.best=Math.max(st.best||0,st.streak);delete st.lost}
+function openShop(){document.querySelectorAll('.toast').forEach(x=>x.remove());const g=st.dev?'∞':st.gems,f=st.frz||0,h=st.hint||0,x=x2Left(),lo=lostOk();
+  const it=(id,ic,t,d,c,off)=>`<button class="shopi" data-buy="${id}" ${off?'disabled':''}><span class="ic">${ic}</span><span><b>${t}</b><small>${d}</small></span><b class="${!off&&!st.dev&&st.gems<c?'poor':''}">${off||c+' 💎'}</b></button>`;
+  showPop(`<div class="card shop"><b style="font-size:20px">Shop</b><div class="note">You have <b>${g}</b> gems 💎</div>
+  ${lo?it('fix','🔥',`Repair your ${st.lost.n} day streak`,`Get back the streak you lost. Available for ${FIXDAYS} days after you lose it.`,COST.fix,''):''}
+  ${it('freeze','🧊','Streak freeze',`Keeps your streak safe if you miss a day. You have ${f} of ${MAXFRZ}.`,COST.freeze,f>=MAXFRZ?'Full':'')}
+  ${it('hearts','❤️','2 extra hearts','Start your next new lesson with 6 hearts, not 4.',COST.hearts,st.xh?'Ready':'')}
+  ${it('hint','💡','3 hints',`Each one takes away 2 wrong answers. You have ${h}.`,COST.hint,h+3>HINTMAX?'Full':'')}
+  ${it('xp','⚡','Double XP','2x XP for 30 minutes. Starts as soon as you buy it.',COST.xp,x?x+' min left':'')}
   <button class="btn ghost full" style="margin-top:12px" id="shopX">Close</button></div>`);
   $('shopX').onclick=hidePop;
-  $('buyF').onclick=()=>{if((st.frz||0)>=MAXFRZ)return;if(!st.dev&&st.gems<FREEZE_COST)return toast(`You need ${FREEZE_COST} gems. Do lessons and open chests to earn more.`);if(!st.dev)st.gems-=FREEZE_COST;st.frz=(st.frz||0)+1;sfx(1);bar();openShop()};}
+  $('pop').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy;if(k==='fix'&&!lostOk())return openShop();if(!pay(COST[k]))return;let m;
+    if(k==='fix'){fixStreak();m=`Your ${st.streak} day streak is back!`+(st.last!==today()?' Do a lesson today to keep it.':'')}
+    if(k==='freeze'){st.frz=(st.frz||0)+1;m='Streak freeze added'}
+    if(k==='hearts'){st.xh=1;m='Your next new lesson starts with 6 hearts'}
+    if(k==='hint'){st.hint=(st.hint||0)+3;m='3 hints added. Tap 💡 in a question to use one.'}
+    if(k==='xp'){st.x2=Date.now()+18e5;m='Double XP is on for 30 minutes!'}
+    fx(k==='fix'?[['cork'],['applause',.15,1.6],['cheer',.2]]:[['cork'],['boink',.12]]);confetti();bar();openShop();toast(m)})}
 // chests: gems inside, opened once
 function openChest(key,label){st.ch=st.ch||{};if(st.ch[key])return toast('You already opened this chest');const n=10+Math.floor(Math.random()*4)*5;st.ch[key]=1;st.gems+=n;bar();
   showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0003;text-align:center"><div class="chestOpen">🎁</div><b style="font-size:24px">+${n} gems!</b><div class="note">${esc(label)}</div><button class="btn g full" style="margin-top:12px" id="chOk">Nice!</button></div>`);
@@ -801,7 +819,7 @@ let CERTCUR=null;
 function bindCert(c,box){CERTCUR=c;const b=box.querySelector('#cNameOk');if(b)b.onclick=()=>{const v=(box.querySelector('#cName').value||'').trim().slice(0,24);if(!v)return;st.name=v;save();box.innerHTML=certHtml(c);bindCert(c,box)}}
 function showCert(c){showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0005;max-height:85vh;overflow:auto" id="certBox">${certHtml(c)}<button class="btn ghost full" id="certX" style="margin-top:10px">Close</button></div>`);bindCert(c,$('certBox'));$('certX').onclick=hidePop}
 function renderStreak(){const el=$('stk');if(!el)return;const dn=st.last===today();el.className='stk'+(dn?'':' off');
-  el.innerHTML=`<svg class="fl ${dn?'':'off'}"><use href="#ifire"/></svg><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b class="n">${st.streak} day streak</b>${st.best>st.streak?`<small class="note" style="display:block">Best: ${st.best} days</small>`:''}</span><button class="pill" id="shopB" style="min-height:36px;padding:4px 10px;flex:0 0 auto">🧊 ${st.frz||0} · Shop</button></div>${wkHtml()}<div class="note" style="margin-top:6px">${dn?'Done for today. Come back tomorrow to keep it going.':st.streak?'Do a lesson today to keep your streak!':'Do a lesson today to start a streak.'}</div></div>`}
+  el.innerHTML=`<svg class="fl ${dn?'':'off'}"><use href="#ifire"/></svg><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b class="n">${st.streak} day streak</b>${st.best>st.streak?`<small class="note" style="display:block">Best: ${st.best} days</small>`:''}</span><button class="pill" id="shopB" style="min-height:36px;padding:4px 10px;flex:0 0 auto">${lostOk()?'🔥 Repair':x2Left()?'⚡ 2x XP':'🧊 '+(st.frz||0)} · Shop</button></div>${wkHtml()}<div class="note" style="margin-top:6px">${dn?'Done for today. Come back tomorrow to keep it going.':st.streak?'Do a lesson today to keep your streak!':'Do a lesson today to start a streak.'}</div></div>`}
 function bar(){
   refill();if(st.day!==today()){st.day=today();st.dxp=0}
 
@@ -908,7 +926,7 @@ $('path').onclick=e=>{const c=e.target.closest('[data-chest]');if(c){if(st.a<=+c
 };
 function showPop(h){$('pop').innerHTML=h;if(!$('pop').classList.contains('on'))navPush('pop',()=>$('pop').classList.remove('on'));$('pop').classList.add('on')}
 function hidePop(){if($('pop').classList.contains('on'))navDrop('pop');$('pop').classList.remove('on')}
-document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#mQari,[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],.w,#gC,#shopB,[data-chest],.mw,[data-cert]'))hidePop()});
+document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#mQari,[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],.w,#gC,#shopB,#gemB,[data-chest],.mw,[data-cert]'))hidePop()});
 
 // ---------- QURAN TAB ----------
 let qOpen=0,qMode='learn';
@@ -1058,7 +1076,7 @@ function renderMe(){
   <h3>Achievements</h3><div class="badges">${B.map(b=>`<div class="badge ${b[2]?'got':''}"><b>${b[2]?'★ ':''}${b[0]}</b><span class="note">${b[1]}</span></div>`).join('')}</div>
   <h3>Daily reminder</h3><p class="sub">Get a reminder on your phone every day so you keep your streak. It's added to your phone's calendar with an alert.</p>
   <div class="row" style="align-items:center"><input id="remT" type="time" value="${st.remT||'18:00'}" style="font:800 18px Readex Pro,system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)"><button class="btn g" id="remB">⏰ Add daily reminder</button></div>
-  <h3>Hearts and gems</h3><p class="sub">You get 4 hearts in every lesson and lose one for each wrong answer. Lose all 4 and you redo that lesson with 4 fresh hearts. You earn gems from lessons and chests, and spend them on streak freezes.</p>
+  <h3>Hearts and gems</h3><p class="sub">You get 4 hearts in every lesson and lose one for each wrong answer. Lose them all and you can refill with gems or start the lesson again for free. You earn gems from lessons and chests, and spend them on power-ups in the shop.</p>
   <h3>Starting level</h3>${levelPicker(0)}
   <h3>Settings</h3><div class="row"><button class="btn ghost" id="sfxB">Sound effects: ${st.sfx?'on':'off'}</button><button class="btn ghost" id="rst">Reset progress</button></div>
   <h3>My certificates</h3>${(st.certs||[]).length?`<div style="display:grid;gap:8px">${st.certs.map((c,i)=>`<button class="shopi" data-cert="${i}"><span class="ic">🎓</span><span><b>${esc(c.title)}</b><small>${esc(c.sub)} · ${esc(c.date)}</small></span></button>`).join('')}</div>`:'<p class="note">Finish a unit, a surah, all the phrases or the tajweed course to earn one.</p>'}
@@ -1742,6 +1760,7 @@ function run(ex,meta){
   st.hearts=HMAX;
   {const seen=new Set();for(const x of ex){const r=x.listenAy||x.ref||(x.n&&x.a?x.n+':'+x.a:'');if(r&&/^\d+:\d+$/.test(r)&&!seen.has(r)){seen.add(r);const[s1,a1]=r.split(':').map(Number);prefetch(s1,a1)}}}
   R={q:ex,pos:0,total:ex.length,meta,wrong:0,answered:0,t0:Date.now(),jump:meta.kind==='jump',practice:st.dev||meta.kind==='jump'||meta.kind==='rec'||meta.kind==='rev'||(meta.kind==='a'?meta.i<st.a:meta.kind==='t'?meta.i<(st.tj||0):meta.kind==='ph'?meta.i<(st.ph||0):meta.kind==='qv'?meta.i<(st.qv||0):meta.kind==='fs'?meta.i<(st.fs||0):meta.i<(st.q[meta.n]||0))};
+  if(st.xh&&!R.practice){st.hearts=HMAX+2;st.xh=0;save();setTimeout(()=>toast('2 extra hearts added'),400)}
   showLesson('');next();
 }
 function next(){
@@ -1790,6 +1809,7 @@ function next(){
     h+=`<div class="mgrid"><div>${L.map(i=>`<button class="opt ${x.qr?'':'ar'}" data-ma="${i}">${x.qr?x.aud?'<svg width="28" height="28" aria-label="Play sound"><use href="#ispk"/></svg>':`<span class="qr">${esc(x.pairs[i][0])}</span>`:esc(x.pairs[i][0])}</button>`).join('')}</div><div>${Rr.map(i=>`<button class="opt" data-mb="${i}" ${x.pic?'style="font-size:36px"':''}>${x.pic?picHtml(x.pairs[i][1]):esc(x.pairs[i][1])}</button>`).join('')}</div></div>`;
     R.state='match';$('chk').disabled=true;
   }
+  if((x.t==='mcq'||x.t==='gap')&&x.opts.length>2&&!R.jump&&(st.hint||0)>0)h+=`<button class="hintB" id="hintB">💡 Use a hint (${st.hint} left)</button>`;
   box.innerHTML=h+'</div>';box.scrollTop=0;
 }
 $('ex').onclick=e=>{
@@ -1805,6 +1825,8 @@ $('ex').onclick=e=>{
       if(ok)R.pos++;else{R.wrong++;if(!x.again){x.again=1;R.q.push(x)}else R.pos++}
       next()}
     return}
+  if(e.target.closest('#hintB')&&R.state==='ask'&&st.hint>0){st.hint--;save();const bad=shuf([...document.querySelectorAll('#ex .opt')].filter(b=>x.opts[+b.dataset.o]!==x.ans)).slice(0,x.opts.length>3?2:1);
+    bad.forEach(b=>{b.classList.add('gone');b.disabled=true;if(b.classList.contains('sel')){b.classList.remove('sel');R.sel=null;$('chk').disabled=true;if(x.t==='gap')$('gb').innerHTML='&nbsp;'}});$('hintB').remove();tsfx('pop');return}
   const o=e.target.closest('[data-o]');
   if(o&&R.state==='ask'){tsfx('tap');document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));o.classList.add('sel');R.sel=x.opts[+o.dataset.o];$('chk').disabled=false;
     if(x.t==='gap')$('gb').textContent=R.sel;if((x.optAr||x.optQr||x.t==='gap')&&!x.mute)say(R.sel);return}
@@ -1854,7 +1876,8 @@ $('chk').onclick=()=>{
 function outOfHearts(){
   if(!R)R={};fx([['deflate'],['crickets',.6]]);$('lPrev').hidden=true;rvClose();R.state='ended';R.ended=true;
   $('lf').className='lf';$('chk').textContent='Quit lesson';$('chk').className='btn r';$('chk').disabled=false;
-  $('ex').innerHTML=`<div class="end">${hud(130)}<h2>Out of hearts!</h2><p class="sub">You lost all 4 hearts. No worries, try the lesson again with 4 fresh hearts.</p><button class="btn g full" id="redo" style="margin-top:8px">Try again</button></div>`;
+  $('ex').innerHTML=`<div class="end">${hud(130)}<h2>Out of hearts!</h2><p class="sub">You lost all 4 hearts. Refill them to carry on from here, or start the lesson again.</p><button class="btn g full" id="carry" style="margin-top:8px">Refill and carry on · ${COST.refill} 💎</button><button class="btn ghost full" id="redo" style="margin-top:8px">Start again for free</button><p class="note">You have ${st.dev?'∞':st.gems} gems</p></div>`;
+  $('carry').onclick=()=>{if(!R||!R.q||!pay(COST.refill))return;st.hearts=HMAX;R.ended=false;R.state='go';bar();$('lHt').textContent=st.hearts;fx([['cork'],['boink',.12]]);next()};
   const m=R.meta;$('redo').onclick=()=>{st.hearts=HMAX;bar();if(!m)return;if(m.kind==='a')startArabic(m.i);else if(m.kind==='q')startQuran(m.n,m.i);else if(m.kind==='t')startTajweed(m.i);else if(m.kind==='ph')startPhrase(m.i);else if(m.kind==='qv')startQV(m.i);else if(m.kind==='fs')startFS(m.i)};
 }
 function rvShow(i){const H=R&&R.hist;if(!H||!H.length)return;i=Math.max(0,Math.min(H.length-1,i));R.rvi=i;stopPlay();const c=H[i],rv=$('rv');
@@ -1874,7 +1897,7 @@ function finish(){
       st.onb=1;st.xp+=20;st.dxp+=20;st.gems+=10;memAdd(m.learn);bar()}else fxFail();
     $('ex').innerHTML=`<div class="${pass?'fin':'end ex'}">${pass?finStage('var(--gold)'):hud(150)}<h2>${pass?'Test passed!':'Not this time'}</h2><p class="sub">You got <b>${pc}%</b>. ${pass?'You\'ve jumped ahead and this stage is unlocked. +20 XP, +10 gems.':'You need 75% to jump. Do the lessons before this one and try again.'}</p></div>`;
     $('chk').textContent='Continue';$('chk').className='btn '+(pass?'g':'r');$('chk').disabled=false;R.state='fin';if(pass)finShow(1);return}
-  const perfect=R.wrong===0&&!R.matchMiss;const xp=R.meta.kind==='rev'?10:R.practice?5:15+(perfect?5:0);const gems=R.meta.kind==='rev'?3:R.practice?1:perfect?8:5;
+  const perfect=R.wrong===0&&!R.matchMiss;const xp=(R.meta.kind==='rev'?10:R.practice?5:15+(perfect?5:0))*(x2Left()>0?2:1);const x2=x2Left()>0,gems=R.meta.kind==='rev'?3:R.practice?1:perfect?8:5;
   st.xp+=xp;st.dxp+=xp;st.gems+=gems;st.lessons++;if(perfect)st.perfect++;
   if(st.last!==today()){st.streak=st.last===yest()?st.streak+1:1;st.last=today();st.best=Math.max(st.best||0,st.streak);st.days=[...(st.days||[]).filter(x=>x!==today()),today()].slice(-120);R.streakNew=1}
   memAdd(m.learn);
@@ -1889,7 +1912,7 @@ function finish(){
   bar();
   const secs=Math.round((Date.now()-R.t0)/1000),acc=R.answered?Math.round((R.answered-R.wrong)/R.answered*100):100;
   $('lBar').style.width='100%';$('lf').className='lf';
-  $('ex').innerHTML=`<div class="fin">${finStage(perfect?'var(--gold)':'var(--lap2)')}<h2>${perfect?'Perfect lesson!':'Lesson complete!'}</h2><p class="sub">${R.practice?'Practice makes perfect.':'You unlocked the next lesson.'}</p>
+  $('ex').innerHTML=`<div class="fin">${finStage(perfect?'var(--gold)':'var(--lap2)')}<h2>${perfect?'Perfect lesson!':'Lesson complete!'}</h2><p class="sub">${R.practice?'Practice makes perfect.':'You unlocked the next lesson.'}${x2?' ⚡ Double XP!':''}</p>
   <div class="kp"><div><b>XP</b><span data-n="${xp}" data-p="+">+${xp}</span></div><div><b>Accuracy</b><span data-n="${acc}" data-u="%">${acc}%</span></div><div><b>Gems</b><span data-n="${gems}" data-p="+">+${gems}</span></div><div><b>Time</b><span>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</span></div></div></div>`;
   finShow(perfect);
   $('chk').textContent='Continue';$('chk').className='btn g';$('chk').disabled=false;
