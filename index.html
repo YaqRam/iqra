@@ -943,13 +943,13 @@ function renderMe(){
   <h3>Starting level</h3>${levelPicker(0)}
   <h3>Settings</h3><div class="row"><button class="btn ghost" id="sfxB">Sound effects: ${st.sfx?'on':'off'}</button><button class="btn ghost" id="rst">Reset progress</button></div>
   <h3>My certificates</h3>${(st.certs||[]).length?`<div style="display:grid;gap:8px">${st.certs.map((c,i)=>`<button class="shopi" data-cert="${i}"><span class="ic">🎓</span><span><b>${esc(c.title)}</b><small>${esc(c.sub)} · ${esc(c.date)}</small></span></button>`).join('')}</div>`:'<p class="note">Finish a unit, a surah, all the phrases or the tajweed course to earn one.</p>'}
-  <h3>Progress code</h3><p class="note">Save this code somewhere safe (Notes, WhatsApp to yourself). If Iqra ever starts fresh, paste it in to get everything back.</p><div class="row"><button class="btn ghost" id="pcB">Copy my progress code</button><button class="btn ghost" id="whB">Set where I'm up to</button></div>
+  <h3>Progress code</h3><p class="note">Save this code somewhere safe (Notes, WhatsApp to yourself). If Iqra ever starts fresh, paste it in to get everything back.</p><div class="row"><button class="btn ghost" id="pcB">Copy my progress code</button><button class="btn ghost" id="pcP">Paste a progress code</button><button class="btn ghost" id="whB">Set where I'm up to</button></div>
   <p class="note" style="margin-top:14px">All Quran audio is a real qari. Learn recitation from a teacher too.</p>`;
   $('sfxB').onclick=()=>{st.sfx=!st.sfx;save();renderMe()};
   if($('vSel')){$('vSel').onchange=e=>{st.voice=e.target.value;save();say('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ')};$('vTest').onclick=()=>say('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ');
     $('me').querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{st.rate=+b.dataset.rate;save();renderMe();say('بِسۡمِ ٱللَّهِ')})}
   $('pcB').onclick=async()=>{const c=progCode();try{await navigator.clipboard.writeText(c);toast('Code copied. Paste it somewhere safe.')}catch(e){showPop(`<div class="card" style="border:0"><b>Your progress code</b><p class="note">Copy all of this:</p><textarea style="width:100%;min-height:120px" readonly>${c}</textarea><button class="btn ghost full" id="pcX" style="margin-top:10px">Close</button></div>`);$('pcX').onclick=hidePop}};
-  $('whB').onclick=startPick;
+  $('whB').onclick=startPick;$('pcP').onclick=()=>openWhere(0);
   $('remB').onclick=()=>addReminder($('remT').value||'18:00');
   document.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>showCert(st.certs[+b.dataset.cert]));
   $('rst').onclick=e=>{if(e.target.dataset.c){localStorage.removeItem('iqra2');location.reload()}else{e.target.dataset.c=1;e.target.textContent='Tap again to confirm';e.target.classList.add('r')}};
