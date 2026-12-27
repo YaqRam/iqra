@@ -544,7 +544,17 @@ const LNAME={'ا':'أَلِف','ب':'باء','ت':'تاء','ث':'ثاء','ج':'�
 const isLetterBit=t=>{const b=String(t).replace(/[\u064B-\u0652\u0670\u0640ـ\s]/g,'');return b.length>0&&b.length<=2};
 function sayLetter(t){t=String(t).trim();const b=t.replace(/[\u0640ـ]/g,'');fsSpeak(LNAME[b]||t)}
 const fsOn=()=>typeof R!=='undefined'&&R&&R.meta&&(R.meta.kind==='fs'||R.meta.area==='fs');
-async function say(t){t=String(t||'').trim();if(!t)return;if(fsOn())return fsSpeak(t);const ws=t.split(/\s+/);
+// Fusha is said the way you stop on a word: آسِفٌ is "aasif", not "aasifun". Spelling on screen keeps its full endings.
+// These keep their last vowel because it carries the meaning (anta/anti, dhahabtu/dhahabta) or the word always joins on to the next one
+const FKEEP=new Set("أَنْتَ أَنْتِ وَأَنْتَ وَأَنْتِ هُوَ هِيَ وَهُوَ وَهِيَ نَحْنُ وَنَحْنُ هٰذِهِ تِلْكَ أَيُّ أَيْنَ كَيْفَ وَ ثُمَّ بَعْدَ قَبْلَ مَعَ لَيْسَ سَوْفَ كِتَابُكَ كِتَابُكِ أَكَلْتُ تَأَخَّرْتُ جَلَسْتُ ذَهَبَ ذَهَبْتَ ذَهَبْتُ رَأَيْتُ رَجَعَ سَأَلَ سَمِعْتُ شَرِبْتُ صَلَّيْتُ عَاشَ فَرِحَ فَهِمْتُ قَالَ قَرَأَ قَرَأْتُ كَانَ كَتَبَ كَتَبْتُ نَسِيتُ وَجَدَ وَصَلْتَ وَصَلْتُ أَكَلْتَ صَلَّيْتَ لَسْتُ نَجَحْتُ بَارَكَ تَقَبَّلَ شَاءَ وَبَعْدَ".split(' ').map(w=>w.normalize('NFC')));
+function fsStopW(w){const n=w.normalize('NFC');if(FKEEP.has(n)||n.replace(/[\u064B-\u0652]/g,'').length<2)return w;
+  if(/^و?غَالٍ$/.test(n))return n.replace('لٍ','لِي');if(/^و?مُحَامٍ$/.test(n))return n.replace('مٍ','مِي');
+  if(/\u064B?ى\u064B?$/.test(n))return n.replace(/\u064B/g,'\u064E');
+  if(/ة[\u064B-\u0652]+$/.test(n))return n.replace(/[\u064B-\u0652]+$/,'');
+  if(/\u064B[اى]?$|\u064B\u0651?$/.test(n))return w; // shukran, ghadan, jiddan
+  const m=n.match(/^(.*?)([\u064B-\u0652]+)$/);if(!m||!/[\u064C-\u0650]/.test(m[2]))return w;return m[1]+(m[2].includes('\u0651')?'\u0651':'\u0652')}
+const fsStop=t=>t==='كَانَ يَا مَا كَانَ'?'كَانَ يَا مَا كَانْ':String(t).split(/([،؟?!.:\/؛]+\s*)/).map((p,i,A)=>i%2||/^\.\.\./.test(A[i+1]||'')?p:p.replace(/([^\s"«»()]+)([\s"«»()]*)$/,(x,a,b)=>fsStopW(a)+b)).join('');
+async function say(t){t=String(t||'').trim();if(!t)return;if(fsOn())return fsSpeak(fsStop(t));const ws=t.split(/\s+/);
   // more than one word: words join with tajweed (idgham, wasl...), so use the qari reading them together, never stitched single words
   if(ws.length>1){const P=PH.find(p=>p[0]===t);if(P){const[n,a]=P[3].split(':').map(Number);return playClip(n,a,P[4]+'-'+(P[4]+P[5]-1))}return fsSpeak(t)}
   if(ws.length===1&&isLetterBit(t)&&!/[\u064B-\u0652]/.test(t)){return sayLetter(t)}
@@ -1696,7 +1706,7 @@ function finish(){
   R.state='fin';
 }
 
-if(/selftest/.test(location.search)){window.__iq={mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st}}
+if(/selftest/.test(location.search)){window.__iq={fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st}}
 {let n=0,t;$('logo').addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);if(n>=7){n=0;setDev(!st.dev)}})}
 // ---------- BOOT ----------
 (async()=>{
