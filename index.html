@@ -126,7 +126,7 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .pchest.ready{border-color:var(--gold);animation:wob 1.2s infinite}.pchest.lock{filter:grayscale(1);opacity:.45}.pchest.got{opacity:.35}
 .chestOpen{font-size:110px;animation:sbump .7s ease}
 .shopi{width:100%;display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:10px;text-align:left;color:var(--ink)}
-.shopi .ic{font-size:34px;flex:none}.shopi>b{flex:none}.shopi:disabled{opacity:.6}.shopi .poor{color:var(--mute)}.shop{border:0;box-shadow:0 8px 30px #0003;max-height:calc(100dvh - var(--navb,150px) - 32px);overflow:auto;overscroll-behavior:contain}.hintB{display:block;margin:16px auto 0;min-height:44px;padding:8px 18px;border:1.500px solid var(--gold);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}.shopi span{flex:1}.shopi small{display:block;color:var(--mute);font-weight:700}
+.giftBox{font-size:130px;line-height:1.2;background:none;border:0;cursor:pointer;animation:giftW 1.3s ease-in-out infinite}.giftIc{font-size:120px;line-height:1.25;animation:picIn .6s cubic-bezier(.3,1.7,.5,1) both}@keyframes giftW{0%,50%,100%{transform:none}10%,30%{transform:rotate(-9deg) scale(1.07)}20%,40%{transform:rotate(9deg) scale(1.07)}}@media (prefers-reduced-motion:reduce){.giftBox,.giftIc{animation:none}}.shopi .ic{font-size:34px;flex:none}.shopi>b{flex:none}.shopi:disabled{opacity:.6}.shopi .poor{color:var(--mute)}.shop{border:0;box-shadow:0 8px 30px #0003;max-height:calc(100dvh - var(--navb,150px) - 32px);overflow:auto;overscroll-behavior:contain}.hintB{display:block;margin:16px auto 0;min-height:44px;padding:8px 18px;border:1.500px solid var(--gold);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}.shopi span{flex:1}.shopi small{display:block;color:var(--mute);font-weight:700}
 .wk .fz i{background:#5ec8f2;border-color:#5ec8f2;color:#fff}
 .stk{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
 .stk .fl{width:58px;height:58px;flex:0 0 auto}.stk .fl.off{filter:grayscale(1);opacity:.45}
@@ -758,6 +758,15 @@ function pay(n){if(st.dev)return true;if(st.gems<n){toast(`You need ${n-st.gems}
 // puts the lost streak back and joins it to any new days since
 function fixStreak(){const L=st.lost,a=pday(L.last),days=new Set(st.days||[]);st.fz=st.fz||[];for(let i=1;i<400;i++){const x=new Date(a);x.setDate(a.getDate()+i);const k=dstr(x);if(k===today())break;if(!days.has(k)){days.add(k);st.fz.push(k)}}
   st.fz=st.fz.slice(-60);st.days=[...days].sort((x,y)=>pday(x)-pday(y)).slice(-120);st.streak=L.n+st.streak;if(st.last!==today())st.last=yest();st.best=Math.max(st.best||0,st.streak);delete st.lost}
+// a free power-up after every 3 to 6 finished lessons, at random. Never one that's already full or running
+const GIFTS={hint:['💡','3 hints','Tap 💡 in a question to take away 2 wrong answers.'],hearts:['❤️','2 extra hearts','Your next new lesson starts with 6 hearts.'],xp:['⚡','Double XP','Everything you earn is doubled for 30 minutes, starting now.'],freeze:['🧊','Streak freeze','Keeps your streak safe if you miss a day.'],fix:['🔥','Streak repair','Your lost streak is back!'],gems:['💎','25 gems','Spend them on power-ups in the shop.']};
+const nextGift=()=>3+Math.floor(Math.random()*4);
+function giftDue(){if(!(st.gl>0))st.gl=nextGift();if(--st.gl>0)return null;st.gl=nextGift();
+  let o=[...((st.hint||0)+3<=HINTMAX?['hint','hint']:[]),...(st.xh?[]:['hearts','hearts']),...(x2Left()?[]:['xp','xp']),...((st.frz||0)<MAXFRZ?['freeze']:[]),...(lostOk()?['fix']:[]),'gems'];
+  if(o.some(k=>k!==st.gk))o=o.filter(k=>k!==st.gk);const k=st.gk=pick(o);
+  if(k==='hint')st.hint=(st.hint||0)+3;if(k==='hearts')st.xh=1;if(k==='xp')st.x2=Date.now()+18e5;if(k==='freeze')st.frz=(st.frz||0)+1;if(k==='fix')fixStreak();if(k==='gems')st.gems+=25;return k}
+function giftShow(open){const g=GIFTS[R.gift];stopPlay();$('ex').innerHTML=`<div class="end ex">${open?`<div class="giftIc">${g[0]}</div><h2>${g[1]}</h2><p class="sub">${g[2]}</p>`:`<button class="giftBox" id="giftB" aria-label="Open your gift">🎁</button><h2>A gift for you!</h2><p class="sub">You've earned a free power-up. Tap to open it.</p>`}</div>`;
+  $('chk').textContent=open?'Continue':'Open it';if(open){if(R.gift==='xp')st.x2=Date.now()+18e5;R.gift=null;R.giftOpen=0;bar();fx([['cork'],['applause',.15,1.4],['cheer',.2]]);confetti()}else{R.giftOpen=1;$('giftB').onclick=()=>$('chk').click();fx([['spring'],['drops',.35]])}}
 function openShop(){document.querySelectorAll('.toast').forEach(x=>x.remove());const g=st.dev?'∞':st.gems,f=st.frz||0,h=st.hint||0,x=x2Left(),lo=lostOk();
   const it=(id,ic,t,d,c,off)=>`<button class="shopi" data-buy="${id}" ${off?'disabled':''}><span class="ic">${ic}</span><span><b>${t}</b><small>${d}</small></span><b class="${!off&&!st.dev&&st.gems<c?'poor':''}">${off||c+' 💎'}</b></button>`;
   showPop(`<div class="card shop"><b style="font-size:20px">Shop</b><div class="note">You have <b>${g}</b> gems 💎</div>
@@ -1076,7 +1085,7 @@ function renderMe(){
   <h3>Achievements</h3><div class="badges">${B.map(b=>`<div class="badge ${b[2]?'got':''}"><b>${b[2]?'★ ':''}${b[0]}</b><span class="note">${b[1]}</span></div>`).join('')}</div>
   <h3>Daily reminder</h3><p class="sub">Get a reminder on your phone every day so you keep your streak. It's added to your phone's calendar with an alert.</p>
   <div class="row" style="align-items:center"><input id="remT" type="time" value="${st.remT||'18:00'}" style="font:800 18px Readex Pro,system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)"><button class="btn g" id="remB">⏰ Add daily reminder</button></div>
-  <h3>Hearts and gems</h3><p class="sub">You get 4 hearts in every lesson and lose one for each wrong answer. Lose them all and you can refill with gems or start the lesson again for free. You earn gems from lessons and chests, and spend them on power-ups in the shop.</p>
+  <h3>Hearts and gems</h3><p class="sub">You get 4 hearts in every lesson and lose one for each wrong answer. Lose them all and you can refill with gems or start the lesson again for free. You earn gems from lessons and chests, and spend them on power-ups in the shop. You also get a free power-up as a gift every few lessons.</p>
   <h3>Starting level</h3>${levelPicker(0)}
   <h3>Settings</h3><div class="row"><button class="btn ghost" id="sfxB">Sound effects: ${st.sfx?'on':'off'}</button><button class="btn ghost" id="rst">Reset progress</button></div>
   <h3>My certificates</h3>${(st.certs||[]).length?`<div style="display:grid;gap:8px">${st.certs.map((c,i)=>`<button class="shopi" data-cert="${i}"><span class="ic">🎓</span><span><b>${esc(c.title)}</b><small>${esc(c.sub)} · ${esc(c.date)}</small></span></button>`).join('')}</div>`:'<p class="note">Finish a unit, a surah, all the phrases or the tajweed course to earn one.</p>'}
@@ -1712,7 +1721,7 @@ function lessonPop(){if($('rv')&&!$('rv').hidden){rvClose();navPush('lesson',les
   closeLesson(1);R=null}
 function showLesson(h){stopPlay();warmClips();warmWbw();fvLoad().catch(()=>{});if(!$('ls').classList.contains('on')){navPush('lesson',lessonPop);setTimeout(fxStart,150)}$('lPrev').hidden=true;rvClose();$('ls').classList.add('on');$('ex').innerHTML=h;$('lBar').style.width='0%';$('lHt').textContent=st.hearts;$('lf').className='lf';$('chk').disabled=true;document.body.style.overflow='hidden'}
 function closeLesson(fromPop){finStop();if(!fromPop)navDrop('lesson');rvClose();$('lPrev').hidden=true;$('ls').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
-$('lX').onclick=()=>{if(R&&!R.ended&&R.pos>0&&!$('lX').dataset.c){$('lX').dataset.c=1;toast('Tap ✕ again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>delete $('lX').dataset.c,2500);return}closeLesson();R=null};
+$('lX').onclick=()=>{if(R&&!R.ended&&R.pos>0&&!$('lX').dataset.c){$('lX').dataset.c=1;toast('Tap ✕ again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>delete $('lX').dataset.c,2500);return}if(R&&R.gift){const g=GIFTS[R.gift];toast(`Gift: ${g[0]} ${g[1]} added`)}closeLesson();R=null};
 const bareW=t=>String(t).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2\u0640]/g,'').replace(/ٱ/g,'ا');
 function knownBare(){const k=new Set();for(const x of Object.keys(st.mem||{})){if(x.startsWith('w|'))k.add(bareW(x.split('|')[1]));else if(x.startsWith('v:')&&VOC[+x.slice(2)])k.add(bareW(VOC[+x.slice(2)][0]))}return k}
 // one new word card + its check, used everywhere before words get joined
@@ -1862,6 +1871,7 @@ $('chk').onclick=()=>{
   if(R.state==='fin')finStop();
   if(R.state==='fin'&&R.certNew&&!R.streakNew){const c=R.certNew;R.certNew=null;stopPlay();$('ex').innerHTML=certHtml(c);bindCert(c,$('ex'));fx([['cork'],['applause',.15,2],['cheer',.2]]);confetti();return}
   if(R.state==='fin'&&R.streakNew){R.streakNew=0;stopPlay();$('ex').innerHTML=`<div class="end ex"><svg class="sbig"><use href="#ifire"/></svg><h2 style="font-size:40px;color:#ff8a1f;margin:6px 0">${st.streak}</h2><h2 style="margin-top:0">day streak!</h2><p class="sub">${st.streak===1?'You started a streak. Do a lesson every day to grow it.':'Keep it up! Come back tomorrow so it doesn\'t reset.'}</p><div style="display:flex;justify-content:center">${wkHtml()}</div></div>`;fx([['crackle',0,1.2],['cheer',.3]]);return}
+  if(R.state==='fin'&&R.gift)return giftShow(R.giftOpen);
   if(R.state==='fin'){closeLesson();R=null;renderPath();if(qOpen)renderSurah();if($('tFusha').classList.contains('on'))renderFusha();return}
   if(R.state==='done'){if(st.hearts<=0&&!R.practice)return outOfHearts();tsfx('swish');return next()}
   if(R.state!=='ask')return;
@@ -1908,6 +1918,7 @@ function finish(){
   if(m.kind==='fs'&&m.i===(st.fs||0))st.fs=m.i+1;
   if(m.kind==='qv'&&m.i===(st.qv||0)){st.qv=m.i+1;const cv=qvCov(st.qv);if(cv)setTimeout(()=>toast(`You now know the words that make up ${Math.round(cv)}% of the Quran!`),900)}
   if(m.kind==='q'&&m.i===(st.q[m.n]||0))st.q[m.n]=m.i+1;
+  R.gift=giftDue();
   {const c=certCheck(m,before);if(c){st.certs=st.certs||[];if(!st.certs.some(x=>x.id===c.id)){c.date=today();st.certs.push(c);R.certNew=c}}}
   bar();
   const secs=Math.round((Date.now()-R.t0)/1000),acc=R.answered?Math.round((R.answered-R.wrong)/R.answered*100):100;
