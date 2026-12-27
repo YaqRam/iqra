@@ -577,7 +577,7 @@ let MCL=null;function mcl(){if(!MCL)MCL=getJ('data/min.json').catch(e=>{MCL=null
 function warmClips(){mcl().then(()=>audioUrl('audio/min.mp4')).catch(()=>{})}
 function playClip(n,a,w){stopPlay();const tok=playTok;mcl().then(M=>{const c=M[n+':'+a+':'+w];if(!c)return playSeg(n,a,tok);return playRange(['min.mp4',1,[c[0],c[1]]],1,1,tok,()=>{})}).catch(()=>{if(tok===playTok)noAudio()})}
 function noAudio(){toast('Couldn\'t load the recitation. Check your internet and try again.')}
-const QARI=[['ghamdi','Saad Al-Ghamdi',''],['sudais','Abdur Rahman As-Sudais','Abdurrahmaan_As-Sudais_64kbps'],['shuraim','Saud Ash-Shuraim','Saood_ash-Shuraym_64kbps'],['alafasy','Mishary Alafasy','Alafasy_64kbps'],['basit','Abdul Basit (Murattal)','Abdul_Basit_Murattal_64kbps'],['maher','Maher Al-Muaiqly','Maher_AlMuaiqly_64kbps'],['husary','Mahmoud Khalil Al-Husary','Husary_64kbps'],['minshawi','Muhammad Siddiq Al-Minshawi','Minshawy_Murattal_128kbps'],['shatri','Abu Bakr Ash-Shatri','Abu_Bakr_Ash-Shaatree_64kbps'],['rifai','Hani Ar-Rifai','Hani_Rifai_64kbps'],['dossari','Yasser Ad-Dossari','Yasser_Ad-Dussary_128kbps'],['ajamy','Ahmed Al-Ajamy','Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com'],['qatami','Nasser Al-Qatami','Nasser_Alqatami_128kbps'],['ayyub','Muhammad Ayyub','Muhammad_Ayyoub_64kbps'],['jaber','Ali Jaber','Ali_Jaber_64kbps']];
+const QARI=[['ghamdi','Saad Al-Ghamdi',''],['sudais','Abdur Rahman As-Sudais','Abdurrahmaan_As-Sudais_64kbps'],['shuraim','Saud Ash-Shuraim','Saood_ash-Shuraym_64kbps'],['amer','Ahmad Muhammad Amer','amer','https://cdn.mp3quran.net/audio/ahmad-amer/r1/'],['alafasy','Mishary Alafasy','Alafasy_64kbps'],['basit','Abdul Basit (Murattal)','Abdul_Basit_Murattal_64kbps'],['maher','Maher Al-Muaiqly','Maher_AlMuaiqly_64kbps'],['husary','Mahmoud Khalil Al-Husary','Husary_64kbps'],['minshawi','Muhammad Siddiq Al-Minshawi','Minshawy_Murattal_128kbps'],['shatri','Abu Bakr Ash-Shatri','Abu_Bakr_Ash-Shaatree_64kbps'],['rifai','Hani Ar-Rifai','Hani_Rifai_64kbps'],['dossari','Yasser Ad-Dossari','Yasser_Ad-Dussary_128kbps'],['ajamy','Ahmed Al-Ajamy','Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com'],['qatami','Nasser Al-Qatami','Nasser_Alqatami_128kbps'],['ayyub','Muhammad Ayyub','Muhammad_Ayyoub_64kbps'],['jaber','Ali Jaber','Ali_Jaber_64kbps']];
 const qari=()=>QARI.find(q=>q[0]===st.qari)||QARI[0];
 const p3=x=>String(x).padStart(3,'0');
 const qUrl=(q,n,a)=>`https://everyayah.com/data/${q[2]}/${p3(n)}${p3(a)}.mp3`;
@@ -589,8 +589,15 @@ function playUrl(u,tok){return new Promise((res,rej)=>{AU=AU||new Audio();AU.dat
 async function extAyat(q,n,from,all,tok,hl,total){
   if(all&&from===0&&n!==1&&n!==9){try{await playUrl(qUrl(q,1,1),tok)}catch(e){throw e}}
   for(let a=from+1;a<=total&&tok===playTok;a++){hl(a);if(a<total){const pre=new Audio();pre.preload='auto';pre.src=qUrl(q,n,a+1)}await playUrl(qUrl(q,n,a),tok);if(!all)break}}
+// a qari whose surahs are single files: jump to the ayah using timings (data/<id>.json, start and end of each ayah in 1/100 s)
+async function surahAyat(q,n,from,all,tok,hl){const T=(await getJ('data/'+q[2]+'.json'))[n-1],N=T.length/2;if(tok!==playTok)return;const s0=all&&from===0?0:T[from*2]/100,end=T[(all?N-1:from)*2+1]/100;
+  await new Promise((res,rej)=>{AU=AU||new Audio();AU.dataset.k='';let done=0,last=0,t0=Date.now(),begun=0;const fin=ok=>{if(done)return;done=1;clearInterval(iv);AU.onended=AU.onerror=AU.onloadedmetadata=null;if(ok&&tok===playTok)AU.pause();ok?res():rej(new Error('audio'))};
+    AU.onloadedmetadata=()=>{if(Math.abs(AU.currentTime-s0)>.3)AU.currentTime=s0};AU.onended=()=>fin(1);AU.onerror=()=>fin(0);AU.src=q[3]+p3(n)+'.mp3'+(s0?'#t='+s0:'');
+    const iv=setInterval(()=>{if(tok!==playTok)return fin(1);const t=AU.currentTime;if(!begun){if(AU.readyState>2&&!AU.seeking&&!AU.paused&&t>=s0-.3)begun=1;else{if(MST!=='pause'&&Date.now()-t0>20000)fin(0);return}}
+      if(t>=end+(all?.4:.05))return fin(1);let a=from;while(a+1<N&&(all||0)&&T[(a+1)*2]/100<=t+.05)a++;if(a+1!==last){last=a+1;hl(last)}},60);
+    AU.play().catch(()=>{if(tok===playTok&&MST!=='pause')fin(0)})})}
 function qariFail(){toast(qari()[1]+' needs the internet and couldn\'t load. Playing Saad Al-Ghamdi instead.')}
-function qariPick(){showPop(`<div class="card"><h2 style="font-size:20px">Choose a qari</h2><p class="note" style="margin:0 0 10px">Saad Al-Ghamdi is built in. The others stream from EveryAyah, so they need the internet.</p><div class="sl" style="max-height:52vh;overflow:auto">${QARI.map(q=>`<button class="srow" data-qari="${q[0]}" style="min-height:52px">${q[0]===qari()[0]?'✅':'🎙️'} <b>${esc(q[1])}</b></button>`).join('')}</div></div>`)}
+function qariPick(){showPop(`<div class="card"><h2 style="font-size:20px">Choose a qari</h2><p class="note" style="margin:0 0 10px">Saad Al-Ghamdi is built in. The others stream online, so they need the internet.</p><div class="sl" style="max-height:52vh;overflow:auto">${QARI.map(q=>`<button class="srow" data-qari="${q[0]}" style="min-height:52px">${q[0]===qari()[0]?'✅':'🎙️'} <b>${esc(q[1])}</b></button>`).join('')}</div></div>`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qari]');if(!b)return;st.qari=b.dataset.qari;save();hidePop();stopPlay();const l=$('mQari');if(l)l.textContent='🎙️';if(!$('mset').hidden)mSettings();if(qOpen&&$('tQuran').classList.contains('on'))renderSurah();toast('Qari: '+qari()[1])});
 document.addEventListener('click',e=>{if(e.target.closest('[data-qpick]'))qariPick()});
 function playAyah(n,a){if(qari()[2])return playAyat(n,a-1,false);stopPlay();const tok=playTok;playSeg(n,a,tok).catch(()=>{if(tok===playTok)noAudio()})}
@@ -602,7 +609,7 @@ async function playAyat(n,from,all,own){
   const hl=a=>{document.querySelectorAll('.ayah.playing').forEach(x=>x.classList.remove('playing'));
     if(typeof mEnsure==='function'&&$('tMushaf').classList.contains('on'))mEnsure(n,a);
     const el=document.querySelector(`.tab.on .ayah${$('tMushaf').classList.contains('on')?`[data-su="${n}"]`:''}[data-i="${a-1}"]`);if(el){el.classList.add('playing');if(all)el.scrollIntoView({block:'center',behavior:'smooth'})}};
-  {const q=qari();if(q[2]&&!own){let at=from+1;try{await extAyat(q,n,from,all,tok,a=>{at=a;hl(a)},d.ayat.length)}catch(e){if(tok===playTok){qariFail();playAyat(n,at-1,all,1)}return}if(tok===playTok)stopPlay();return}}
+  {const q=qari();if(q[2]&&!own){let at=from+1;try{await(q[3]?surahAyat:extAyat)(q,n,from,all,tok,a=>{at=a;hl(a)},d.ayat.length)}catch(e){if(tok===playTok){qariFail();playAyat(n,at-1,all,1)}return}if(tok===playTok)stopPlay();return}}
   if(all&&from===0&&n!==1&&n!==9){try{await playFile('audio/basmala.mp4',tok)}catch(e){}}
   let a=from+1;
   while(a<=d.ayat.length&&tok===playTok){const ch=chunkFor(n,a);if(!ch){noAudio();break}
@@ -1571,7 +1578,7 @@ function mPick(){const p=$('mPanel'),M=st.mp||{s:1,a:1};if(!p.hidden){p.hidden=t
 function mSettings(){const o=$('mset');const fz=Math.round((st.mz||1)*100);
   o.innerHTML=`<div class="msh"><button class="mic" id="msBack" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><b>Settings</b></div>
   <div class="msb">
-   <h3>Reciter</h3><button class="msrow" data-qpick><span>${esc(qari()[1])}<small>Tap to choose from ${QARI.length} qaris</small></span><span class="msok">›</span></button><p class="note">Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0). Learn Arabic voice: AI voice made with tts_arabic by nipponjo, trained partly on the Arabic Speech Corpus by Nawar Halabi (CC BY 4.0), non-commercial use only.</p>
+   <h3>Reciter</h3><button class="msrow" data-qpick><span>${esc(qari()[1])}<small>Tap to choose from ${QARI.length} qaris</small></span><span class="msok">›</span></button><p class="note">Other qaris stream from EveryAyah. Ahmad Muhammad Amer streams from MP3Quran, with its ayah timings. Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0). Learn Arabic voice: AI voice made with tts_arabic by nipponjo, trained partly on the Arabic Speech Corpus by Nawar Halabi (CC BY 4.0), non-commercial use only.</p>
    <h3>Script</h3><div class="msrow"><span>Madani (Uthmani)<small>King Fahd Complex text</small></span><span class="msok">✓</span></div>
    <div class="msrow dim"><span>IndoPak<small>Coming soon</small></span></div>
    <h3>Display</h3>
