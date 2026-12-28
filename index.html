@@ -1758,28 +1758,26 @@ async function memPlay(){stopPlay();const tok=playTok,{s,a,b}=ME,rp=st.hzr||5,sl
     if(b>a)for(let y=a;y<=b&&ok();y++){say('Now all together');await one(y)}}catch(e){if(ok())noAudio()}
   if(ok()){say('Now hide the words and say it yourself.');stopPlay()}}
 // recite from memory: the words stay hidden and write themselves onto the page as you say them. The phone's own speech recognition does the listening
-function memRecStop(quiet){const r=ME&&ME.rec;if(!r)return;r.want=0;if(quiet){ME.rec=null;r.dead=1;try{r.sr.abort()}catch(e){}const b=$('memM');if(b){b.classList.remove('on');b.textContent='🎤 Recite'}return}
-  $('memP').textContent='Checking…';try{r.sr.stop()}catch(e){}setTimeout(()=>{if(!r.dead)memRecEnd(r)},1800)}
+function memRecStop(quiet){const r=ME&&ME.rec;if(!r)return;if(quiet){ME.rec=null;r.dead=1;r.ear.stop();const b=$('memM');if(b){b.classList.remove('on');b.textContent='🎤 Recite'}return}
+  if(r.end)return;r.end=1;$('memP').textContent='Checking…';setTimeout(()=>{if(!r.dead)memRecEnd(r)},700)}
 function memRecPaint(r,final){const m=recMatch(r.ws,r.base+' '+r.cur);let last=-1;m.forEach((v,i)=>{if(v.st!=='miss')last=i});
   m.forEach((v,i)=>{const el=r.els[i],g=v.st==='ok'?'ok':final||i<last?v.st:'';let c=g;if(!final&&(g==='bad'||g==='miss')){const h=(r.hit=r.hit||{});if(h[i]!==g){h[i]=g;c=el.dataset.c||''}}if((el.dataset.c||'')===c)return;if(!final&&(c==='bad'||c==='miss'))mstSound(r);el.dataset.c=c;el.classList.remove('ok','bad','miss');if(c)el.classList.add(c);el.classList.toggle('hid',!c)});
   const cur=r.els[Math.min(last+1,r.els.length-1)].closest('.memA');if(cur!==r.now){r.now=cur;document.querySelectorAll('.memA').forEach(x=>x.classList.toggle('now',x===cur&&!final));if(last>0&&!final)cur.scrollIntoView({block:'center',behavior:'smooth'})}
   r.m=m;r.last=last;return m}
-function memRecEnd(r){if(r.dead)return;r.dead=1;if(!ME||ME.rec!==r)return;ME.rec=null;const b=$('memM');if(b){b.classList.remove('on');b.textContent='🎤 Try again'}document.querySelectorAll('.memA.now').forEach(x=>x.classList.remove('now'));
+function memRecEnd(r){if(r.dead)return;r.dead=1;r.ear.stop();if(!ME||ME.rec!==r)return;ME.rec=null;const b=$('memM');if(b){b.classList.remove('on');b.textContent='🎤 Try again'}document.querySelectorAll('.memA.now').forEach(x=>x.classList.remove('now'));
   if(!(r.base+r.cur).trim()){document.querySelectorAll('[data-mw]').forEach(w=>w.classList.toggle('hid',ME.hid.has(w.dataset.mw)));$('memP').textContent=r.err||'I didn\'t hear anything. Tap Recite and try again.';return}
   const m=memRecPaint(r,true),n=m.length,ok=m.filter(v=>v.st==='ok').length,pc=Math.round(ok/n*100);ME.hid.clear();
   if(pc>=90){ME.lv=3;ME.sure=1;$('memP').textContent=`${ok} of ${n} words, ma sha Allah! Tap "I know it" to save it.`;fx([['cork'],['applause',.15,1.3],['cheer',.2]])}
   else{$('memP').textContent=`${ok} of ${n} words. Check the ${m.some(v=>v.st==='bad')?'red':'yellow'} ones, then try again.`;sfx(0)}
   if(!$('memKy')){const k=document.createElement('div');k.id='memKy';k.className='memKey';k.innerHTML='<b style="color:#5fd99a">Green: right</b><b style="color:#ff8d76">Red: sounded different</b><b style="color:#ffc65c">Yellow: not heard</b><span>It checks the words, not your tajweed, and it can mishear.</span>';$('memL').after(k)}}
-function memRecHelp(err){const brave=!SR||err==='network'||err==='language-not-supported',href=location.href.split('#')[0];
+function memRecHelp(err){if(err==='deaf'){showPop(`<div class="card"><h2 style="font-size:20px;margin:0 0 6px">The mic is stuck</h2><p class="note" style="margin:0">This is a bug in some iPhone updates. Swipe Iqra away to close it fully, open it again, and it will hear you.</p><button class="btn g full" id="mrX" style="margin-top:12px">OK</button></div>`);$('mrX').onclick=hidePop;return}
+  const brave=!SR||err==='network'||err==='language-not-supported',href=location.href.split('#')[0];
   showPop(`<div class="card"><h2 style="font-size:20px;margin:0 0 6px">${window.claude?'The mic is blocked here':brave?'This browser can\'t listen':'Let Iqra hear you'}</h2>${window.claude?'<p class="note">Claude blocks the microphone. Use the real app: yaqram.github.io/iqra</p>':`<ol class="note" style="padding-left:18px;margin:0">${brave?'':'<li>Tap <b>Allow</b> when it asks for the microphone and speech recognition.</li>'}<li>iPhone: open Iqra in <b>Safari</b>. Android: use <b>Chrome</b>. Brave and Firefox don't support this.</li><li>iPhone: <b>Settings, General, Keyboard, Enable Dictation</b> must be on.</li></ol><p class="note" style="word-break:break-all">${esc(href)}</p>`}<button class="btn ghost full" id="mrX" style="margin-top:8px">OK</button></div>`);$('mrX').onclick=hidePop}
 function memRec(){if(!SR||window.claude)return memRecHelp('');stopPlay();const {s,a,b}=ME,ws=[],els=[];for(let y=a;y<=b;y++)cache[s].ayat[y-1][0].forEach((w,i)=>{ws.push(w);els.push(document.querySelector(`[data-mw="${y}:${i}"]`))});
   els.forEach(e=>{e.classList.remove('ok','bad','miss');e.classList.add('hid');delete e.dataset.c});const r={ws,els,base:'',cur:'',want:1,quick:0,n:0};ME.rec=r;const bt=$('memM');bt.classList.add('on');bt.textContent='■ Stop';$('memP').textContent='Listening… start reciting';
-  const go=()=>{if(r.dead||!r.want)return memRecEnd(r);const q=new SR(),t0=Date.now();let got=0;r.sr=q;q.lang='ar-SA';q.continuous=true;q.interimResults=true;q.maxAlternatives=1;
-    q.onresult=ev=>{if(r.dead||r.sr!==q)return;got=1;let t='';for(let k=0;k<ev.results.length;k++)t+=' '+ev.results[k][0].transcript;r.cur=t;const m=memRecPaint(r,false);$('memP').textContent=`${m.filter(v=>v.st==='ok').length} of ${ws.length} words`;
-      if(m[ws.length-1].st==='ok'&&m.filter(v=>v.st==='ok').length>=ws.length*.7&&!r.fin){r.fin=1;setTimeout(()=>{if(ME&&ME.rec===r)memRecStop()},900)}};
-    q.onerror=ev=>{if(r.dead)return;if(/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(ev.error)){r.want=0;r.err='The microphone didn\'t start.';memRecHelp(ev.error)}};
-    q.onend=()=>{if(r.dead||r.sr!==q)return;r.base+=' '+r.cur;r.cur='';r.quick=got||Date.now()-t0>2500?0:r.quick+1;if(!r.want||r.quick>3||++r.n>60)return memRecEnd(r);setTimeout(go,120)};
-    try{q.start()}catch(e){r.want=0;r.err='The microphone didn\'t start.';memRecHelp('');memRecEnd(r)}};go()}
+  r.ear=hearStart({state:x=>{if(!r.dead&&!r.cur)$('memP').textContent=x==='wait'?'Getting the mic ready…':'Listening… start reciting'},
+    text:x=>{if(r.dead)return;r.cur=x;const m=memRecPaint(r,false),ok=m.filter(v=>v.st==='ok').length;$('memP').textContent=`${ok} of ${ws.length} words`;if(m[ws.length-1].st==='ok'&&ok>=ws.length*.7&&!r.fin){r.fin=1;setTimeout(()=>{if(ME&&ME.rec===r)memRecStop()},900)}},
+    err:e=>{r.err='The microphone didn\'t start.';memRecHelp(e);if(!r.dead)setTimeout(()=>memRecEnd(r),0)},end:()=>memRecEnd(r)})}
 function memKnow(good){const {s,a,b}=ME;st.hz=st.hz||{};
   if(good&&ME.lv<3&&!ME.sure){ME.lv=3;ME.sure=1;stopPlay();memHide();memDraw();$('memP').textContent='Say it from memory first, then tap "I know it" again.';return}
   stopPlay();for(let y=a;y<=b;y++){const k=s+':'+y,v=st.hz[k];if(!good)st.hz[k]=[0,Date.now()+864e5];else if(!v)st.hz[k]=[1,Date.now()+864e5];else if(v[1]<=Date.now()){const x=Math.min(v[0]+1,5);st.hz[k]=[x,Date.now()+MINT[x]*864e5]}}
@@ -1795,14 +1793,28 @@ $('mem').addEventListener('change',async e=>{if(!ME)return;const v=+e.target.val
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mem]');if(b)openMem(+b.dataset.mem,1)});
 
 // ---------- RECITE: pick a surah, or just start and the app works out which one it is ----------
-// phone speech recognition that keeps going through pauses. on.text gets everything heard so far
-function hearStart(on){const r={base:'',cur:'',quick:0,n:0,live:1};
-  const go=()=>{if(!r.live)return;const q=new SR(),t0=Date.now();let got=0;r.sr=q;q.lang='ar-SA';q.continuous=true;q.interimResults=true;q.maxAlternatives=1;
-    q.onresult=ev=>{if(!r.live||r.sr!==q)return;got=1;let t='';for(let k=0;k<ev.results.length;k++)t+=' '+ev.results[k][0].transcript;r.cur=t;(r.follow||on.text)(r.base+' '+t)};
-    q.onerror=ev=>{if(r.live&&/not-allowed|audio-capture|network|language-not-supported/.test(ev.error)){r.live=0;on.err(ev.error)}};
-    q.onend=()=>{if(!r.live||r.sr!==q)return;r.base+=' '+r.cur;r.cur='';r.quick=got||Date.now()-t0>2500?0:r.quick+1;if(r.quick>3||++r.n>80){r.live=0;if(FOL&&FOL.r===r){folStop(1);return}return on.end()}setTimeout(go,120)};
-    try{q.start()}catch(e){r.live=0;on.err('')}};go();
-  r.stop=()=>{if(!r.live)return;r.live=0;try{r.sr.abort()}catch(e){}};return r}
+// Phone speech recognition that keeps going through pauses. on.text gets everything heard so far.
+// iPhones have a bug (WebKit 321436): once a listening session is cut short, every later one hears nothing. So on iPhone the session
+// is left open for a minute after Stop and used again, and if it did get cut, a very quiet spoken sound first wakes the mic up
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const EAR={q:null,who:null,cut:0,seen:0,words:[],idle:0,taint:0};
+const earWake=()=>new Promise(res=>{let d=0;const fin=()=>{if(!d){d=1;setTimeout(res,350)}};try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('آ');u.lang='ar-SA';u.volume=.05;u.rate=1.4;u.onend=u.onerror=fin;EAR.u=u;speechSynthesis.speak(u);setTimeout(fin,2600)}catch(e){fin()}});
+function earCut(){const q=EAR.q;EAR.q=null;clearTimeout(EAR.idle);if(q){EAR.cut=1;try{q.abort()}catch(e){}}}
+async function earGo(r){if(!r.live||EAR.who!==r)return;if(IOS&&EAR.cut){r.on.state&&r.on.state('wait');await earWake();EAR.cut=0;if(!r.live||EAR.who!==r||EAR.q)return}
+  const q=new SR(),t0=Date.now();q.lang='ar-SA';q.continuous=true;q.interimResults=true;q.maxAlternatives=1;q.got=0;EAR.q=q;EAR.words=[];EAR.taint=0;r.skip=0;
+  const w=()=>EAR.q===q&&EAR.who&&EAR.who.live?EAR.who:null;
+  q.onstart=()=>{const c=w();if(c&&c.on.state)c.on.state('on');if(IOS)setTimeout(()=>{const c=w();if(!c||q.got)return;if(!EAR.seen&&c.deaf<1&&!EAR.cutOnce)return;if(c.deaf++<2){EAR.cutOnce=1;earCut();earGo(c)}else{c.live=0;EAR.who=null;earCut();c.on.err('deaf')}},9000)};
+  q.onresult=ev=>{if(EAR.q!==q)return;q.got=1;EAR.seen=1;let t='';for(let k=0;k<ev.results.length;k++)t+=' '+ev.results[k][0].transcript;EAR.words=t.split(/\s+/).filter(Boolean);const c=w();if(!c)return;c.deaf=0;c.cur=EAR.words.slice(c.skip).join(' ');if(c.cur)(c.follow||c.on.text)(c.base+' '+c.cur)};
+  q.onerror=ev=>{const c=w();if(c&&/not-allowed|audio-capture|network|language-not-supported/.test(ev.error)){c.live=0;EAR.q=EAR.who=null;c.on.err(ev.error)}};
+  q.onend=()=>{if(EAR.q!==q)return;const c=w();EAR.q=null;clearTimeout(EAR.idle);if(!c)return;c.base+=' '+c.cur;c.cur='';c.quick=q.got||Date.now()-t0>2500?0:c.quick+1;if(c.quick>3||++c.n>80){c.live=0;EAR.who=null;if(FOL&&FOL.r===c){folStop(1);return}return c.on.end()}setTimeout(()=>earGo(c),120)};
+  try{q.start()}catch(e){r.live=0;EAR.q=EAR.who=null;r.on.err('')}}
+function hearStart(on){const r={on,base:'',cur:'',quick:0,n:0,live:1,deaf:0,skip:0};if(EAR.who)EAR.who.stop();clearTimeout(EAR.idle);EAR.who=r;
+  if(EAR.q&&EAR.taint)earCut();
+  if(EAR.q){r.skip=EAR.words.length;setTimeout(()=>on.state&&on.state('on'),0)}else earGo(r);
+  r.stop=()=>{if(!r.live)return;r.live=0;if(EAR.who===r)EAR.who=null;if(!IOS)return earCut();
+    if(AU)AU.addEventListener('play',()=>{EAR.taint=1},{once:true});clearTimeout(EAR.idle);EAR.idle=setTimeout(earCut,60000)};return r}
+addEventListener('pagehide',()=>{if(EAR.q)earCut()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&EAR.q&&!EAR.who)earCut()});
 // every word of the Quran in plain letters, with where each one sits
 let FD=null;function fdLoad(){if(!FD)FD=getJ('data/find.json').then(S=>{const F={w:[],s:[],a:[],pos:new Map()};S.forEach((t,i)=>t.split('|').forEach((y,k)=>y.split(' ').forEach(w=>{const sk=fdSk(w);if(sk){let l=F.pos.get(sk);if(!l)F.pos.set(sk,l=[]);l.push(F.w.length)}F.w.push(w);F.s.push(i+1);F.a.push(k+1)})));return F}).catch(e=>{FD=null;throw e});return FD}
 const fdSk=w=>w.replace(/[اوي]/g,'');
@@ -1829,7 +1841,7 @@ function recClose(){if(RCO)RCO.stop();RCO=null;$('rec').hidden=true;document.bod
 function recIdle(h,p){if(RCO)RCO.stop();RCO=null;if($('rec').hidden)return;$('rcM').classList.remove('on');$('rcM').textContent='🎤';$('rcH').textContent=h;$('rcP').textContent=p}
 async function recListen(){if(RCO){const c=RCO.c||[];recIdle(c.length?'Is it one of these?':'I couldn\'t find it',c.length?'':'Recite a bit more, or pick the surah below.');return recMaybe(c)}
   if(!SR||window.claude)return memRecHelp('');$('rcL').innerHTML='';$('rcT').textContent='';$('rcM').classList.add('on');$('rcM').textContent='■';$('rcH').textContent='Listening…';$('rcP').textContent='Recite a few words';
-  let F=null,t=0,lastT='';const r=RCO=hearStart({text:x=>{lastT=x;if(!t)t=setTimeout(()=>{t=0;chk()},220)},err:e=>{recIdle('Start reciting','The microphone didn\'t start.');memRecHelp(e)},end:()=>{const c=r.c||[];recIdle(c.length?'Is it one of these?':'I didn\'t hear anything',c.length?'':'Tap the mic and try again.');recMaybe(c)}});
+  let F=null,t=0,lastT='';const r=RCO=hearStart({state:x=>{if(!lastT&&RCO){$('rcH').textContent=x==='wait'?'Getting the mic ready…':'Listening…'}},text:x=>{lastT=x;if(!t)t=setTimeout(()=>{t=0;chk()},220)},err:e=>{recIdle('Start reciting',e==='deaf'?'The mic is stuck.':'The microphone didn\'t start.');memRecHelp(e)},end:()=>{const c=r.c||[];recIdle(c.length?'Is it one of these?':'I didn\'t hear anything',c.length?'':'Tap the mic and try again.');recMaybe(c)}});
   const chk=()=>{if(RCO!==r)return;$('rcT').textContent=lastT.trim().split(/\s+/).slice(-12).join(' ');if(!F)return;const z=fdSure(F,lastT);r.c=z.c.filter(x=>x.q>=.5).slice(0,4);if(z.sure)return recFound(z.sure,r,F,lastT);if(z.H.length>5)$('rcP').textContent=z.c[0]&&z.c[0].q>.6?'Nearly got it, keep going…':'Keep going…'};
   try{F=await fdLoad();if(lastT)chk()}catch(e){recIdle('Start reciting','Couldn\'t load. Check your connection.')}}
 function recMaybe(c){$('rcL').innerHTML=c.map(x=>`<button class="srow" data-rg="${x.s}:${x.a}" style="margin-top:8px"><span class="no">${x.s}</span><span><b>${esc(SUR[x.s-1][2])}</b><small>Ayah ${x.a}</small></span></button>`).join('')}
@@ -1841,7 +1853,7 @@ let mstT=0;function mstSound(){const n=Date.now();if(n-mstT<900)return;mstT=n;tr
 let FOL=null,MST_X=null;
 const fdMap={};function fdWi(s,a){const k=s+':'+a;if(!fdMap[k]&&cache[s])fdMap[k]=cache[s].ayat[a-1][0].flatMap((w,i)=>mqSay(w[0]).split(' ').map(nAr).filter(Boolean).map(()=>i));return fdMap[k]||[]}
 function fdAt(F,p){let b=p;while(b&&F.s[b-1]===F.s[p]&&F.a[b-1]===F.a[p])b--;return{s:F.s[p],a:F.a[p],w:fdWi(F.s[p],F.a[p])[p-b]}}
-async function recFound(t,r,F,text){RCO=null;fx([['cork']]);const at=F.a[t.last],f=FOL={r,F,p:t.last,s:t.s,a:at,mk:new Map(),hit:{},n0:t.first,done:0};MST_X=f;document.body.classList.add('fol');let tm=0;f.tx=text;
+async function recFound(t,r,F,text){RCO=null;const at=F.a[t.last],f=FOL={r,F,p:t.last,s:t.s,a:at,mk:new Map(),hit:{},n0:t.first,done:0};MST_X=f;document.body.classList.add('fol');let tm=0;f.tx=text;
   r.follow=x=>{f.tx=x;if(FOL===f&&!tm)tm=setTimeout(()=>{tm=0;if(FOL===f)folStep(f)},220)};
   await recGo(t.s,at);if(FOL!==f)return;toast(`${SUR[t.s-1][2]}, ayah ${t.a}`);folBar();folStep(f);setTimeout(()=>{if(FOL===f)folMark()},700)}
 function folStep(f,final){const F=f.F,H=fdWords(f.tx);if(H.length<3)return;const L=H.slice(-7),c=fdFind(F,L,f.p-12,f.p+45).find(c=>c.q>=.6);let moved=0;
