@@ -404,7 +404,7 @@ nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-we
 #fxc{position:fixed;inset:0;width:100%;height:100%;z-index:120;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.fin *,#ls.quake #ex{animation:none!important}.fin .wave{display:none}}
 .wrap,#ls>*{position:relative;z-index:1}
-#ls>#fly{position:absolute;left:0;right:0;pointer-events:none}#fly.clip{overflow:hidden}
+#ls>#fly{position:absolute;left:0;right:0;pointer-events:none;z-index:0}#ls>#fly.front{z-index:1}#ex .q{text-shadow:0 0 5px var(--bg),0 0 5px var(--bg),0 0 9px var(--bg)}#fly.clip{overflow:hidden}
 #fly .bird{position:absolute;left:0;top:0;will-change:transform}#fly .bird.flip svg{transform:scaleX(-1);animation:none}
 .bf{width:100%;height:100%;overflow:visible;display:block}.bf .wg{transform-origin:72px 64px;animation:flap .15s ease-in-out infinite alternate}.bf .far{animation-delay:-.04s}@keyframes flap{from{transform:scaleY(1) rotate(-4deg)}to{transform:scaleY(-.55) rotate(10deg)}}
 .prompt .hud{scale:var(--hs,1);transition:scale .5s cubic-bezier(.3,1.8,.5,1);flex:none}.fbm .hud{scale:var(--hs,1);transition:scale .5s .1s cubic-bezier(.3,1.8,.5,1)}
@@ -425,7 +425,7 @@ nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-we
 .gls{position:absolute;width:62%;left:52%;top:58%;overflow:visible}
 .bob{display:block;position:absolute;inset:0;animation:bob 1s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
 .glassB{position:absolute;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.glassB.flip .bob>svg{transform:scaleX(-1)}.glassB.flip .gls{left:auto;right:52%}.glassB.flip>i{left:auto;right:0;transform-origin:100% 50%;animation-name:pulse3;transform:none}@keyframes pulse3{to{transform:scale(1.1)}}
-.glassB>i,.lens .tip{position:absolute;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;background:var(--gold);color:#1b1408;border-radius:99px;padding:3px 10px}.glassB>i{left:50%;top:-14px;transform:translateX(-50%);animation:pulse2 .8s ease-in-out infinite alternate}@keyframes pulse2{to{transform:translateX(-50%) scale(1.1)}}
+.glassB>i,.lens .tip{position:absolute;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;background:var(--gold);color:#1b1408;border-radius:99px;padding:3px 10px}.glassB>i{left:0;top:-14px;transform-origin:0 50%;animation:pulse3 .8s ease-in-out infinite alternate}@keyframes pulse2{to{transform:translateX(-50%) scale(1.1)}}
 .lens{position:absolute;left:0;top:0;width:176px;height:176px;pointer-events:auto;touch-action:none;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none}
 .rim{position:absolute;inset:0;border-radius:50%;border:6px solid #d9a02b;overflow:hidden;background:var(--bg);box-shadow:0 10px 28px #0007,inset 0 0 0 2px #7a4b1d;animation:lensIn .4s cubic-bezier(.3,1.5,.5,1)}@keyframes lensIn{from{transform:scale(.2)}}
 .rim u{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff4 0,#fff0 34%);box-shadow:inset 0 0 18px #0004;pointer-events:none}
@@ -1779,51 +1779,25 @@ async function bdTrip(tk,to,s,stay){const A=bdArea(),left=Math.random()<.5,edge=
   const end=BD.home?(r=>({x:r.x+r.w/2-s/2,y:r.y+r.h/2-s/2}))(bdRect(BD.home)):edge(p.x<A.w/2);
   await bdFly(d,p,end,1100,40);if(BD.tk!==tk)return;d.remove();if(BD.home)BD.home.style.visibility='';BD.home=null;BD.mode=''}
 const bdSit=(size,flip,cls='')=>bdMake(size,`<svg class="hud" viewBox="0 0 120 120" aria-hidden="true" style="width:100%;height:100%"><use href="#hud"/></svg>`,cls+(flip?' flip':''));
-// pokes its head in from a side, the top or behind the bottom bar, has a look, and ducks out
-async function bdPeek(tk,s=96,big=0){const A=bdArea(),k=pick(big?['l','r','b']:['l','r','t','b','l','r']);if(big&&bdHush())fx([['boink',.2]]);bdLeave(s);$('fly').className='clip';const d=bdSit(s,k==='r'||(k!=='l'&&Math.random()<.5));
-  const y=big?A.h*.3:A.h*(.15+Math.random()*.55),x=big?(A.w-s)/2:A.w*(.15+Math.random()*.5),P={l:[[-s,y,18],[-s*.3,y,14]],r:[[A.w,y,-18],[A.w-s*.7,y,-14]],t:[[x,-s,180],[x,-s*.36,180]],b:[[x,A.h,0],[x,A.h-s*.64,0]]}[k];
-  const T=([a,b,r],w=0)=>`translate(${a}px,${b}px) rotate(${r+w}deg)`,o=P[0],i=P[1];
-  await d.animate([{transform:T(o)},{transform:T(i),offset:.14,easing:'ease-in-out'},{transform:T(i,7),offset:.3},{transform:T(i,-6),offset:.48},{transform:T(i,8),offset:.64},{transform:T(i),offset:.84},{transform:T(o)}],{duration:big?3000:3800,fill:'forwards'}).finished.catch(()=>{});
-  if(BD.tk!==tk)return;d.remove();if(BD.home)BD.home.style.visibility='';BD.home=null;BD.mode=''}
-// lands on the answer you just picked and has a good look at it
-function bdLook(el){if(!bdOn()||calmMotion()||BD.mode==='glass'||BD.mode==='lens'||BD.mode==='look'||!R||!R.cur||R.cur.t==='match'||Math.random()<.4)return;bdStop();const tk=BD.tk,s=60,A=bdArea(),r=bdRect(el);if(r.y<40||r.y>A.h)return bdPlan(tk);BD.mode='look';
-  bdTrip(tk,[{x:Math.min(A.w-s-4,r.x+r.w-s-2),y:r.y-s+12,lift:50}],s,async(d,p)=>{d.style.visibility='hidden';const t=bdSit(s,1);t.animate([0,-12,6,-14,0].map(g=>({transform:`translate(${p.x}px,${p.y}px) rotate(${g}deg)`})),{duration:1900,easing:'ease-in-out',fill:'forwards'});const ok=await bdWait(1900,tk);if(ok){t.remove();d.style.visibility=''}return ok}).then(()=>{if(BD.tk===tk)bdPlan(tk)})}
 // ---- his tricks: each one gets a start point, plays out, then he goes back to his place. Sizes run from tiny to giant ----
 const bdAn=(d,K,ms,o={})=>d.animate(K,{duration:ms,fill:'forwards',easing:'ease-in-out',...o}).finished.catch(()=>{});
 const bdT=(x,y,k=1,r=0,f=1)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${k*f},${k})`});
 const bdFx=l=>{if(bdHush())fx(l)};
+// the biggest open strip on the page, so he flies where there's nothing to read or tap
+function bdAir(A){const B=[...document.querySelectorAll('#ex .q,#ex .prompt,#ex .opt,#ex .btn,#ex .tile,#ex .card,#ex .pic,#ex .hintB,#ex .ans,#ex .cant,#ex .note,#ex .intro,#ex .cantT')].map(bdRect).filter(b=>b.h>0&&b.y<A.h&&b.y+b.h>0).sort((a,b)=>a.y-b.y);let end=0,best={y:0,h:0};for(const b of B){if(b.y-end>best.h)best={y:end,h:b.y-end};end=Math.max(end,b.y+b.h)}if(A.h-end>best.h)best={y:end,h:A.h-end};return best.h>=70?best:{y:20,h:A.h*.7}}
 const BDACTS={
  // comes from far away, right up to the screen, and off past you
- async swoop(ok,A,p){const s=100,f=Math.random()<.5?1:-1,X=f>0?[-60,A.w*.5-50,A.w+140]:[A.w-20,A.w*.5-50,-240],d=bdMake(s,BIRD_FLY);if(bdHush())tsfx('swish');
-  await bdAn(d,[{...bdT(X[0],A.h*.12,.2,0,f),easing:'ease-in'},{...bdT(X[1],A.h*.38,2.7,10*f,f),offset:.55,easing:'ease-out'},bdT(X[2],A.h*.05,1.5,-22*f,f)],2700,{easing:'linear'})},
+ async swoop(ok,A,p){const s=100,f=Math.random()<.5?1:-1,X=f>0?[-60,A.w*.5-50,A.w+140]:[A.w-20,A.w*.5-50,-240],a=bdAir(A),K=Math.min(1.9,a.h/s*.9),Y=a.y+a.h/2-s/2,d=bdMake(s,BIRD_FLY);if(bdHush())tsfx('swish');
+  await bdAn(d,[{...bdT(X[0],a.y,.2,0,f),easing:'ease-in'},{...bdT(X[1],Y,K,10*f,f),offset:.55,easing:'ease-out'},bdT(X[2],a.y,K*.7,-22*f,f)],2700,{easing:'linear'})},
  // loop the loop
- async loop(ok,A,p){const s=84,d=bdMake(s,BIRD_FLY),r=Math.min(100,A.h*.2),cx=A.w/2-s/2,cy=A.h*.42,K=[],n=48;for(let i=0;i<=n;i++){const t=i/n;if(t<.25)K.push(bdT(-s+(cx+s)*t/.25,cy+r,.8+t));else if(t<=.75){const a=(t-.25)/.5*2*Math.PI*2;K.push(bdT(cx+Math.sin(a)*r,cy+Math.cos(a)*r,1.05+.35*Math.sin(a/2),-a*57.3))}else K.push(bdT(cx+(A.w+s-cx)*(t-.75)/.25,cy+r-(t-.75)*200,1.05,-720-10))}if(bdHush())tsfx('swish');await bdAn(d,K,4200,{easing:'linear'})},
- // flies into the glass, sticks, and slides down it
- async splat(ok,A,p){const s=90,x=A.w*(.3+Math.random()*.4)-s/2,y=A.h*.22,d=bdMake(s,BIRD_FLY);await bdAn(d,[bdT(p.x,p.y,.5),bdT(x,y,2)],900,{easing:'cubic-bezier(.6,0,1,.8)'});if(!ok())return;d.remove();const t=bdSit(s);bdFx([['boink']]);
-  await bdAn(t,[bdT(x,y,2),{transform:`translate(${x}px,${y}px) scale(2.7,1.5)`},{transform:`translate(${x}px,${y}px) scale(2.1,1.9)`}],420);if(!(await bdWait(500,BD.tk))||!ok())return;bdFx([['squeak']]);
-  await bdAn(t,[bdT(x,y,2),{...bdT(x,y+A.h*.18,2,-7),offset:.35},{...bdT(x,y+A.h*.24,2,6),offset:.55},bdT(x,A.h+s,2,-12)],2300,{easing:'ease-in'})},
- // hops along the bottom, stops to look up at you, hops on
- async hop(ok,A,p){const s=pick([44,64,92]),f=Math.random()<.5?1:-1,d=bdSit(s,f<0),y=A.h-s+4,n=7,a=f>0?-s:A.w,st1=(A.w+s)/n*f;
-  for(let i=0;i<n;i++){const x0=a+st1*i,x1=a+st1*(i+1),h=s*.8;if(i%2)bdFx([['boink',0,.5]]);await bdAn(d,[{transform:`translate(${x0}px,${y+4}px) scale(1.12,.85)`},{transform:`translate(${(x0+x1)/2}px,${y-h}px) scale(.94,1.1)`,offset:.5},{transform:`translate(${x1}px,${y+4}px) scale(1.12,.85)`}],420);if(!ok())return;
-   if(i===3){await bdAn(d,[bdT(x1,y),bdT(x1,y,1,-16*f),bdT(x1,y,1,-16*f),bdT(x1,y,1,10*f),bdT(x1,y)],1500);if(!ok())return}}},
- // puffs up like a balloon, then whizzes off as the air comes out
- async puff(ok,A,p){const s=80,x=Math.max(20,Math.min(A.w-s-20,p.x)),y=Math.max(30,Math.min(A.h-s-40,p.y)),d=bdSit(s),X=A.w*.5-s/2,Y=A.h*.45-s/2;await bdAn(d,[bdT(x,y),bdT(X,Y,1.1)],600);if(!ok())return;
-  await bdAn(d,[bdT(X,Y,1.1),bdT(X,Y,1.7,-5),bdT(X,Y,1.5,4),bdT(X,Y,2.4,-5),bdT(X,Y,2.2,5),bdT(X,Y,3.1,-3),bdT(X,Y,3.200,3)],2100);if(!ok())return;bdFx([['raspberry']]);
-  const K=[bdT(X,Y,3.200)];for(let i=1;i<9;i++)K.push(bdT(Math.random()*(A.w-s),Math.random()*(A.h-s),3.200-i*.36,i*150));K.push(bdT(A.w*.5,-s,.2,1500));await bdAn(d,K,2100,{easing:'linear'})},
+ async loop(ok,A,p){const s=84,d=bdMake(s,BIRD_FLY),air=bdAir(A),r=Math.max(18,Math.min(100,(air.h-s)/2)),cx=A.w/2-s/2,cy=air.y+air.h/2-s/2,K=[],n=48;for(let i=0;i<=n;i++){const t=i/n;if(t<.25)K.push(bdT(-s+(cx+s)*t/.25,cy+r,.8+t));else if(t<=.75){const a=(t-.25)/.5*2*Math.PI*2;K.push(bdT(cx+Math.sin(a)*r,cy+Math.cos(a)*r,1.05+.35*Math.sin(a/2),-a*57.3))}else K.push(bdT(cx+(A.w+s-cx)*(t-.75)/.25,cy+r-(t-.75)*r*2,1.05,-720-10))}if(bdHush())tsfx('swish');await bdAn(d,K,4200,{easing:'linear'})},
  // the whole family flies past
- async flock(ok,A,p){const f=Math.random()<.5?1:-1,y=A.h*(.12+Math.random()*.4);if(bdHush())tsfx('swish');await Promise.all([[0,96],[1,62],[1,54],[2,44],[2,66],[3,36],[3,42]].map(([k,s],i)=>{const d=bdMake(s,BIRD_FLY),yy=y+(i%2?1:-1)*k*34,go=t=>f>0?-s-k*52+(A.w+s*2+260)*t:A.w+k*52-(A.w+s*2+260)*t;return bdAn(d,[0,.25,.5,.75,1].map((t,j)=>bdT(go(t),yy+(j%2?-14:10),1,0,f)),3600+i*70,{easing:'linear'})}))},
- // nods off in the corner, then wakes up with a jump
- async snooze(ok,A,p){const s=78,x=A.w-s-10,y=A.h-s+4,d=bdSit(s,1,'zz');d.firstChild.insertAdjacentHTML('beforeend','<g class="lid"><circle cx="77" cy="42" r="9" fill="#f29a38"/><path d="M69 42q8 6 15 0" stroke="#1b1b1b" stroke-width="3" fill="none" stroke-linecap="round"/></g>');await bdAn(d,[bdT(x,A.h),bdT(x,y)],500);if(!ok())return;const z=document.createElement('div');z.className='zzz';z.style.cssText=`left:${x-6}px;top:${y-14}px`;z.innerHTML='<b>z</b><b>z</b><b>Z</b>';$('fly').appendChild(z);
-  await bdAn(d,[bdT(x,y),bdT(x,y+3,1.04,-10),bdT(x,y,1,-14),bdT(x,y+3,1.05,-18),bdT(x,y,1,-20),bdT(x,y+3,1.05,-22)],4200);if(!ok())return;z.remove();d.querySelector('.lid').remove();bdFx([['boink']]);await bdAn(d,[bdT(x,y,1,-22),bdT(x,y-70,1.25,12),bdT(x,y,1),bdT(x,y,1,8),bdT(x,A.h+10,1)],1300)},
- // shrinks right down and races round the question
- async zoom(ok,A,p){const q=document.querySelector('#ex .prompt .say')||document.querySelector('#ex .pic')||document.querySelector('#ex .q');if(!q)return;const r=bdRect(q),s=34,l=r.x-s*.5,R0=Math.min(A.w-s,r.x+r.w-s*.5),t=r.y-s*.7,b=r.y+r.h-s*.3,d=bdMake(s,BIRD_FLY);await bdAn(d,[bdT(p.x,p.y,2.2),bdT(l,t,1)],600);if(!ok())return;if(bdHush())tsfx('swish');
-  const K=[];for(let i=0;i<3;i++)K.push(bdT(l,t),bdT(R0,t),bdT(R0,t+1,1,90),bdT(R0,b,1,90),bdT(R0,b+1,1,0,-1),bdT(l,b,1,0,-1),bdT(l,b-1,1,-90),bdT(l,t+1,1,-90));const w=[0,.3,.31,.49,.5,.8,.81,.99];await bdAn(d,K.map((k,i)=>({...k,offset:(Math.floor(i/8)+w[i%8])/3})),3000,{easing:'linear'});if(!ok())return;await bdAn(d,[bdT(l,t),bdT(p.x,p.y,2.2)],600)}
+ async flock(ok,A,p){const f=Math.random()<.5?1:-1,air=bdAir(A),gap=Math.min(34,air.h/8),y=air.y+air.h/2-24;if(bdHush())tsfx('swish');await Promise.all([[0,96],[1,62],[1,54],[2,44],[2,66],[3,36],[3,42]].map(([k,s],i)=>{const d=bdMake(s,BIRD_FLY),yy=y+(i%2?1:-1)*k*gap,go=t=>f>0?-s-k*52+(A.w+s*2+260)*t:A.w+k*52-(A.w+s*2+260)*t;return bdAn(d,[0,.25,.5,.75,1].map((t,j)=>bdT(go(t),yy+(j%2?-14:10),1,0,f)),3600+i*70,{easing:'linear'})}))},
 };
 const BDBAG=[];
 // plays the next trick from a shuffled bag, so they all come round before any repeats
-async function bdDo(tk,name){if(!BDBAG.length)BDBAG.push(...shuf(['trip','peek','giant',...Object.keys(BDACTS)]));const k=name||BDBAG.pop(),A=bdArea();BD.last=k;
-  if(k==='peek')return bdPeek(tk,pick([54,96,140]));if(k==='giant')return bdPeek(tk,Math.min(280,A.w*.7),1);
-  if(k==='trip'){const s=pick([52,88,130]),l=Math.random()<.5,to=[];for(let i=0;i<2;i++)to.push({x:(i%2?l:!l)?A.w*.06:A.w*.94-s,y:20+Math.random()*(A.h*.6),lift:30+Math.random()*70});return bdTrip(tk,to,s)}
+async function bdDo(tk,name){if(!BDBAG.length)BDBAG.push(...shuf(['trip','trip','trip',...Object.keys(BDACTS)]));const k=name||BDBAG.pop(),A=bdArea();BD.last=k;
+  if(k==='trip'){const a=bdAir(A),s=Math.min(pick([44,76,120,150]),Math.max(44,a.h-8)),l=Math.random()<.5,to=[];for(let i=0;i<2;i++)to.push({x:(i%2?l:!l)?A.w*.06:A.w*.94-s,y:a.y+4+Math.random()*Math.max(0,a.h-s-8),lift:Math.min(a.h*.3,20+Math.random()*50)});return bdTrip(tk,to,s)}
   $('fly').className='clip';const p=bdLeave(80)||{x:Math.random()<.5?-90:A.w+10,y:A.h*.2};await BDACTS[k](()=>BD.tk===tk,A,p);if(BD.tk!==tk)return;$('fly').innerHTML='';if(BD.home)BD.home.style.visibility='';BD.home=null;BD.mode=''}
 // he grows a bit with every right answer in a row, and a wrong one shrinks him
 function bdGrow(ok){if(!R)return;R.run=ok?Math.max(0,R.run||0)+1:-1;$('ls').style.setProperty('--hs',R.run<0?.62:Math.min(1.4,1+(R.run-1)*.08))}
@@ -1842,9 +1816,9 @@ function gemAt(H){const g=document.createRange();g.selectNodeContents(H.el);let 
 // finds a spot that covers as little as possible
 function bdSpot(w,h){const A=bdArea(),B=[...document.querySelectorAll('#ex .q,#ex .prompt .say,#ex .opt,#ex .btn,#ex .tile,#ex .card,#ex .pic,#ex .hintB,#ex .ans,#ex .cant,#ex .note')].map(e=>({...bdRect(e),k:e.matches('.opt,.btn,.tile,.hintB,.cant')?6:1}));let best=null;
   for(let y=6;y<=A.h-h-6;y+=14)for(const x of[A.w-w-8,8,(A.w-w)/2]){let c=0;for(const b of B)c+=Math.max(0,Math.min(x+w,b.x+b.w)-Math.max(x,b.x))*Math.max(0,Math.min(y+h,b.y+b.h)-Math.max(y,b.y))*b.k;if(!best||c<best.c-1)best={x,y,c}}return best||{x:A.w-w-8,y:6}}
-async function bdOffer(tk){if(!(await bdWait(900,tk))||!bdOn())return;BD.mode='glass';const s=84,A=bdArea(),p=bdSpot(s,s+18),from=bdLeave(s)||{x:A.w+10,y:30};
+async function bdOffer(tk){if(!(await bdWait(900,tk))||!bdOn())return;BD.mode='glass';const s=72,W=104,A=bdArea(),p=bdSpot(W,s+18),rt=p.x+W/2>=A.w/2;if(rt)p.x+=W-s;if(p.c>0){R.hid=null;R.mag=R.qn+1;BD.mode='';return calmMotion()?0:bdPlan(tk)}const from=bdLeave(s)||{x:A.w+10,y:30};
   const d=bdMake(s,BIRD_FLY+GLASS);if(calmMotion())d.style.transform=`translate(${p.x}px,${p.y+14}px)`;else{if(bdHush())tsfx('swish');await bdFly(d,from,{x:p.x,y:p.y+14},1300,60);if(BD.tk!==tk)return}
-  d.remove();const b=document.createElement('button');b.className='glassB'+(p.x>A.w/2?' flip':'');b.id='glassB';b.setAttribute('aria-label','A gem is hidden behind a word. Tap for the magnifying glass, or just carry on.');b.style.cssText=`left:${p.x}px;top:${p.y+14}px;width:${s}px;height:${s}px`;b.innerHTML=`<span class="bob">${BIRD_FLY}${GLASS}</span><i>Hidden gem!</i>`;$('fly').appendChild(b);
+  d.remove();$('fly').className='front';const b=document.createElement('button');b.className='glassB'+(rt?' flip':'');b.id='glassB';b.setAttribute('aria-label','A gem is hidden behind a word. Tap for the magnifying glass, or just carry on.');b.style.cssText=`left:${p.x}px;top:${p.y+14}px;width:${s}px;height:${s}px`;b.innerHTML=`<span class="bob">${BIRD_FLY}${GLASS}</span><i>Hidden gem!</i>`;$('fly').appendChild(b);
   b.onclick=()=>{if(BD.tk===tk)bdLens(tk,p.x+s/2,p.y+s/2)}}
 // the magnifying glass: a live, enlarged copy of the question that follows the lens
 function bdLens(tk,x,y){BD.mode='lens';const A=bdArea(),E=$('ex'),f=$('fly');f.innerHTML='';tsfx('pop');
@@ -1861,7 +1835,7 @@ function bdLens(tk,x,y){BD.mode='lens';const A=bdArea(),E=$('ex'),f=$('fly');f.i
     if(R.hid&&!L.dataset.off){const G=gemAt(R.hid);gm.style.left=G.x-ox+'px';gm.style.top=G.y+E.scrollTop+'px';const d=Math.hypot(G.x-px,G.y-py);if(L.dataset.mv&&!on){const h=d<75?2:d<150?1:0;if(L._h!==h){L._h=h;L.classList.toggle('hot',h===2);L.classList.toggle('warm',h===1);L.querySelector('.tip').textContent=['Cold... keep looking','Getting warmer!','Very hot!'][h]}}if(L.dataset.mv&&d<LR/LZ*.72){if(!on)on=now;else if(now-on>450)got()}else on=0}
     const hov=held||calmMotion()?0:Math.sin(now/420)*2.5;L.style.transform=`translate(${px-LR}px,${py-LR+hov}px)`;L.classList.toggle('lft',px>A.w*.56);
     C.style.transform=`translate(${LR-6-(px-ox)*LZ}px,${LR-6-(py+hov+E.scrollTop)*LZ}px) scale(${LZ})`;BD.raf=requestAnimationFrame(step)};BD.raf=requestAnimationFrame(step)}
-$('ex').addEventListener('click',e=>{const o=e.target.closest('.opt,.tile');if(o&&R&&R.state==='ask')setTimeout(()=>{const s=document.querySelector('#ex .opt.sel')||document.querySelector('#ans .tile:last-child');if(s)bdLook(s)},60)});
+
 // ---------- LESSON RUNNER ----------
 let R;
 function lessonPop(){if($('rv')&&!$('rv').hidden){rvClose();navPush('lesson',lessonPop);return}
@@ -2099,7 +2073,7 @@ function finish(){
   R.state='fin';
 }
 
-if(/selftest/.test(location.search)){window.__iq={streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdPeek,bdTrip,bdStop,bdOffer,bdLook,gemAt,gemHide,bdNew}}
+if(/selftest/.test(location.search)){window.__iq={streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
 {let n=0,t;$('logo').addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);if(n>=7){n=0;setDev(!st.dev)}})}
 // things ease into place as you scroll to them. They only move, never fade out, and what's already on screen is left alone
 {const what='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .kp>div,.tab.on .shopi';let io=null,seen=new WeakSet(),shown=new WeakMap(),lastY=scrollY,dir=1,W=innerWidth,wt;const calm=matchMedia('(prefers-reduced-motion:reduce)');
