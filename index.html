@@ -383,6 +383,15 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 .lf.ok,.lf.bad{animation:lfIn .32s cubic-bezier(.2,1.3,.4,1)}@keyframes lfIn{from{transform:translateY(40%)}}
 .lf.ok .hud{animation:finDance .22s ease-in-out 6 alternate}
 .lbar i{position:relative;overflow:hidden}.lbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:glint 2.6s infinite}@keyframes glint{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+/* report button and memorise page */
+.lh .rpB{width:38px;height:38px;flex:0 0 auto}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips button{min-height:42px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);color:inherit;font-weight:600;font-size:14px}.chips button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,transparent)}
+#memL{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#memL button{padding:4px 2px;font-size:clamp(11.5px,3.4vw,14px)}#rpN{width:100%;min-height:64px;font:500 16px Readex Pro,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
+#mem{position:fixed;inset:0;z-index:40;background:#0d1f2f;color:#f4f4f6;overflow-y:auto;--line:#4b6f8d}#mem .msh .mic{border-color:#4b6f8d}#mem h3{color:#a9bccb;font-size:14px;margin:16px 0 4px}#mem .msb{padding-bottom:calc(170px + env(safe-area-inset-bottom))}body:has(#mem:not([hidden])) #pop{z-index:45}
+.mctl3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.mctl3 label{font-size:13px;color:#a9bccb;min-width:0}
+.memA{border:1.5px solid #4b6f8d;border-radius:16px;padding:8px 12px;margin:10px 0;background:#14293c;direction:rtl;text-align:center;transition:border-color .2s}.memA.now{border-color:var(--gold)}
+.memA button{font-family:IqraQuran,serif;font-size:30px;line-height:2;color:#f4f4f6;padding:0 5px;border-radius:8px;transition:color .25s,background .25s}.memA button.hid{color:transparent;background:#294a66;box-shadow:inset 0 0 0 1px #4b6f8d;margin:3px 2px;line-height:1.75}.memA .no{font-size:14px;color:var(--gold);padding-inline:6px;font-family:Readex Pro,sans-serif}.memA small{display:block;direction:ltr;color:#a9bccb;font-size:14px;line-height:1.5;padding:4px 0}
+#memF{position:fixed;left:0;right:0;bottom:0;background:#14293c;border-top:1.5px solid #4b6f8d;padding:10px max(16px,calc(50vw - 304px)) calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px}#memF p{margin:0;text-align:center;font-size:14px;color:#dbe6ef;min-height:20px}#memF .row{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin:0}#memF .btn{padding:8px 4px;font-size:clamp(13px,3.7vw,15px);white-space:nowrap;gap:5px}#memM.on{background:var(--coral);animation:memPulse 1.4s ease-in-out infinite}@keyframes memPulse{50%{opacity:.72}}.memA button.ok{color:#5fd99a;animation:memIn .28s ease-out}.memA button.bad{color:#ff8d76;text-decoration:underline wavy 1.5px;text-underline-offset:6px;background:#ff5a3c22}.memA button.miss{color:#ffc65c;background:#ffb02e22}@keyframes memIn{from{opacity:0;transform:translateY(6px)}}.memKey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#a9bccb;margin:6px 0}.memKey b{font-weight:600}#memF .btn.ghost{color:#f4f4f6;border:1.5px solid #4b6f8d}
+.mtools:has(#mStop:not([hidden])) #mZm{display:none}@media(max-width:370px){.mtools{gap:4px;padding-inline:8px}.mtools .mic{width:36px;height:36px}.mctl3{grid-template-columns:1fr 1fr}.mctl3 label:first-child{grid-column:1/-1}}
 /* borders on anything you can press */
 .btn:not(.ghost),.jump,.mplay,.chest{border:1.5px solid light-dark(#00000038,#ffffff59)}.btn:disabled{border-color:light-dark(#c4d0da,#38597a)}.chest{line-height:52px}
 .mic,.lh .x{border:1.5px solid light-dark(#b9c7d4,#4b6f8d)}.top .mic,.mwrap .mic{border-color:#4b6f8d}.lh .x{border-radius:50%;font-size:20px;display:grid;place-items:center}
@@ -498,9 +507,10 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 
 <div id="pop"></div>
 <div id="mset" hidden></div>
+<div id="mem" hidden></div>
 
 <div id="ls">
- <div class="lh"><button class="x" id="lX" aria-label="Quit lesson">✕</button><div class="lbar"><i id="lBar"></i></div><div class="hearts"><svg width="24" height="24"><use href="#iheart"/></svg><span id="lHt">4</span></div></div>
+ <div class="lh"><button class="x" id="lX" aria-label="Quit lesson">✕</button><div class="lbar"><i id="lBar"></i></div><button class="x rpB" id="rpB" aria-label="Report a mistake"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 21V4h12l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div class="hearts"><svg width="24" height="24"><use href="#iheart"/></svg><span id="lHt">4</span></div></div>
  <div id="ex"></div>
  <div id="fly"></div>
  <div id="rv" hidden></div>
@@ -541,8 +551,8 @@ const CLOUD=(async()=>{try{if(!window.claude||!window.claude.use)return;const[db
         setTimeout(()=>{try{bar();if(LESS.length)renderPath();if(qOpen)renderSurah();if($('tMe').classList.contains('on'))renderMe();if(!$('where').hidden&&!PICK)closeWhere()}catch(e){}},0)}}
     CDOC=doc;}catch(e){}finally{CLOUDDONE=true;if(CDOC&&(st.ts||0)===0&&!FRESH){st.ts=Date.now()}if(CDOC)cloudSave()}})();
 addEventListener('pagehide',()=>{if(CDOC&&cT){clearTimeout(cT);try{CDOC.set({s:JSON.stringify(st),ts:st.ts||Date.now()})}catch(e){}}});
-// TEMP preview mode for the owner. Remove before sharing.
-if(location.hash==='#preview'){st.dev=1;save()}else if(location.hash==='#normal'){st.dev=0;save()}
+// everything-unlocked mode only exists on the test machine, never on the live app
+const TESTBOX=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);if(!TESTBOX&&st.dev){st.dev=0;save()}
 const devBanner=()=>st.dev?`<div class="card" style="margin-bottom:12px;border-color:var(--gold);display:flex;gap:10px;align-items:center;justify-content:space-between"><span><b>Preview mode</b><div class="note">Everything unlocked, unlimited gems and hearts. Only on this phone.</div></span><button class="btn ghost" data-devoff style="min-height:40px;padding:6px 12px">Turn off</button></div>`:'';
 function setDev(v){st.dev=v?1:0;save();bar();if(typeof renderPath==='function'&&UNITS.length)renderPath();if(qOpen)renderSurah();if($('tMe').classList.contains('on'))renderMe();toast(v?'Preview mode on':'Back to normal')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-devoff]'))setDev(0)});
@@ -638,7 +648,7 @@ function qariPick(){showPop(`<div class="card"><h2 style="font-size:20px">Choose
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qari]');if(!b)return;st.qari=b.dataset.qari;save();hidePop();stopPlay();const l=$('mQari');if(l)l.textContent='🎙️';if(!$('mset').hidden)mSettings();if(qOpen&&$('tQuran').classList.contains('on'))renderSurah();toast('Qari: '+qari()[1])});
 document.addEventListener('click',e=>{if(e.target.closest('[data-qpick]'))qariPick()});
 function playAyah(n,a){if(qari()[2])return playAyat(n,a-1,false);stopPlay();const tok=playTok;playSeg(n,a,tok).catch(()=>{if(tok===playTok)noAudio()})}
-function stopPlay(){playTok++;MST='idle';{const sp=$('mStop');if(sp)sp.hidden=true;const b=$('mPlay');if(b)b.setAttribute('aria-label','Play from the highlighted ayah')}try{speechSynthesis.cancel()}catch(e){};try{if(AU)AU.pause()}catch(e){};document.querySelectorAll('.ayah.playing').forEach(x=>x.classList.remove('playing'));document.querySelectorAll('#playAll,[data-playall]').forEach(b=>b.textContent=b.id==='mPlay'?'▶':'▶ Play surah')}
+function stopPlay(){playTok++;MST='idle';{const sp=$('mStop');if(sp)sp.hidden=true;const b=$('mPlay');if(b)b.setAttribute('aria-label','Play from the highlighted ayah')}try{speechSynthesis.cancel()}catch(e){};try{if(AU){AU.pause();AU.defaultPlaybackRate=AU.playbackRate=1}}catch(e){};if(typeof memStop==='function')memStop();document.querySelectorAll('.ayah.playing').forEach(x=>x.classList.remove('playing'));document.querySelectorAll('#playAll,[data-playall]').forEach(b=>b.textContent=b.id==='mPlay'?'▶':'▶ Play surah')}
 async function playAyat(n,from,all,own){
   stopPlay();const tok=playTok;let d;try{d=await surah(n);await amap()}catch(e){return noAudio()}
   if(tok!==playTok)return;
@@ -874,7 +884,7 @@ function bindCert(c,box){CERTCUR=c;const b=box.querySelector('#cNameOk');if(b)b.
 function showCert(c){showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0005;max-height:85vh;overflow:auto" id="certBox">${certHtml(c)}<button class="btn ghost full" id="certX" style="margin-top:10px">Close</button></div>`);bindCert(c,$('certBox'));$('certX').onclick=hidePop}
 function renderStreak(){const el=$('stk');if(!el)return;const dn=st.last===today();el.className='stk'+(dn?'':' off');
   el.innerHTML=`<svg class="fl ${dn?'':'off'}"><use href="#ifire"/></svg><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b class="n">${st.streak} day streak</b>${st.best>st.streak?`<small class="note" style="display:block">Best: ${st.best} days</small>`:''}</span><button class="pill" id="shopB" style="min-height:36px;padding:4px 10px;flex:0 0 auto">${lostOk()?'🔥 Repair':x2Left()?'⚡ 2x XP':'🧊 '+(st.frz||0)} · Shop</button></div>${wkHtml()}<div class="note" style="margin-top:6px">${dn?'Done for today. Come back tomorrow to keep it going.':st.streak?'Do a lesson today to keep your streak!':'Do a lesson today to start a streak.'}</div></div>`}
-function bar(){
+function bar(){if(st.dev&&!TESTBOX)st.dev=0;
   refill();if(st.day!==today()){st.day=today();st.dxp=0}
 
   if(!st.days)st.days=st.last?[st.last]:[];checkStreak();renderStreak();
@@ -985,7 +995,7 @@ $('path').onclick=e=>{const c=e.target.closest('[data-chest]');if(c){if(st.a<=+c
 };
 function showPop(h){$('pop').innerHTML=h;if(!$('pop').classList.contains('on'))navPush('pop',()=>$('pop').classList.remove('on'));$('pop').classList.add('on')}
 function hidePop(){if($('pop').classList.contains('on'))navDrop('pop');$('pop').classList.remove('on')}
-document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#mQari,[data-qpick],[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],.w,#gC,#shopB,#gemB,[data-chest],.mw,[data-cert]'))hidePop()});
+document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#mQari,#rpB,[data-qpick],[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],.w,#gC,#shopB,#gemB,[data-chest],.mw,[data-cert]'))hidePop()});
 
 // ---------- QURAN TAB ----------
 let qOpen=0,qMode='learn';
@@ -1037,7 +1047,7 @@ function renderSurah(){
     h+='</div>';
     if(done>=ch.length)h+=`<p class="sub" style="text-align:center;margin-top:20px">Mashallah, you've finished every lesson in this surah. Tap any lesson to practise again.</p>`;
   } else {
-    h+=`<div class="row" style="margin-bottom:6px"><button class="btn" id="playAll" style="min-height:42px;padding:6px 14px">▶ Play surah</button><button class="btn ghost" id="togM" style="min-height:42px;padding:6px 14px">${st.mean?'Hide':'Show'} word meanings</button><button class="btn ghost" data-qpick style="min-height:42px;padding:6px 14px">🎙️ ${esc(qari()[1])}</button></div>
+    h+=`<div class="row" style="margin-bottom:6px"><button class="btn" id="playAll" style="min-height:42px;padding:6px 14px">▶ Play surah</button><button class="btn ghost" id="togM" style="min-height:42px;padding:6px 14px">${st.mean?'Hide':'Show'} word meanings</button><button class="btn ghost" data-qpick style="min-height:42px;padding:6px 14px">🎙️ ${esc(qari()[1])}</button><button class="btn ghost" data-mem="${n}" style="min-height:42px;padding:6px 14px">🧠 Memorise and recite</button></div>
     <p class="note">▶ plays ${esc(qari()[1])}. Tap 🎙️ to change qari. Tap a word to see its meaning.</p>
     <div class="${st.mean?'':'nom'}">${(n!==1&&n!==9)?'<p class="qr" style="text-align:center;font-size:28px;margin:10px 0">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>':''}${d.ayat.map((a,i)=>`<div class="ayah" data-i="${i}"><div class="ws"><button class="pa" data-pa="${i}" aria-label="Play ayah ${i+1}">▶</button>${a[0].map(w=>`<button class="w" data-a="${esc(w[0])}" data-mn="${esc(w[1])}" data-t="${esc(w[2])}" data-k="${n}:${i+1}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}<span class="num">﴿${ARN(i+1)}﴾</span></div><div class="tr"><b>${n}:${i+1}</b> ${esc(a[1])}</div></div>`).join('')}</div>`;
   }
@@ -1144,7 +1154,7 @@ function renderMe(){
   <p class="note" style="margin-top:14px">All Quran audio is a real qari. Learn recitation from a teacher too.</p>`;
   $('birdB').onclick=()=>{st.bird=st.bird===0?1:0;save();renderMe()};
   $('sfxB').onclick=()=>{st.sfx=!st.sfx;save();renderMe()};
-  $('pcB').onclick=async()=>{const c=progCode();try{await navigator.clipboard.writeText(c);toast('Code copied. Paste it somewhere safe.')}catch(e){showPop(`<div class="card" style="border:0"><b>Your progress code</b><p class="note">Copy all of this:</p><textarea style="width:100%;min-height:120px" readonly>${c}</textarea><button class="btn ghost full" id="pcX" style="margin-top:10px">Close</button></div>`);$('pcX').onclick=hidePop}};
+  $('pcB').onclick=async()=>{const c=progCode();try{await navigator.clipboard.writeText(c);st.bk=Date.now();save();toast('Code copied. Paste it somewhere safe.')}catch(e){showPop(`<div class="card" style="border:0"><b>Your progress code</b><p class="note">Copy all of this:</p><textarea style="width:100%;min-height:120px" readonly>${c}</textarea><button class="btn ghost full" id="pcX" style="margin-top:10px">Close</button></div>`);$('pcX').onclick=hidePop}};
   $('whB').onclick=startPick;$('pcP').onclick=()=>openWhere(0);
   $('remB').onclick=()=>addReminder($('remT').value||'18:00');
   document.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>showCert(st.certs[+b.dataset.cert]));
@@ -1448,11 +1458,12 @@ function alignRec(E,H){const m=E.length,n=H.length,G=-.6;const S=[...Array(m+1)]
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const sm=simW(E[i-1],H[j-1]),d=S[i-1][j-1]+(sm>=.66?1+sm:sm>=.4?-.2:-.8),u=S[i-1][j]+G,l=S[i][j-1]+G;if(d>=u&&d>=l){S[i][j]=d;B[i][j]=0}else if(u>=l){S[i][j]=u;B[i][j]=1}else{S[i][j]=l;B[i][j]=2}}
   const res=Array(m).fill(null);let i=m,j=n;while(i>0||j>0){const b=B[i][j];if(i>0&&j>0&&b===0){const sm=simW(E[i-1],H[j-1]);res[i-1]={st:sm>=.66?'ok':'bad',heard:H[j-1],at:j};i--;j--}else if(i>0&&(j===0||b===1)){res[i-1]={st:'miss',at:j};i--}else j--}
   return res}
-function recPaint(x,heard,final){
+function recMatch(ws,heard){
   // letters like الٓمٓ are recited by their names (alif laam meem), so compare those names
-  const E=[],own=[];x.ws.forEach((w,i)=>{const sp=mqSay(w[0]);(sp!==w[0]?sp.split(' '):[w[0]]).forEach(t=>{E.push(nAr(t));own.push(i)})});
+  const E=[],own=[];ws.forEach((w,i)=>{const sp=mqSay(w[0]);(sp!==w[0]?sp.split(' '):[w[0]]).forEach(t=>{E.push(nAr(t));own.push(i)})});
   const H=heard.split(/\s+/).map(nAr).filter(Boolean);const rt=alignRec(E,H);
-  const r=x.ws.map((w,i)=>{const ts=rt.filter((v,k)=>own[k]===i);if(ts.every(v=>v&&v.st==='ok'))return{st:'ok',at:ts[ts.length-1].at};const b=ts.find(v=>v&&v.st==='bad');if(b)return{st:'bad',heard:ts.filter(v=>v&&v.heard).map(v=>v.heard).join(' '),at:b.at};if(ts.some(v=>v&&v.st==='ok'))return{st:'bad',heard:'',at:0};return{st:'miss'}});
+  return ws.map((w,i)=>{const ts=rt.filter((v,k)=>own[k]===i);if(ts.every(v=>v&&v.st==='ok'))return{st:'ok',at:ts[ts.length-1].at};const b=ts.find(v=>v&&v.st==='bad');if(b)return{st:'bad',heard:ts.filter(v=>v&&v.heard).map(v=>v.heard).join(' '),at:b.at};if(ts.some(v=>v&&v.st==='ok'))return{st:'bad',heard:'',at:0};return{st:'miss'}})}
+function recPaint(x,heard,final){const r=recMatch(x.ws,heard);
   let last=-1;r.forEach((v,i)=>{if(v&&v.st!=='miss')last=i});
   r.forEach((v,i)=>{const el=$('rw'+i);if(!el)return;let c='';if(v&&v.st==='ok')c='ok';else if(v&&v.st==='bad')c='bad';else if(final||i<last)c='miss';if(!final&&i===last+1)c+=' now';el.className=c});
   return r}
@@ -1602,7 +1613,7 @@ async function renderMushaf(jump){
    <div class="mpage" id="mPg"></div>
    <div class="mpg"><button class="mbtn" data-mpg="-1">‹ Previous page</button><b id="mNo"></b><button class="mbtn" data-mpg="1">Next page ›</button></div>
    <div class="mtools"><button class="mic r ${bmHas(st.mp||{s:1,a:1})?'on':''}" id="mBm" aria-label="Bookmark this ayah"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6 3h12v18l-6-4.2L6 21z"/></svg></button><button class="mic r" id="mZm" aria-label="Zoom the page"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21M7.5 10.500h6M10.500 7.500v6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button><button class="mic r" id="mTr" aria-label="Translation on or off"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6 3h9l4 4v14H6zM9 10h7v1.6H9zm0 3.5h7v1.6H9zm0 3.5h5v1.6H9z"/></svg></button><button class="mic r ${st.mtj?'on':''}" id="mTj" aria-label="Tajweed colours on or off"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="7" cy="12" r="3.2" fill="#4db86a"/><circle cx="12" cy="7" r="3.2" fill="#e14b3c"/><circle cx="17" cy="12" r="3.2" fill="#5ec8f2"/><circle cx="12" cy="17" r="3.2" fill="#e8823a"/></svg></button>
-    <button class="mic r" id="mQari" aria-label="Choose a qari" style="font-size:20px">🎙️</button><button class="mic r" id="mStop" hidden aria-label="Stop" style="font-size:18px">■</button><button class="mplay" id="mPlay" data-playall aria-label="Play from the highlighted ayah">▶</button></div></div>`;
+    <button class="mic r" id="mMem" aria-label="Memorise" style="font-size:20px">🧠</button><button class="mic r" id="mQari" aria-label="Choose a qari" style="font-size:20px">🎙️</button><button class="mic r" id="mStop" hidden aria-label="Stop" style="font-size:18px">■</button><button class="mplay" id="mPlay" data-playall aria-label="Play from the highlighted ayah">▶</button></div></div>`;
   if(mRO)mRO.disconnect();try{let h=0,w=0;mRO=new ResizeObserver(()=>{const A=$('mPg');if(A&&(A.clientHeight!==h||A.clientWidth!==w)){h=A.clientHeight;w=A.clientWidth;mFit()}});mRO.observe($('mPg'))}catch(e){}
   try{document.fonts.load('20px IqraQuran','ب').then(mFit,()=>{})}catch(e){}
   await mShow(M,jump&&M.a>1)}
@@ -1686,13 +1697,91 @@ $('mv').addEventListener('click',e=>{const M=st.mp||{s:1,a:1};const id=(e.target
   if(id==='mTj'){st.mtj=st.mtj?0:1;save();return renderMushaf(1)}
   if(id==='mTr'){st.mtr=st.mtr?0:1;save();return renderMushaf(1)}
   if(id==='mZm'){const z=st.mz||1;return mZoom(z<1.45?1.5:z<1.95?2:1,1)}
-  if(id==='mQari')return qariPick();if(id==='mStop'){stopPlay();return}
+  if(id==='mMem'){const q=document.querySelector('#mv .ayah.sel');return openMem(q?+q.dataset.su:M.s,q?+q.dataset.i+1:M.a||1)}if(id==='mQari')return qariPick();if(id==='mStop'){stopPlay();return}
   if(id==='mPlay'){if(MST==='play'&&AU){AU.pause();mpState('pause');return}if(MST==='pause'&&AU){AU.play().catch(()=>{});mpState('play');return}
     const sel=document.querySelector('#mv .ayah.sel');const from=sel?+sel.dataset.i:Math.max(0,(M.a||1)-1);playAyat(M.s,from,true);return}
   const pa=e.target.closest('[data-mpa]');if(pa){const i=+pa.dataset.mpa;document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));const pe=pa.closest('.ayah');pe.classList.add('sel');playAyat(+pe.dataset.su,i,false);return}
   const mw=e.target.closest('#mv .mw');if(mw){const ayEl=mw.closest('.ayah');if(!ayEl){say(mw.textContent);return}const ai=+ayEl.dataset.i,wi=+mw.dataset.w,ms=+ayEl.dataset.su,w=(cache[ms]&&cache[ms].ayat[ai][0][wi]);if(w)return wordPop(w,ms+':'+(ai+1),mw)}
   const ay=e.target.closest('#mv .ayah');if(ay){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));ay.classList.add('sel');st.mp={s:+ay.dataset.su,a:+ay.dataset.i+1};save();mTitle();return}
 });
+
+// ---------- REPORT A MISTAKE: puts the exact question into a message the person can send ----------
+// put a form link here (it gets the report added on the end) and reports go there instead of the share menu
+const REPORT_FORM='';
+function rpText(why,note){const x=(R&&R.cur)||{},m=(R&&R.meta)||{},seen=($('rv').hidden?$('ex'):$('rv').querySelector('.rvb')||$('ex')).innerText.replace(/\s*\n\s*/g,' | ').slice(0,350);
+  return `Iqra mistake report\nProblem: ${why}${note?'\nNote: '+note:''}\nLesson: ${({fs:'Learn Arabic',q:'Surah',a:'Learn Quran',t:'Tajweed',ph:'Phrases',qv:'Quran words'})[m.kind]||m.kind||'recap'}${m.n?' '+m.n:''} no. ${(m.i||0)+1}\nOn screen: ${seen}${x.ans&&x.t!=='intro'?'\nApp says the answer is: '+[].concat(x.ans).join(' '):''}`}
+async function rpSend(t){if(REPORT_FORM){window.open(REPORT_FORM+encodeURIComponent(t),'_blank');return 1}
+  if(navigator.share){try{await navigator.share({text:t});return 1}catch(e){if(e&&e.name==='AbortError')return 0}}
+  try{await navigator.clipboard.writeText(t);toast('Report copied. Paste it in a message.');return 1}catch(e){showPop(`<div class="card"><b>Copy this report</b><textarea id="rpN" readonly style="min-height:150px;margin-top:8px"></textarea></div>`);$('rpN').value=t;return 0}}
+$('rpB').onclick=e=>{e.stopPropagation();if(!R||!R.meta)return;let why='';showPop(`<div class="card"><h2 style="font-size:20px;margin:0">What's wrong?</h2><div class="chips" id="rpC">${['Wrong meaning','Sounds wrong','Wrong answer','Something else'].map(t=>`<button>${t}</button>`).join('')}</div><textarea id="rpN" placeholder="Anything to add? (optional)" aria-label="Note"></textarea><button class="btn g full" id="rpS" style="margin-top:10px" disabled>Send report</button><p class="note" style="margin:8px 0 0">Opens your share menu with the question filled in. Send it to whoever gave you Iqra.</p></div>`);
+  $('rpC').onclick=e=>{const b=e.target.closest('button');if(!b)return;why=b.textContent;$('rpC').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('rpS').disabled=false};
+  $('rpS').onclick=async()=>{const t=rpText(why,$('rpN').value.trim());if(await rpSend(t))hidePop()}};
+// ---------- BACKUP REMINDER: once a week, after a lesson ----------
+function bkAsk(){const now=Date.now();if($('ls').classList.contains('on')||$('pop').classList.contains('on')||now<(st.bkN||0)||now-(st.bk||0)<7*864e5||(st.days||[]).length<2)return;
+  showPop(`<div class="card" style="text-align:center"><div style="font-size:44px;line-height:1.2">💾</div><h2 style="font-size:20px;margin:4px 0">Back up your progress</h2><p class="note" style="margin:0 0 12px">If you delete Iqra or change phone, your ${st.streak>1?st.streak+' day streak':'streak'} and gems go too. Copy your code and paste it in Notes, or send it to yourself.</p><button class="btn g full" id="bkY">Copy my code</button><button class="btn ghost full" id="bkL" style="margin-top:8px">Later</button></div>`);
+  $('bkL').onclick=()=>{st.bkN=Date.now()+2*864e5;save();hidePop()};
+  $('bkY').onclick=async()=>{const c=progCode();try{await navigator.clipboard.writeText(c);st.bk=Date.now();save();hidePop();toast('Copied. Now paste it in Notes.')}catch(e){$('bkY').outerHTML='<textarea id="rpN" readonly aria-label="Your progress code"></textarea>';$('rpN').value=c;$('rpN').select();st.bk=Date.now();save()}}}
+// ---------- MEMORISE: hear it on repeat, hide the words, say it from memory, revise later ----------
+let ME=null;
+const hzDue=()=>Object.keys(st.hz||{}).filter(k=>st.hz[k][1]<=Date.now());
+async function openMem(s,a,b,lv){try{await surah(s)}catch(e){return toast('Couldn\'t load this surah. Check your connection.')}stopPlay();const o=$('mem');
+  if(o.hidden)navPush('mem',closeMem);ME={s,a,b:Math.max(a,b||a),lv:lv||0,hid:new Set(),on:0,sure:0};memHide();o.hidden=false;document.body.style.overflow='hidden';o.scrollTop=0;memDraw()}
+function closeMem(){memRecStop(1);stopPlay();$('mem').hidden=true;ME=null;document.body.style.overflow='';if($('tMushaf').classList.contains('on'))renderMushaf(1)}
+function memHide(){ME.hid=new Set();const A=cache[ME.s].ayat;for(let a=ME.a;a<=ME.b;a++){const n=A[a-1][0].length,k=ME.lv===3?n:Math.ceil(n*ME.lv/3);shuf(Array.from({length:n},(_,i)=>i)).slice(0,k).forEach(i=>ME.hid.add(a+':'+i))}}
+function memDraw(){const {s,a,b}=ME,n=SUR[s-1][5],A=cache[s].ayat,rp=st.hzr||5,sl=st.hzs||1,due=hzDue().length,tot=Object.keys(st.hz||{}).length;
+  const ch=(k,v,t,on)=>`<button data-${k}="${v}" class="${on?'on':''}" aria-pressed="${!!on}">${t}</button>`,op=(x,y,c)=>{let h='';for(let i=x;i<=y;i++)h+=`<option ${i===c?'selected':''}>${i}</option>`;return h};
+  let known=true;for(let i=a;i<=b;i++)if(!(st.hz||{})[s+':'+i])known=false;
+  $('mem').innerHTML=`<div class="msh"><button class="mic" id="memX" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><b>Memorise</b></div><div class="msb">
+  ${tot?`<div class="msrow" style="margin-top:8px"><span>${tot} ${tot>1?'ayat':'ayah'} by heart<small>${due?due+' ready to revise':'Nothing to revise right now'}</small></span>${due?'<button class="btn gold" id="memR" style="min-height:42px;padding:6px 16px">Revise</button>':''}</div>`:''}
+  <div class="mctl3 mctl" style="margin-top:10px"><label>Surah<select id="memS">${SUR.map(x=>`<option value="${x[0]}" ${x[0]===s?'selected':''}>${x[0]}. ${esc(x[2])}</option>`).join('')}</select></label><label>From ayah<select id="memF1">${op(1,n,a)}</select></label><label>To ayah<select id="memT">${op(a,Math.min(n,a+9),b)}</select></label></div>
+  <h3>Repeat each ayah</h3><div class="chips">${[3,5,10].map(v=>ch('rp',v,v+' times',v===rp)).join('')}${ch('sl',sl===1?.75:1,'Slow',sl!==1)}</div>
+  <h3>Hide the words, tap one to peek</h3><div class="chips" id="memL">${['Show all','Hide some','Hide most','Hide all'].map((t,i)=>ch('lv',i,t,i===ME.lv)).join('')}</div>
+  ${Array.from({length:b-a+1},(_,i)=>a+i).map(y=>`<div class="memA" data-y="${y}">${A[y-1][0].map((w,i)=>{const h=ME.hid.has(y+':'+i);return `<button data-mw="${y}:${i}" class="${h?'hid':''}" ${h?'aria-label="Hidden word"':''}>${esc(w[0])}</button>`}).join(' ')}<span class="no">${y}</span><small>${esc(A[y-1][1])}</small></div>`).join('')}
+  </div><div id="memF"><p id="memP" role="status">${known?'You know this by heart. Keep it fresh.':'Listen a few times, then hide the words and say it.'}</p><div class="row"><button class="btn ghost" id="memB">▶ Listen</button><button class="btn g" id="memM">🎤 Recite</button><button class="btn ghost" id="memK">I know it</button></div>${known?'<button class="btn ghost" id="memN" style="min-height:40px">I forgot bits</button>':''}</div>`}
+function memStop(){if(!ME||!ME.on)return;ME.on=0;const b=$('memB');if(b)b.textContent='▶ Listen';document.querySelectorAll('.memA.now').forEach(x=>x.classList.remove('now'))}
+async function memPlay(){stopPlay();const tok=playTok,{s,a,b}=ME,rp=st.hzr||5,sl=st.hzs||1,ok=()=>tok===playTok&&ME;ME.on=1;$('memB').textContent='■ Stop';let q=qari();
+  const one=async y=>{AU=AU||new Audio();AU.defaultPlaybackRate=AU.playbackRate=sl;document.querySelectorAll('.memA').forEach(x=>x.classList.toggle('now',+x.dataset.y===y));if(b>a){const e=document.querySelector('.memA.now');if(e)e.scrollIntoView({block:'center',behavior:'smooth'})}
+    if(q[2]){try{if(q[3])await surahAyat(q,s,y-1,false,tok,()=>{});else await playUrl(qUrl(q,s,y),tok);return}catch(e){if(!ok())return;qariFail();q=QARI[0];AU.defaultPlaybackRate=AU.playbackRate=sl}}await playSeg(s,y,tok)};
+  const say=t=>{const p=$('memP');if(p)p.textContent=t};
+  try{for(let y=a;y<=b&&ok();y++)for(let r=1;r<=rp&&ok();r++){say(`Ayah ${y}, ${r} of ${rp}`);await one(y);if(ok())await new Promise(z=>setTimeout(z,600))}
+    if(b>a)for(let y=a;y<=b&&ok();y++){say('Now all together');await one(y)}}catch(e){if(ok())noAudio()}
+  if(ok()){say('Now hide the words and say it yourself.');stopPlay()}}
+// recite from memory: the words stay hidden and write themselves onto the page as you say them. The phone's own speech recognition does the listening
+function memRecStop(quiet){const r=ME&&ME.rec;if(!r)return;r.want=0;if(quiet){ME.rec=null;r.dead=1;try{r.sr.abort()}catch(e){}const b=$('memM');if(b){b.classList.remove('on');b.textContent='🎤 Recite'}return}
+  $('memP').textContent='Checking…';try{r.sr.stop()}catch(e){}setTimeout(()=>{if(!r.dead)memRecEnd(r)},1800)}
+function memRecPaint(r,final){const m=recMatch(r.ws,r.base+' '+r.cur);let last=-1;m.forEach((v,i)=>{if(v.st!=='miss')last=i});
+  m.forEach((v,i)=>{const el=r.els[i],c=v.st==='ok'?'ok':v.st==='bad'?(final||i<last?'bad':''):(final||i<last?'miss':'');if(el.dataset.c===c)return;el.dataset.c=c;el.classList.remove('ok','bad','miss');if(c)el.classList.add(c);el.classList.toggle('hid',!c)});
+  const cur=r.els[Math.min(last+1,r.els.length-1)].closest('.memA');if(cur!==r.now){r.now=cur;document.querySelectorAll('.memA').forEach(x=>x.classList.toggle('now',x===cur&&!final));if(last>0&&!final)cur.scrollIntoView({block:'center',behavior:'smooth'})}
+  r.m=m;r.last=last;return m}
+function memRecEnd(r){if(r.dead)return;r.dead=1;if(!ME||ME.rec!==r)return;ME.rec=null;const b=$('memM');if(b){b.classList.remove('on');b.textContent='🎤 Try again'}document.querySelectorAll('.memA.now').forEach(x=>x.classList.remove('now'));
+  if(!(r.base+r.cur).trim()){document.querySelectorAll('[data-mw]').forEach(w=>w.classList.toggle('hid',ME.hid.has(w.dataset.mw)));$('memP').textContent=r.err||'I didn\'t hear anything. Tap Recite and try again.';return}
+  const m=memRecPaint(r,true),n=m.length,ok=m.filter(v=>v.st==='ok').length,pc=Math.round(ok/n*100);ME.hid.clear();
+  if(pc>=90){ME.lv=3;ME.sure=1;$('memP').textContent=`${ok} of ${n} words, ma sha Allah! Tap "I know it" to save it.`;fx([['cork'],['applause',.15,1.3],['cheer',.2]])}
+  else{$('memP').textContent=`${ok} of ${n} words. Check the ${m.some(v=>v.st==='bad')?'red':'yellow'} ones, then try again.`;sfx(0)}
+  if(!$('memKy')){const k=document.createElement('div');k.id='memKy';k.className='memKey';k.innerHTML='<b style="color:#5fd99a">Green: right</b><b style="color:#ff8d76">Red: sounded different</b><b style="color:#ffc65c">Yellow: not heard</b><span>It checks the words, not your tajweed, and it can mishear.</span>';$('memL').after(k)}}
+function memRecHelp(err){const brave=!SR||err==='network'||err==='language-not-supported',href=location.href.split('#')[0];
+  showPop(`<div class="card"><h2 style="font-size:20px;margin:0 0 6px">${window.claude?'The mic is blocked here':brave?'This browser can\'t listen':'Let Iqra hear you'}</h2>${window.claude?'<p class="note">Claude blocks the microphone. Use the real app: yaqram.github.io/iqra</p>':`<ol class="note" style="padding-left:18px;margin:0">${brave?'':'<li>Tap <b>Allow</b> when it asks for the microphone and speech recognition.</li>'}<li>iPhone: open Iqra in <b>Safari</b>. Android: use <b>Chrome</b>. Brave and Firefox don't support this.</li><li>iPhone: <b>Settings, General, Keyboard, Enable Dictation</b> must be on.</li></ol><p class="note" style="word-break:break-all">${esc(href)}</p>`}<button class="btn ghost full" id="mrX" style="margin-top:8px">OK</button></div>`);$('mrX').onclick=hidePop}
+function memRec(){if(!SR||window.claude)return memRecHelp('');stopPlay();const {s,a,b}=ME,ws=[],els=[];for(let y=a;y<=b;y++)cache[s].ayat[y-1][0].forEach((w,i)=>{ws.push(w);els.push(document.querySelector(`[data-mw="${y}:${i}"]`))});
+  els.forEach(e=>{e.classList.remove('ok','bad','miss');e.classList.add('hid');delete e.dataset.c});const r={ws,els,base:'',cur:'',want:1,quick:0,n:0};ME.rec=r;const bt=$('memM');bt.classList.add('on');bt.textContent='■ Stop';$('memP').textContent='Listening… start reciting';
+  const go=()=>{if(r.dead||!r.want)return memRecEnd(r);const q=new SR(),t0=Date.now();let got=0;r.sr=q;q.lang='ar-SA';q.continuous=true;q.interimResults=true;q.maxAlternatives=1;
+    q.onresult=ev=>{if(r.dead||r.sr!==q)return;got=1;let t='';for(let k=0;k<ev.results.length;k++)t+=' '+ev.results[k][0].transcript;r.cur=t;const m=memRecPaint(r,false);$('memP').textContent=`${m.filter(v=>v.st==='ok').length} of ${ws.length} words`;
+      if(m[ws.length-1].st==='ok'&&m.filter(v=>v.st==='ok').length>=ws.length*.7&&!r.fin){r.fin=1;setTimeout(()=>{if(ME&&ME.rec===r)memRecStop()},900)}};
+    q.onerror=ev=>{if(r.dead)return;if(/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(ev.error)){r.want=0;r.err='The microphone didn\'t start.';memRecHelp(ev.error)}};
+    q.onend=()=>{if(r.dead||r.sr!==q)return;r.base+=' '+r.cur;r.cur='';r.quick=got||Date.now()-t0>2500?0:r.quick+1;if(!r.want||r.quick>3||++r.n>60)return memRecEnd(r);setTimeout(go,120)};
+    try{q.start()}catch(e){r.want=0;r.err='The microphone didn\'t start.';memRecHelp('');memRecEnd(r)}};go()}
+function memKnow(good){const {s,a,b}=ME;st.hz=st.hz||{};
+  if(good&&ME.lv<3&&!ME.sure){ME.lv=3;ME.sure=1;stopPlay();memHide();memDraw();$('memP').textContent='Say it from memory first, then tap "I know it" again.';return}
+  stopPlay();for(let y=a;y<=b;y++){const k=s+':'+y,v=st.hz[k];if(!good)st.hz[k]=[0,Date.now()+864e5];else if(!v)st.hz[k]=[1,Date.now()+864e5];else if(v[1]<=Date.now()){const x=Math.min(v[0]+1,5);st.hz[k]=[x,Date.now()+MINT[x]*864e5]}}
+  save();const nx=st.hz[s+':'+a][1]-Date.now(),dy=Math.max(1,Math.round(nx/864e5));ME.lv=0;ME.sure=0;memHide();memDraw();if(good){confetti();sfx(1,1);$('memP').textContent=`Allahumma barik! Revise it in ${dy} day${dy>1?'s':''}.`}else $('memP').textContent='No problem. Listen again, it comes back tomorrow.'}
+$('mem').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!ME)return;const d=t.dataset,id=t.id;
+  if(id==='memX'){if(NAV.some(x=>!x.dead&&x.tag==='mem'))return navBack();return closeMem()}
+  if(d.mw){if(ME.rec)return;t.classList.remove('ok','bad','miss');t.classList.toggle('hid');if(ME.hid.has(d.mw))ME.hid.delete(d.mw);else ME.hid.add(d.mw);return}
+  if(id==='memB'){if(ME.rec)memRecStop(1);return ME.on?stopPlay():memPlay()}if(id==='memM')return ME.rec?memRecStop():memRec();if(ME.rec)memRecStop(1);if(id==='memK')return memKnow(1);if(id==='memN')return memKnow(0);
+  if(id==='memR'){const k=hzDue().map(x=>x.split(':').map(Number)).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);let[s,a]=k[0],b=a;for(const q of k)if(q[0]===s&&q[1]===b+1&&b-a<9)b++;return openMem(s,a,b,3)}
+  if(d.lv!==undefined){ME.lv=+d.lv;ME.sure=0;memHide();document.querySelectorAll('[data-mw]').forEach(w=>{w.classList.remove('ok','bad','miss');w.classList.toggle('hid',ME.hid.has(w.dataset.mw))});$('memL').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.lv===ME.lv));return}
+  if(d.rp||d.sl){if(d.rp)st.hzr=+d.rp;else st.hzs=+d.sl;save();const p=ME.on;stopPlay();memDraw();if(p)memPlay()}});
+$('mem').addEventListener('change',async e=>{if(!ME)return;const v=+e.target.value,id=e.target.id;if(id==='memS')return openMem(v,1);if(id==='memF1')return openMem(ME.s,v,Math.min(v+ME.b-ME.a,SUR[ME.s-1][5]));if(id==='memT')return openMem(ME.s,ME.a,v)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mem]');if(b)openMem(+b.dataset.mem,1)});
 
 // ---------- DRILLS: every new word is tested straight after it's taught, then again a different way ----------
 // a drill is [arabic, meaning, kind]: f Fusha, w Quran word, x joined-on letter, p Quran phrase, l letter, h vowel mark
@@ -2020,7 +2109,7 @@ $('chk').onclick=()=>{bdStop();
   if(R.state==='fin'&&R.certNew&&!R.streakNew){const c=R.certNew;R.certNew=null;stopPlay();$('ex').innerHTML=certHtml(c);bindCert(c,$('ex'));fx([['cork'],['applause',.15,2],['cheer',.2]]);confetti();return}
   if(R.state==='fin'&&R.streakNew){R.streakNew=0;stopPlay();streakShow();return}
   if(R.state==='fin'&&R.gift)return giftShow(R.giftOpen);
-  if(R.state==='fin'){const m=R.meta;closeLesson();R=null;renderPath();if(qOpen)renderSurah();if($('tFusha').classList.contains('on'))renderFusha();setTimeout(()=>{if(!$('ls').classList.contains('on'))kcAsk(m)},450);return}
+  if(R.state==='fin'){const m=R.meta;closeLesson();R=null;renderPath();if(qOpen)renderSurah();if($('tFusha').classList.contains('on'))renderFusha();setTimeout(()=>{if(!$('ls').classList.contains('on'))kcAsk(m)},450);setTimeout(bkAsk,1500);return}
   if(R.state==='done'){if(st.hearts<=0&&!R.practice)return outOfHearts();tsfx('swish');return next()}
   if(R.state!=='ask')return;
   let ok,ans;
@@ -2089,7 +2178,7 @@ function finish(){
 }
 
 if(/selftest/.test(location.search)){window.__iq={streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
-{let n=0,t;$('logo').addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);if(n>=7){n=0;setDev(!st.dev)}})}
+
 // things ease into place as you scroll to them. They only move, never fade out, and what's already on screen is left alone
 {const what='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .kp>div,.tab.on .shopi';let io=null,seen=new WeakSet(),shown=new WeakMap(),lastY=scrollY,dir=1,W=innerWidth,wt;const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const mk=()=>{if(io)io.disconnect();seen=new WeakSet();shown=new WeakMap();io=new IntersectionObserver(es=>{for(const e of es){const el=e.target,was=shown.get(el);shown.set(el,e.isIntersecting);if(!e.isIntersecting||was!==false||calm.matches)continue;
