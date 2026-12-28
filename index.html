@@ -432,6 +432,7 @@ nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-we
 .lzc{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;box-sizing:border-box}.lzc *{animation:none!important;transition:none!important}
 .grip{position:absolute;left:142px;top:134px;width:62px;height:16px;border-radius:9px;background:#7a4b1d;border:2px solid #4c2d10;transform-origin:0 50%;transform:rotate(45deg)}.lens>.bob{left:160px;top:128px;right:auto;bottom:auto;width:84px;height:84px}
 .lens>.bob .bf{transform:scaleX(-1)}.lens.lft .grip{transform:rotate(135deg);left:34px}.lens.lft>.bob{left:-68px}.lens.lft>.bob .bf{transform:none}
+.arin{font-size:1.4em;line-height:1.5}
 .hgem{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none}.hgem svg{width:100%;height:100%;display:block;overflow:visible}.lzc .hgem{animation:hgem .9s ease-in-out infinite alternate!important}@keyframes hgem{from{transform:rotate(-10deg) scale(.92)}to{transform:rotate(10deg) scale(1.1)}}.lzc .hgem.got{animation:hgot 1.6s cubic-bezier(.3,1.4,.5,1) forwards!important}@keyframes hgot{30%{transform:scale(2.4) rotate(20deg)}to{transform:scale(2) rotate(360deg)}}
 .lens .tip.win{animation:none;opacity:1;font-size:15px;padding:5px 14px}.lens.held .tip.win{display:block}
 .lens .tip{left:50%;bottom:-16px;transform:translateX(-50%);}.lens.held{cursor:grabbing}.rim{transition:border-color .25s,box-shadow .25s}.lens.warm .rim{border-color:#ff9d2e}.lens.hot .rim{border-color:#ff4d2e;box-shadow:0 0 26px #ff4d2ecc,inset 0 0 0 2px #7a4b1d}@keyframes tipOut{to{opacity:0}}
@@ -1897,21 +1898,31 @@ function recapQ(k){
   if(k.startsWith('w|')){const[,ar,mn]=k.split('|');const others=Object.keys(st.mem||{}).filter(x=>x.startsWith('w|')||x.startsWith('v:')).map(x=>x.startsWith('w|')?x.split('|')[2]:(VOC[+x.slice(2)]||[])[1]).filter(m=>m&&nm(m)!==nm(mn));const extra=VOC.map(v=>v[1]).filter(m=>nm(m)!==nm(mn));
     return{t:'mcq',rk:k,q:tag+'What does this word mean?',show:ar,showQr:1,ans:mn,opts:shuf([mn,...[...new Set(shuf(others).concat(shuf(extra)))].slice(0,3)])}}
   return null}
-// due first, then the weakest, never things from the lesson you're doing now
+// things you got wrong or are due come first, with things you haven't seen for longest mixed in, so old quizzes never drop off
 const inArea=(k,a)=>a==='fs'?k.startsWith('f|'):!k.startsWith('f|');
 function recapPick(n,skip,area){fsMemFix();const m=st.mem||{},now=Date.now(),sk=new Set(skip||[]);const ks=Object.keys(m).filter(k=>!sk.has(k)&&inArea(k,area));
   const due=shuf(ks.filter(k=>m[k][1]<=now)).sort((a,b)=>m[a][0]-m[b][0]);const rest=shuf(ks.filter(k=>m[k][1]>now)).sort((a,b)=>m[a][0]-m[b][0]);
-  const out=[];for(const k of [...due,...rest]){if(out.length>=n)break;const q=recapQ(k);if(q)out.push(q)}return out}
+  const seen=k=>m[k][1]-(MINT[m[k][0]]||0)*864e5,old=shuf(ks).sort((a,b)=>seen(a)-seen(b)),weak=[...due,...rest],order=[];while(order.length<ks.length&&(weak.length||old.length)){order.push(...weak.splice(0,2),...old.splice(0,1))}
+  const out=[];for(const k of new Set(order)){if(out.length>=n)break;const q=recapQ(k);if(q)out.push(q)}return out}
 const recapDue=area=>{fsMemFix();const m=st.mem||{},now=Date.now();return Object.keys(m).filter(k=>inArea(k,area)&&m[k][1]<=now).length};
 // older saves stored Fusha words with the Quran ones: move them to their own course
 function fsMemFix(){if(!FS.length||!st.mem||st.fsmem===2)return;const F=new Set(FS.flatMap(u=>[...u.L.flat(),...(u.nw||[])]).map(x=>x[0]+'|'+x[1]));for(const k of Object.keys(st.mem)){if(k.startsWith('w|')&&F.has(k.slice(2))){st.mem['f|'+k.slice(2)]=st.mem[k];delete st.mem[k]}}st.fsmem=2;save()}
-function startRecap(area){memBackfill();const q=recapPick(10,[],area);if(q.length<3)return toast('Finish a few lessons first, then come back to recap');showLesson('');run(q,{kind:'rev',i:0,area:area||''})}
+// every 4 quizzes in a course, offer a knowledge check on everything so far
+const KCN=4;
+function kcCount(m){if(!['a','q','t','ph','qv','fs'].includes(m.kind))return;const a=m.kind==='fs'?'fs':'q';st.kc=st.kc||{};st.kc[a]=(st.kc[a]||0)+1}
+function kcAsk(m){if(!m||!['a','q','t','ph','qv','fs'].includes(m.kind))return;const a=m.kind==='fs'?'fs':'q',ar=a==='fs'?'fs':'';if(!m||!st.kc||(st.kc[a]||0)<KCN||Object.keys(st.mem||{}).filter(k=>inArea(k,ar)).length<8)return;
+  showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0003;text-align:center">${hud(96,'happy')}<b style="font-size:22px;display:block;margin-top:6px">Knowledge check!</b><div class="note" style="margin-top:4px">12 questions from your past quizzes. See how much you still remember.</div><button class="btn g full" id="kcY" style="margin-top:14px">Test me</button><button class="btn ghost full" id="kcN" style="margin-top:8px">Not now</button></div>`);
+  $('kcY').onclick=()=>{st.kc[a]=0;save();hidePop();startRecap(ar)};$('kcN').onclick=()=>{st.kc[a]=KCN-2;save();hidePop()}}
+function startRecap(area){memBackfill();const q=recapPick(12,[],area);if(q.length<3)return toast('Finish a few lessons first, then come back to recap');showLesson('');run(q,{kind:'rev',i:0,area:area||''})}
+// Arabic inside an English sentence, in the Quran font so every mark shows properly
+const arIn=t=>esc(t).replace(/[\u0600-\u06FF][\u0600-\u06FF\s]*[\u0600-\u06FF]|[\u0600-\u06FF]/g,m=>`<span class="qr arin">${m}</span>`);
+function recapSay(){const n=(R.rkn||new Set()).size,m=[...(R.miss||new Map()).values()];return !n?'Practice makes perfect.':!m.length?`You remembered all ${n}!`:`You remembered ${n-m.length} of ${n}. The rest will come back soon.${m.filter(Boolean).slice(0,4).map(t=>`<br><bdi dir="ltr">${arIn(t)}</bdi>`).join('')}`}
 function run(ex,meta){
   memBackfill();
   if(!['jump','rec','rev'].includes(meta.kind))drill(ex,meta.kind);
-  // mix 3 recap questions from earlier lessons into every normal lesson
-  if(['a','q','t','ph','qv','fs'].includes(meta.kind)){const rq=recapPick(3,meta.learn,meta.kind==='fs'?'fs':'');if(rq.length){const endAt=ex.findIndex(x=>x.end);const L=endAt<0?ex.length:endAt;
-    const spots=[Math.floor(L*.35),Math.floor(L*.65),L].slice(0,rq.length).reverse();rq.slice().reverse().forEach((q,j)=>{let at=Math.max(1,spots[j]);while(ex[at-1]&&ex[at-1].k&&ex[at-1].t==='intro'&&at<ex.length)at++;ex.splice(at,0,q)})}}
+  // mix questions from past quizzes into every normal lesson: one to warm up, the rest spread through to the end
+  if(['a','q','t','ph','qv','fs'].includes(meta.kind)){const ar=meta.kind==='fs'?'fs':'',have=Object.keys(st.mem||{}).filter(k=>inArea(k,ar)).length,rq=recapPick(have>=12?5:have>=5?3:2,meta.learn,ar);if(rq.length){const endAt=ex.findIndex(x=>x.end);const L=endAt<0?ex.length:endAt;
+    const spots=[[],[.7],[.4,1],[0,.5,1],[0,.35,.7,1],[0,.3,.55,.8,1]][rq.length].map(f=>Math.floor(L*f));rq.map((q,j)=>[q,spots[j]]).reverse().forEach(([q,at])=>{while(ex[at-1]&&ex[at-1].k&&ex[at-1].t==='intro'&&at<ex.length)at++;ex.splice(at,0,q)})}}
   refill();
   st.hearts=HMAX;
   {const seen=new Set();for(const x of ex){const r=x.listenAy||x.ref||(x.n&&x.a?x.n+':'+x.a:'');if(r&&/^\d+:\d+$/.test(r)&&!seen.has(r)){seen.add(r);const[s1,a1]=r.split(':').map(Number);prefetch(s1,a1)}}}
@@ -2006,7 +2017,7 @@ $('ex').onclick=e=>{
 const PRAISE=['Excellent!','Mashallah!','Nice one!','Spot on!','Brilliant!','Keep going!','Great work!'];
 function feedback(ok,ansText){
   R.state='done';const lf=$('lf');lf.className='lf '+(ok?'ok':'bad');
-  $('fbT').textContent=ok?pick(PRAISE):'Not quite';$('fbS').textContent=R.cur&&R.cur.tell?R.cur.tell:(ok?'':'Correct answer: '+ansText)+(R.cur&&R.cur.full?(ok?'':' · ')+'Whole ayah: '+R.cur.full:'');
+  $('fbT').textContent=ok?pick(PRAISE):'Not quite';if(R.cur&&R.cur.tell)$('fbS').innerHTML=arIn(R.cur.tell);else $('fbS').textContent=(ok?'':'Correct answer: '+ansText)+(R.cur&&R.cur.full?(ok?'':' · ')+'Whole ayah: '+R.cur.full:'');
   lf.querySelector('.hud').classList.toggle('happy',ok);
   $('chk').textContent='Continue';$('chk').className='btn '+(ok?'g':'r');$('chk').disabled=false;
   $('lBar').style.width=(R.pos/R.total*100)+'%';
@@ -2019,13 +2030,13 @@ $('chk').onclick=()=>{bdStop();
   if(R.state==='fin'&&R.certNew&&!R.streakNew){const c=R.certNew;R.certNew=null;stopPlay();$('ex').innerHTML=certHtml(c);bindCert(c,$('ex'));fx([['cork'],['applause',.15,2],['cheer',.2]]);confetti();return}
   if(R.state==='fin'&&R.streakNew){R.streakNew=0;stopPlay();streakShow();return}
   if(R.state==='fin'&&R.gift)return giftShow(R.giftOpen);
-  if(R.state==='fin'){closeLesson();R=null;renderPath();if(qOpen)renderSurah();if($('tFusha').classList.contains('on'))renderFusha();return}
+  if(R.state==='fin'){const m=R.meta;closeLesson();R=null;renderPath();if(qOpen)renderSurah();if($('tFusha').classList.contains('on'))renderFusha();setTimeout(()=>{if(!$('ls').classList.contains('on'))kcAsk(m)},450);return}
   if(R.state==='done'){if(st.hearts<=0&&!R.practice)return outOfHearts();tsfx('swish');return next()}
   if(R.state!=='ask')return;
   let ok,ans;
   if(x.t==='arr'){const got=R.picked.map(i=>x.tiles[i]);ok=got.length===x.ans.length&&got.every((g,i)=>g===x.ans[i]);ans=x.ans.join(x.ar?' ':' · ')}
   else{ok=R.sel===x.ans;ans=x.ans;document.querySelectorAll('.opt').forEach(b=>{const v=x.opts[+b.dataset.o];if(v===x.ans)b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('bad')})}
-  R.answered++;sfx(ok);bdGrow(ok);if(x.rk)memMark(x.rk,ok);
+  R.answered++;sfx(ok);bdGrow(ok);if(x.rk){memMark(x.rk,ok);R.rkn=R.rkn||new Set();R.rkn.add(x.rk);if(!ok){R.miss=R.miss||new Map();R.miss.set(x.rk,x.tell||'')}}
   if(ok){R.pos++;if(x.t==='arr'&&x.ar&&!x.listenAy)say(x.say||x.ans.join(' '),x.ref)}
   else{R.wrong++;if(R.jump){R.pos++;if(R.wrong>Math.floor(R.total*.25))R.q=[]}else{const j=x.end?-1:R.q.findIndex(y=>y.end);const y=x.src||x;if(j<0)R.q.push(y);else R.q.splice(j,0,y)}if(!R.practice){setTimeout(()=>tsfx('thud'),450);st.hearts--;if(st.hearts<5&&st.hearts===4)st.heartT=Date.now();$('lHt').textContent=st.hearts;bar()}}
   feedback(ok,ans);
@@ -2075,12 +2086,12 @@ function finish(){
   if(m.kind==='fs'&&m.i===(st.fs||0))st.fs=m.i+1;
   if(m.kind==='qv'&&m.i===(st.qv||0)){st.qv=m.i+1;const cv=qvCov(st.qv);if(cv)setTimeout(()=>toast(`You now know the words that make up ${Math.round(cv)}% of the Quran!`),900)}
   if(m.kind==='q'&&m.i===(st.q[m.n]||0))st.q[m.n]=m.i+1;
-  R.gift=giftDue();
+  R.gift=giftDue();kcCount(m);
   {const c=certCheck(m,before);if(c){st.certs=st.certs||[];if(!st.certs.some(x=>x.id===c.id)){c.date=today();st.certs.push(c);R.certNew=c}}}
   bar();
   const secs=Math.round((Date.now()-R.t0)/1000),acc=R.answered?Math.round((R.answered-R.wrong)/R.answered*100):100;
   $('lBar').style.width='100%';$('lf').className='lf';
-  $('ex').innerHTML=`<div class="fin">${finStage(perfect?'var(--gold)':'var(--lap2)')}<h2>${perfect?'Perfect lesson!':'Lesson complete!'}</h2><p class="sub">${R.practice?'Practice makes perfect.':'You unlocked the next lesson.'}${x2?' ⚡ Double XP!':''}</p>
+  $('ex').innerHTML=`<div class="fin">${finStage(perfect?'var(--gold)':'var(--lap2)')}<h2>${R.meta.kind==='rev'?(perfect?'Perfect recap!':'Recap complete!'):perfect?'Perfect lesson!':'Lesson complete!'}</h2><p class="sub">${R.meta.kind==='rev'?recapSay():R.practice?'Practice makes perfect.':'You unlocked the next lesson.'}${x2?' ⚡ Double XP!':''}</p>
   <div class="kp"><div><b>XP</b><span data-n="${xp}" data-p="+">+${xp}</span></div><div><b>Accuracy</b><span data-n="${acc}" data-u="%">${acc}%</span></div><div><b>Gems</b><span data-n="${gems}" data-p="+">+${gems}</span></div><div><b>Time</b><span>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</span></div></div></div>`;
   finShow(perfect);
   $('chk').textContent='Continue';$('chk').className='btn g';$('chk').disabled=false;
