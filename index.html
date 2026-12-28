@@ -362,23 +362,14 @@ nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-we
 .kp b{background:none;color:var(--mute);font-weight:400;font-size:14px;padding:0}.kp span{font-size:26px;font-weight:700;padding:0;letter-spacing:-.02em}
 .badge.got{background:light-dark(#fff6df,#33372c)}
 /* motion: buttons answer a tap, things arrive as you scroll. Only transform/opacity, so it stays smooth */
-.tapfx{animation:tapPop .42s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tapPop{0%{scale:1}25%{scale:.86 .8}60%{scale:1.07 1.1}100%{scale:1}}
-.node.tapfx{animation:tapSpin .55s cubic-bezier(.3,1.4,.5,1)}@keyframes tapSpin{0%{rotate:0deg;scale:1}40%{scale:.78}100%{rotate:360deg;scale:1}}
-nav button.tapfx{animation:none}nav button.tapfx .ar{animation:navHop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes navHop{0%{translate:0 0}40%{translate:0 -13px;scale:1.25;rotate:-7deg}75%{translate:0 2px;scale:.94}100%{translate:0 0}}
 .tring{width:22px;height:22px;margin:-11px 0 0 -11px;border-color:var(--gold);border-radius:4px;animation:tring .5s ease-out forwards}
 @keyframes tring{0%{transform:rotate(0) scale(.3);opacity:.95}100%{transform:rotate(135deg) scale(4);opacity:0}}
 .tdot{width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:2px;animation:tdot .55s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes tdot{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.3);opacity:0}}
-.sIn{animation:sIn .5s cubic-bezier(.2,1.3,.4,1)}@keyframes sIn{from{translate:var(--sx,0) var(--sd,34px);scale:.9;opacity:0}}
-.unit.sIn{animation-name:sUnit;animation-duration:.6s}@keyframes sUnit{from{translate:-46px 0;scale:.94;opacity:0}}
-.sIn>.node{animation:sNode .7s cubic-bezier(.2,1.5,.4,1)}@keyframes sNode{from{rotate:-200deg;scale:.2}}
-.unit::before{background-position:right var(--py,0px)}
-.top svg{transition:transform .25s}.top.fast svg{transform:rotate(var(--tilt,0deg)) scale(1.12)}
 .tab.on:not(#tMushaf){animation:tabIn .32s ease-out}@keyframes tabIn{from{opacity:0;transform:translateY(16px)}}
-#ex .opts>*,#ex .mgrid>div>*,#ex .bank>*{animation:optIn .42s cubic-bezier(.2,1.3,.4,1) backwards}@keyframes optIn{from{transform:translateY(26px) scale(.92);opacity:0}}
-#ex .opts>:nth-child(2),#ex .mgrid>div>:nth-child(2),#ex .bank>:nth-child(2){animation-delay:.06s}#ex .opts>:nth-child(3),#ex .mgrid>div>:nth-child(3),#ex .bank>:nth-child(3){animation-delay:.12s}#ex .opts>:nth-child(4),#ex .mgrid>div>:nth-child(4),#ex .bank>:nth-child(n+4){animation-delay:.18s}
-#ex .opt.tapfx,#ex .tile.tapfx{animation:tapPop .42s cubic-bezier(.3,1.6,.5,1)}
+#ex.enter .opts>*,#ex.enter .mgrid>div>*,#ex.enter .bank>*{animation:optIn .42s cubic-bezier(.2,1.3,.4,1) backwards}@keyframes optIn{from{transform:translateY(26px) scale(.92);opacity:0}}
+#ex.enter .opts>:nth-child(2),#ex.enter .mgrid>div>:nth-child(2),#ex.enter .bank>:nth-child(2){animation-delay:.06s}#ex.enter .opts>:nth-child(3),#ex.enter .mgrid>div>:nth-child(3),#ex.enter .bank>:nth-child(3){animation-delay:.12s}#ex.enter .opts>:nth-child(4),#ex.enter .mgrid>div>:nth-child(4),#ex.enter .bank>:nth-child(n+4){animation-delay:.18s}
 #ex .opt.good{animation:yes .55s cubic-bezier(.3,1.5,.5,1)}@keyframes yes{30%{transform:scale(1.06) rotate(-1.2deg)}60%{transform:scale(.98) rotate(.8deg)}}
 #ex .opt.bad{animation:shake .4s}
 #ex .intro .big{animation:wordIn .6s cubic-bezier(.2,1.4,.4,1)}@keyframes wordIn{from{transform:scale(.5) translateY(-30px);opacity:0}}
@@ -1047,8 +1038,10 @@ function fitCheck(){try{const de=document.documentElement,tall=innerHeight>scree
 function navFit(){const n=document.querySelector('nav'),d=document.documentElement;d.style.setProperty('--navb',(d.classList.contains('topnav')?0:n.offsetHeight)+'px')}
 addEventListener('load',fitCheck);addEventListener('resize',fitCheck);try{new ResizeObserver(navFit).observe(document.querySelector('nav'),{box:'border-box'});new MutationObserver(navFit).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}navFit();setTimeout(fitCheck,1500);
 // ---------- TAP ANIMATION: everything you press squishes and sends out a little burst ----------
-document.addEventListener('pointerdown',e=>{const t=e.target.closest('button,.opt,.tile,[data-ma],[data-l],[data-tj],[data-ph],[data-ql],[data-qv],[data-fs],[data-s],.mw,.wbw>div,a,select,[data-say]');if(!t||t.disabled)return;
-  t.classList.remove('tapfx');void t.offsetWidth;t.classList.add('tapfx');setTimeout(()=>t.classList.remove('tapfx'),560);
+document.addEventListener('click',e=>{if(!e.isTrusted||!e.clientX)return;const t=e.target.closest('button,.opt,.tile,[data-ma],[data-l],[data-tj],[data-ph],[data-ql],[data-qv],[data-fs],[data-s],.mw,.wbw>div,a,select,[data-say]');if(!t||t.disabled)return;
+  if(calmMotion())return;
+  const T=(el,K,d)=>{try{el.animate(K,{duration:d,easing:'ease-out'})}catch(_){}},nv=t.closest('nav')&&t.querySelector('.ar');
+  if(nv)T(nv,[{translate:'0 0'},{translate:'0 -9px',offset:.4},{translate:'0 0'}],360);else if(t.matches('.node'))T(t,[{scale:'1',rotate:'0deg'},{scale:'.84',offset:.35},{scale:'1',rotate:'360deg'}],480);else T(t,[{scale:'1'},{scale:'.94',offset:.35},{scale:'1.03',offset:.7},{scale:'1'}],300);
   const r=document.createElement('i');r.className='tring';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),480);
   const cols=['#efb02e','#27b18c','#ee5a3e','#4a88f2'];for(let k=0;k<9;k++){const d=document.createElement('i'),a=k/9*6.28+Math.random()*.5,R=30+Math.random()*34;d.className='tdot';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${cols[k%4]};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),480)}},{passive:true,capture:true});
 // ---------- WELCOME SPLASH ----------
@@ -1966,7 +1959,7 @@ function next(){
     R.state='match';$('chk').disabled=true;
   }
   if((x.t==='mcq'||x.t==='gap')&&x.opts.length>2&&!R.jump&&(st.hint||0)>0)h+=`<button class="hintB" id="hintB">💡 Use a hint (${st.hint} left)</button>`;
-  box.innerHTML=h+'</div>';box.scrollTop=0;bdNew(x);
+  box.innerHTML=h+'</div>';box.scrollTop=0;box.classList.add('enter');clearTimeout(box._en);box._en=setTimeout(()=>box.classList.remove('enter'),750);bdNew(x);
 }
 $('ex').onclick=e=>{
   const ay=e.target.closest('[data-ay]');if(ay){const[an,aa]=ay.dataset.ay.split(':').map(Number);if(ay.dataset.w)playClip(an,aa,ay.dataset.w);else playAyah(an,aa,ay.dataset.txt||'');return}
@@ -2089,14 +2082,15 @@ function finish(){
 
 if(/selftest/.test(location.search)){window.__iq={streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdPeek,bdTrip,bdStop,bdOffer,bdLook,bdNew}}
 {let n=0,t;$('logo').addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);if(n>=7){n=0;setDev(!st.dev)}})}
-// things arrive as you scroll to them, and again when you scroll back; the tile pattern drifts and the stats lean with your speed
-{const pick1='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .stk,.tab.on .goal,.tab.on .kp>div,.tab.on .shopi,.tab.on h3';let io=null,seen=new WeakSet(),raf=0,lastY=scrollY,lastT=0,stopT;const calm=matchMedia('(prefers-reduced-motion:reduce)');
-const mk=()=>{if(io)io.disconnect();seen=new WeakSet();const nb=document.querySelector('nav').offsetHeight;io=new IntersectionObserver(es=>{let k=0;for(const e of es){const el=e.target;if(e.isIntersecting){if(!el.classList.contains('sIn')){el.style.setProperty('--sd',(dir<0?-34:34)+'px');el.style.animationDelay=Math.min(k++,6)*45+'ms';el.classList.add('sIn')}}else{const b=e.boundingClientRect;if(b.bottom<-60||b.top>innerHeight)el.classList.remove('sIn')}}},{rootMargin:`-30px 0px -${Math.max(0,nb-8)}px 0px`})};
-let dir=1;const watch=()=>{if(calm.matches||!('IntersectionObserver' in window))return;if(!io)mk();document.querySelectorAll(pick1).forEach(el=>{if(!seen.has(el)&&!el.closest('#tMushaf,#pop,#aotd .card')){seen.add(el);io.observe(el)}})};
-let wt;new MutationObserver(()=>{clearTimeout(wt);wt=setTimeout(watch,30)}).observe(document.querySelector('.wrap'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-addEventListener('resize',()=>{io=null;watch()});
-addEventListener('scroll',()=>{if(raf||calm.matches)return;raf=requestAnimationFrame(t=>{raf=0;const y=scrollY,dy=y-lastY,dt=Math.max(8,t-lastT);lastY=y;lastT=t;if(dy)dir=dy;const v=Math.max(-22,Math.min(22,dy/dt*14)),top=document.querySelector('.top');if(top){top.classList.toggle('fast',Math.abs(v)>4);top.style.setProperty('--tilt',v.toFixed(1)+'deg')}
-  document.querySelectorAll('.tab.on .unit.sIn').forEach(u=>u.style.setProperty('--py',(y*.22%72).toFixed(1)+'px'));clearTimeout(stopT);stopT=setTimeout(()=>top&&top.classList.remove('fast'),120)})},{passive:true})}
+// things ease into place as you scroll to them. They only move, never fade out, and what's already on screen is left alone
+{const what='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .kp>div,.tab.on .shopi';let io=null,seen=new WeakSet(),shown=new WeakMap(),lastY=scrollY,dir=1,W=innerWidth,wt;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const mk=()=>{if(io)io.disconnect();seen=new WeakSet();shown=new WeakMap();io=new IntersectionObserver(es=>{for(const e of es){const el=e.target,was=shown.get(el);shown.set(el,e.isIntersecting);if(!e.isIntersecting||was!==false||calm.matches)continue;
+  const o={duration:420,easing:'cubic-bezier(.2,1.2,.4,1)'};try{el.animate([{translate:'0 '+(dir<0?-22:22)+'px',scale:'.95'},{translate:'0 0',scale:'1'}],o);const n=el.querySelector(':scope>.node');if(n)n.animate([{scale:'.8',rotate:'-25deg'},{scale:'1',rotate:'0deg'}],{...o,duration:520})}catch(_){}}})};
+const watch=()=>{if(!('IntersectionObserver' in window))return;if(!io)mk();document.querySelectorAll(what).forEach(el=>{if(!seen.has(el)&&!el.closest('#tMushaf,#pop,#aotd .card')){seen.add(el);io.observe(el)}})};
+new MutationObserver(()=>{clearTimeout(wt);wt=setTimeout(watch,60)}).observe(document.querySelector('.wrap'),{childList:true,subtree:true});
+document.querySelector('nav').addEventListener('click',()=>{clearTimeout(wt);wt=setTimeout(watch,60)});
+addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;mk();watch()}});
+addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y},{passive:true})}
 // ---------- BOOT ----------
 (async()=>{
   bar();
