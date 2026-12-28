@@ -989,7 +989,7 @@ document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.ta
 
 // ---------- QURAN TAB ----------
 let qOpen=0,qMode='learn';
-const ORDER=()=>[1,...Array.from({length:37},(_,i)=>114-i),...Array.from({length:76},(_,i)=>i+2)];
+const ORDER=()=>Array.from({length:114},(_,i)=>i+1);
 function sRow(n){const s=SUR[n-1],ch=chunks(n),d=st.q[n]||0;
   return `<button class="srow" data-s="${n}"><span class="no">${n}</span><span style="flex:1"><b>${esc(s[2])}</b><div class="note">${esc(s[3])} · ${s[5]} ayat${ch?` · ${Math.min(d,ch.length)}/${ch.length} lessons`:''}</div>${d?`<div class="pb"><i style="width:${ch?Math.min(100,d/ch.length*100):0}%"></i></div>`:''}</span><span class="ar">${esc(s[1])}</span></button>`}
 function renderSurahList(){
@@ -998,8 +998,7 @@ function renderSurahList(){
   <input class="inp" id="qs" placeholder="Search by name or number" aria-label="Search surahs">
   <div id="qlist"></div>`;
   const draw=f=>{f=f.toLowerCase().trim();const hit=n=>!f||String(n)===f||SUR[n-1][2].toLowerCase().includes(f)||SUR[n-1][3].toLowerCase().includes(f)||SUR[n-1][1].includes(f);
-    const a=o.slice(0,38).filter(hit),b=o.slice(38).filter(hit);
-    $('qlist').innerHTML=(a.length?`<h3>Start here: Al-Fatihah and Juz ʿAmma</h3><div class="sl">${a.map(sRow).join('')}</div>`:'')+(b.length?`<h3>The rest of the Quran</h3><div class="sl">${b.map(sRow).join('')}</div>`:'')+(!a.length&&!b.length?'<p class="sub">No surah matches that.</p>':'')};
+    const a=o.filter(hit);$('qlist').innerHTML=a.length?`<div class="sl">${a.map(sRow).join('')}</div>`:'<p class="sub">No surah matches that.</p>'};
   draw('');$('qs').oninput=e=>draw(e.target.value);
 }
 const CH={};
