@@ -1,5 +1,5 @@
 // Iqra offline support: keeps the app and anything you've opened so it works with weak signal
-const V='iqra-v78';
+const V='iqra-v79';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-180.png','data/surahs.json','data/words.json','data/phrases.json','data/meta.json','data/audio.json','data/min.json','data/qv.json','data/fusha.json','data/fv.json','audio/intro.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
