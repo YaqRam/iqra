@@ -95,7 +95,7 @@ h2{font-size:26px;line-height:1.1;margin:0 0 4px;font-weight:900;text-wrap:balan
 .num{font:22px IqraQuran,serif;color:var(--gold);align-self:center}
 html.topnav nav{position:sticky!important;top:var(--toph,0px);bottom:auto;border-top:0;border-bottom:2px solid var(--line);padding-bottom:0;z-index:5}
 html.topnav nav button{padding-top:4px;padding-bottom:4px}
-nav{position:fixed;bottom:0;inset-inline:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;bottom:0;inset-inline:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{line-height:1.15;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:var(--mute)}
 nav button .ar{font-size:22px;line-height:1.1}
 nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
@@ -357,7 +357,13 @@ nav{background:var(--bg)!important}
 .srow b{font-weight:600}.srow .no{border-radius:8px;background:light-dark(#e6eefc,#1c3f6e);color:var(--lap2);font-weight:600}
 .srow,.card,.goal,.stk,.badge,.shopi{border-radius:14px}
 .wbw>div{border-radius:10px}.wbw b{line-height:2.45}.wbw small,.w small{font-weight:400}
-nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dark(#a86f00,var(--gold))}
+/* bottom bar: one rounded bar, the highlight slides and stretches to the tab you tap */
+nav{gap:3px;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-top:0!important;--nl:light-dark(#b9c7d4,#4b6f8d)}html.topnav nav{padding-bottom:8px}
+#navP,#navB{position:absolute;pointer-events:none}
+#navP{inset:4px max(8px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-radius:24px;border:1.5px solid var(--nl);background:light-dark(#fff,#1b3a54);box-shadow:0 4px 18px #0003,inset 0 1px 0 #ffffff26}html.topnav #navP{bottom:4px}
+#navB{border-radius:18px;background:light-dark(#fdf0d2,#0a1a28);border:2px solid var(--gold)}
+nav button{position:relative;font-weight:500;font-size:clamp(8.5px,2.65vw,11.5px);white-space:nowrap;min-width:0;min-height:58px;padding:4px 1px!important;gap:2px;border:1px solid color-mix(in srgb,var(--nl) 75%,transparent);border-radius:18px;color:light-dark(#42586b,#dbe6ef);transition:opacity .15s}nav button .ar{height:26px;line-height:26px;font-size:20px}nav button.on{border-color:transparent}nav button:active{opacity:.55}
+nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dark(#a86f00,var(--gold))}
 .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp div{display:flex;flex-direction:column-reverse;align-items:flex-start;padding:12px 14px;border:1.500px solid var(--line);border-radius:14px;background:var(--panel);text-align:start}
 .kp b{background:none;color:var(--mute);font-weight:400;font-size:14px;padding:0}.kp span{font-size:26px;font-weight:700;padding:0;letter-spacing:-.02em}
 .badge.got{background:light-dark(#fff6df,#33372c)}
@@ -377,6 +383,11 @@ nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-we
 .lf.ok,.lf.bad{animation:lfIn .32s cubic-bezier(.2,1.3,.4,1)}@keyframes lfIn{from{transform:translateY(40%)}}
 .lf.ok .hud{animation:finDance .22s ease-in-out 6 alternate}
 .lbar i{position:relative;overflow:hidden}.lbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:glint 2.6s infinite}@keyframes glint{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+/* borders on anything you can press */
+.btn:not(.ghost),.jump,.mplay,.chest{border:1.5px solid light-dark(#00000038,#ffffff59)}.btn:disabled{border-color:light-dark(#c4d0da,#38597a)}.chest{line-height:52px}
+.mic,.lh .x{border:1.5px solid light-dark(#b9c7d4,#4b6f8d)}.top .mic,.mwrap .mic{border-color:#4b6f8d}.lh .x{border-radius:50%;font-size:20px;display:grid;place-items:center}
+.node{--nb:light-dark(color-mix(in srgb,var(--nc),#000 28%),color-mix(in srgb,var(--nc),#fff 38%))}.node,.node.done,.node.lock,.node::before{box-shadow:0 0 0 2px var(--nb)}.node:active{box-shadow:0 0 0 2px var(--nb)}
+.node.cur,.node.cur::before{box-shadow:none}.node:not(.cur)::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:9px;background:var(--nc)}
 @media(prefers-reduced-motion:reduce){#ex *,.sIn,.sIn>.node,.tab.on,.lf,.tapfx,.tapfx *{animation:none!important}}
 /* finish */
 .fin{position:relative;text-align:center;padding-top:6px}
@@ -483,7 +494,7 @@ nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-we
  <section class="tab" id="tMe"><div id="me"></div></section>
 </main>
 
-<nav id="nav"><button data-t="tLearn" class="on"><span class="ar">القرآن</span>Learn Quran</button><button data-t="tFusha"><span class="ar">الفُصحى</span>Learn Arabic</button><button data-t="tQuran"><span class="ar">سور</span>Surahs</button><button data-t="tMushaf"><span class="ar">مصحف</span>Mushaf</button><button data-t="tMe"><span class="ar">أنا</span>Me</button></nav>
+<nav id="nav"><i id="navP"></i><i id="navB"></i><button data-t="tLearn" class="on"><span class="ar">القرآن</span>Learn Quran</button><button data-t="tFusha"><span class="ar">الفُصحى</span>Learn Arabic</button><button data-t="tQuran"><span class="ar">سور</span>Surahs</button><button data-t="tMushaf"><span class="ar">مصحف</span>Mushaf</button><button data-t="tMe"><span class="ar">أنا</span>Me</button></nav>
 
 <div id="pop"></div>
 <div id="mset" hidden></div>
@@ -881,7 +892,12 @@ function navDrop(tag){for(let i=NAV.length-1;i>=0;i--)if(!NAV[i].dead&&NAV[i].ta
 function navBack(){if(NAV.some(e=>!e.dead)){try{history.back()}catch(e){}}else goTab('tLearn')}
 addEventListener('popstate',()=>{const e=NAV.pop();if(!e)return;if(e.dead){if(NAV.length)try{history.back()}catch(x){}return}e.fn()});
 const curTab=()=>{const t=document.querySelector('.tab.on');return t?t.id:'tLearn'};
-function goTab(t){setTimeout(fitCheck,0);if(t==='tFusha')setTimeout(renderFusha,0);stopPlay();document.body.classList.toggle('mus',t==='tMushaf');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id===t));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));hidePop();if(t==='tMe')renderMe();if(t==='tQuran'&&!qOpen)renderSurahList();if(t==='tMushaf'&&SUR.length)renderMushaf(1);scrollTo(0,0)}
+let nbX=null;
+function navBlob(go){const b=$('navB'),t=document.querySelector('nav button.on');if(!b||!t||!t.offsetWidth)return;const x=t.offsetLeft,w=t.offsetWidth,o=nbX;Object.assign(b.style,{left:x+'px',width:w+'px',top:t.offsetTop+'px',height:t.offsetHeight+'px'});nbX=x;
+  if(!go||o===null||o===x||calmMotion())return;const L=Math.min(o,x),W=Math.abs(x-o)+w,d=x>o?1:-1,px=v=>v+'px';
+  try{b.getAnimations().forEach(a=>a.cancel());b.animate([{left:px(o),width:px(w),scale:'1 1'},{left:px(L+(d<0?0:w*.12)),width:px(W-w*.12),scale:'1 1.12',opacity:.75,offset:.38},{left:px(x+(d>0?5:-5)),width:px(w),scale:'1.04 .95',opacity:1,offset:.7},{left:px(x),width:px(w),scale:'1 1'}],{duration:460,easing:'ease-out'});
+    $('navP').animate([{filter:'brightness(1)'},{filter:'brightness(1.3)',offset:.35},{filter:'brightness(1)'}],{duration:460})}catch(e){}}
+function goTab(t){setTimeout(fitCheck,0);if(t==='tFusha')setTimeout(renderFusha,0);stopPlay();document.body.classList.toggle('mus',t==='tMushaf');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id===t));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));navBlob(1);hidePop();if(t==='tMe')renderMe();if(t==='tQuran'&&!qOpen)renderSurahList();if(t==='tMushaf'&&SUR.length)renderMushaf(1);scrollTo(0,0)}
 $('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const prev=curTab();if(prev!==b.dataset.t)navPush('tab',()=>goTab(prev));goTab(b.dataset.t)};
 
 // data
@@ -1038,7 +1054,7 @@ function fitCheck(){try{const de=document.documentElement,tall=innerHeight>scree
   de.classList.toggle('tall',tall);de.style.setProperty('--sh',screen.height+'px');de.classList.toggle('topnav',top);const nv=document.querySelector('nav'),tp=document.querySelector('.top');
   if(top&&nv&&tp&&nv.previousElementSibling!==tp)tp.after(nv);
   if(top){de.style.setProperty('--toph',(document.body.classList.contains('mus')?0:tp.offsetHeight)+'px');de.style.setProperty('--navh',nv.offsetHeight+'px')}}catch(e){}}
-function navFit(){const n=document.querySelector('nav'),d=document.documentElement;d.style.setProperty('--navb',(d.classList.contains('topnav')?0:n.offsetHeight)+'px')}
+function navFit(){navBlob();const n=document.querySelector('nav'),d=document.documentElement;d.style.setProperty('--navb',(d.classList.contains('topnav')?0:n.offsetHeight)+'px')}
 addEventListener('load',fitCheck);addEventListener('resize',fitCheck);try{new ResizeObserver(navFit).observe(document.querySelector('nav'),{box:'border-box'});new MutationObserver(navFit).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}navFit();setTimeout(fitCheck,1500);
 // ---------- TAP ANIMATION: everything you press squishes and sends out a little burst ----------
 document.addEventListener('click',e=>{if(!e.isTrusted||!e.clientX)return;const t=e.target.closest('button,.opt,.tile,[data-ma],[data-l],[data-tj],[data-ph],[data-ql],[data-qv],[data-fs],[data-s],.mw,.wbw>div,a,select,[data-say]');if(!t||t.disabled)return;
