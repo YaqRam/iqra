@@ -412,7 +412,23 @@ nav button.tapfx{animation:none}nav button.tapfx .ar{animation:navHop .5s cubic-
 @keyframes quake{0%,100%{transform:none}15%{transform:translate(-9px,6px) rotate(-.8deg)}35%{transform:translate(8px,-7px) rotate(.7deg)}55%{transform:translate(-6px,4px)}75%{transform:translate(4px,-3px)}}
 #fxc{position:fixed;inset:0;width:100%;height:100%;z-index:120;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.fin *,#ls.quake #ex{animation:none!important}.fin .wave{display:none}}
-.wrap,#ls>*{position:relative;z-index:1}#ls>#rv{position:absolute;z-index:3}
+.wrap,#ls>*{position:relative;z-index:1}
+#ls>#fly{position:absolute;left:0;right:0;pointer-events:none}#fly.clip{overflow:hidden}
+#fly .bird{position:absolute;left:0;top:0;will-change:transform}#fly .bird.flip svg{transform:scaleX(-1);animation:none}
+.bf{width:100%;height:100%;overflow:visible;display:block}.bf .wg{transform-origin:72px 64px;animation:flap .15s ease-in-out infinite alternate}.bf .far{animation-delay:-.04s}@keyframes flap{from{transform:scaleY(1) rotate(-4deg)}to{transform:scaleY(-.55) rotate(10deg)}}
+.gls{position:absolute;width:62%;left:52%;top:58%;overflow:visible}
+.bob{display:block;position:absolute;inset:0;animation:bob 1s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.glassB{position:absolute;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.glassB.flip .bob>svg{transform:scaleX(-1)}.glassB.flip .gls{left:auto;right:52%}
+.glassB>i,.lens .tip{position:absolute;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;background:var(--gold);color:#1b1408;border-radius:99px;padding:3px 10px}.glassB>i{left:50%;top:-14px;transform:translateX(-50%);animation:pulse2 .8s ease-in-out infinite alternate}@keyframes pulse2{to{transform:translateX(-50%) scale(1.1)}}
+.lens{position:absolute;left:0;top:0;width:176px;height:176px;pointer-events:auto;touch-action:none;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none}
+.rim{position:absolute;inset:0;border-radius:50%;border:6px solid #d9a02b;overflow:hidden;background:var(--bg);box-shadow:0 10px 28px #0007,inset 0 0 0 2px #7a4b1d;animation:lensIn .4s cubic-bezier(.3,1.5,.5,1)}@keyframes lensIn{from{transform:scale(.2)}}
+.rim u{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff4 0,#fff0 34%);box-shadow:inset 0 0 18px #0004;pointer-events:none}
+.lzc{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;box-sizing:border-box}.lzc *{animation:none!important;transition:none!important}
+.grip{position:absolute;left:142px;top:134px;width:62px;height:16px;border-radius:9px;background:#7a4b1d;border:2px solid #4c2d10;transform-origin:0 50%;transform:rotate(45deg)}.lens>.bob{left:160px;top:128px;right:auto;bottom:auto;width:84px;height:84px}
+.lens>.bob .bf{transform:scaleX(-1)}.lens.lft .grip{transform:rotate(135deg);left:34px}.lens.lft>.bob{left:-68px}.lens.lft>.bob .bf{transform:none}
+.lens .tip{left:50%;bottom:-16px;transform:translateX(-50%);animation:tipOut .4s 5s forwards}.lens.held .tip{display:none}.lens.held{cursor:grabbing}@keyframes tipOut{to{opacity:0}}
+.lens.off>*{transition:transform .4s ease-in,opacity .4s;opacity:0}.lens.off .rim{transform:scale(.1)}
+@media(prefers-reduced-motion:reduce){#fly *{animation:none!important}}#ls>#rv{position:absolute;z-index:3}
 /* fast double taps must not zoom the page; the mushaf handles its own pinch */
 *,*::before,*::after{touch-action:manipulation}.mpage,.mpage *{touch-action:pan-y}textarea{font-size:16px}
 .mic[hidden]{display:none}
@@ -466,6 +482,7 @@ nav button.tapfx{animation:none}nav button.tapfx .ar{animation:navHop .5s cubic-
 <div id="ls">
  <div class="lh"><button class="x" id="lX" aria-label="Quit lesson">✕</button><div class="lbar"><i id="lBar"></i></div><div class="hearts"><svg width="24" height="24"><use href="#iheart"/></svg><span id="lHt">4</span></div></div>
  <div id="ex"></div>
+ <div id="fly"></div>
  <div id="rv" hidden></div>
  <div class="lf" id="lf"><div><div class="fbm"><svg width="54" height="54" class="hud"><use href="#hud"/></svg><div><b id="fbT"></b><small id="fbS"></small></div></div><div class="lfb"><button class="btn ghost" id="lPrev" hidden>‹ Previous</button><button class="btn g" id="chk" disabled>Check</button></div></div></div>
 </div>
@@ -1095,10 +1112,11 @@ function renderMe(){
   <div class="row" style="align-items:center"><input id="remT" type="time" value="${st.remT||'18:00'}" style="font:800 18px Readex Pro,system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)"><button class="btn g" id="remB">⏰ Add daily reminder</button></div>
   <h3>Hearts and gems</h3><p class="sub">You get 4 hearts in every lesson and lose one for each wrong answer. Lose them all and you can refill with gems or start the lesson again for free. You earn gems from lessons and chests, and spend them on power-ups in the shop. You also get a free power-up as a gift every few lessons.</p>
   <h3>Starting level</h3>${levelPicker(0)}
-  <h3>Settings</h3><div class="row"><button class="btn ghost" id="sfxB">Sound effects: ${st.sfx?'on':'off'}</button><button class="btn ghost" id="rst">Reset progress</button></div>
+  <h3>Settings</h3><div class="row"><button class="btn ghost" id="sfxB">Sound effects: ${st.sfx?'on':'off'}</button><button class="btn ghost" id="birdB">Hudhud in quizzes: ${st.bird!==0?'on':'off'}</button><button class="btn ghost" id="rst">Reset progress</button></div>
   <h3>My certificates</h3>${(st.certs||[]).length?`<div style="display:grid;gap:8px">${st.certs.map((c,i)=>`<button class="shopi" data-cert="${i}"><span class="ic">🎓</span><span><b>${esc(c.title)}</b><small>${esc(c.sub)} · ${esc(c.date)}</small></span></button>`).join('')}</div>`:'<p class="note">Finish a unit, a surah, all the phrases or the tajweed course to earn one.</p>'}
   <h3>Progress code</h3><p class="note">Save this code somewhere safe (Notes, WhatsApp to yourself). If Iqra ever starts fresh, paste it in to get everything back.</p><div class="row"><button class="btn ghost" id="pcB">Copy my progress code</button><button class="btn ghost" id="pcP">Paste a progress code</button><button class="btn ghost" id="whB">Set where I'm up to</button></div>
   <p class="note" style="margin-top:14px">All Quran audio is a real qari. Learn recitation from a teacher too.</p>`;
+  $('birdB').onclick=()=>{st.bird=st.bird===0?1:0;save();renderMe()};
   $('sfxB').onclick=()=>{st.sfx=!st.sfx;save();renderMe()};
   $('pcB').onclick=async()=>{const c=progCode();try{await navigator.clipboard.writeText(c);toast('Code copied. Paste it somewhere safe.')}catch(e){showPop(`<div class="card" style="border:0"><b>Your progress code</b><p class="note">Copy all of this:</p><textarea style="width:100%;min-height:120px" readonly>${c}</textarea><button class="btn ghost full" id="pcX" style="margin-top:10px">Close</button></div>`);$('pcX').onclick=hidePop}};
   $('whB').onclick=startPick;$('pcP').onclick=()=>openWhere(0);
@@ -1722,13 +1740,82 @@ function drill(ex,kind){const ks=ex.filter(x=>x.k).map(x=>x.k);if(!ks.length)ret
 function matchKind(x){if(!x.mk||x.mv)return;x.mv=1;const p=[];x.mk.forEach((k,i)=>{const e=picOf(k[1],k[2]);if(e&&!p.some(q=>picClash(q[1],e)))p.push([k[0],e])});
   if(p.length>=3){x.pairs=p;x.pic=1}else if(x.mk.length>2&&Math.random()<.6&&x.mk.every(k=>canHear(k[0],k[2])))x.aud=1}
 function sayEn(t){stopPlay();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\s*\/\s*/g,', or ').replace(/[()\[\]]/g,' '));u.lang='en-GB';const v=speechSynthesis.getVoices().filter(v=>/^en[-_]GB/i.test(v.lang)).sort((a,b)=>/premium|enhanced|natural|google/i.test(b.name)-/premium|enhanced|natural|google/i.test(a.name))[0];if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+// ---------- HUDHUD IN THE QUIZ: flies about, peeks in from the edges, looks at your answer, and brings a magnifying glass ----------
+// lives in #fly, which sits over the question and lets taps through (only the glass can be touched)
+const BIRD_FLY=`<svg class="bf" viewBox="0 0 150 120" aria-hidden="true"><g class="wg far"><path d="M70 62 Q60 18 88 4 Q104 30 92 62Z" fill="#c96f28"/><path d="M71 44 Q84 38 97 42M73 30 Q86 24 98 29" stroke="#1b1b1b" stroke-width="5" fill="none"/></g><path d="M44 66 L4 58 L2 70 L8 80 L48 80Z" fill="#33292a" stroke="#ffe3bd" stroke-width="2.500" stroke-linejoin="round"/><path d="M14 59 L13 80" stroke="#fff" stroke-width="6"/><path d="M36 74 Q46 50 82 52 Q108 54 106 70 Q98 90 66 88 Q44 86 36 74Z" fill="#e8873a"/><path d="M52 82 Q74 92 98 78 Q80 74 52 82Z" fill="#f6c58c"/><path d="M100 36 L70 16 L82 18 L84 6 L94 16 L104 6 L108 20 L118 16 L116 34Z" fill="#f29a38"/><path d="M70 16l6 5M84 6l2 7M104 6l-2 8M118 16l-6 4" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><circle cx="106" cy="46" r="18" fill="#f29a38"/><path d="M121 46 Q142 50 149 60 Q136 57 120 53Z" fill="#3a2a1a"/><circle cx="112" cy="43" r="6" fill="#fff"/><circle cx="114" cy="43" r="3.500" fill="#1b1b1b"/><circle cx="115" cy="41.500" r="1.200" fill="#fff"/><path d="M66 87l-8 9M76 88l-6 10" stroke="#7a4b1d" stroke-width="4" stroke-linecap="round"/><g class="wg"><path d="M58 64 Q36 22 58 2 Q86 22 88 64Z" fill="#33292a" stroke="#ffe3bd" stroke-width="2.500" stroke-linejoin="round"/><path d="M52 46 Q68 40 86 48M49 30 Q64 24 80 32M52 15 Q61 11 70 17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`;
+const GLASS=`<svg class="gls" viewBox="0 0 60 60" aria-hidden="true"><path d="M37 37 L54 54" stroke="#7a4b1d" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="24" r="18" fill="#bfe9ff" fill-opacity=".6" stroke="#d9a02b" stroke-width="6"/><path d="M14 22 Q16 13 25 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+const BD={tk:0,home:null,mode:'',ts:[]};
+const LZ=2,LR=88; // lens zoom and radius
+const bdOn=()=>st.bird!==0&&$('ls').classList.contains('on');
+const bdWait=(ms,tk)=>new Promise(r=>setTimeout(()=>r(BD.tk===tk),ms));
+// sends the bird away and puts everything back
+function bdStop(){BD.tk++;BD.mode='';if(BD.raf)cancelAnimationFrame(BD.raf);BD.raf=0;if(BD.mo)BD.mo.disconnect();BD.mo=null;if(BD.home)BD.home.style.visibility='';BD.home=null;const f=$('fly');f.innerHTML='';f.className=''}
+function bdArea(){const e=$('ex'),f=$('fly');f.style.top=e.offsetTop+'px';f.style.height=e.offsetHeight+'px';return{w:f.clientWidth,h:e.offsetHeight,t:e.getBoundingClientRect().top}}
+// where a thing is on the page, measured inside the bird's layer
+const bdRect=el=>{const r=el.getBoundingClientRect(),f=$('fly').getBoundingClientRect();return{x:r.left-f.left,y:r.top-f.top,w:r.width,h:r.height}};
+function bdMake(size,html,cls=''){const d=document.createElement('div');d.className='bird '+cls;d.style.width=d.style.height=size+'px';d.innerHTML=html;$('fly').appendChild(d);return d}
+// flies along a curve, facing the way it's going
+function bdFly(d,a,b,ms,lift=60){const c={x:(a.x+b.x)/2,y:Math.min(a.y,b.y)-lift},K=[],n=14,dir=b.x<a.x?-1:1;
+  for(let i=0;i<=n;i++){const t=i/n,u=1-t,x=u*u*a.x+2*u*t*c.x+t*t*b.x,y=u*u*a.y+2*u*t*c.y+t*t*b.y,vx=2*u*(c.x-a.x)+2*t*(b.x-c.x),vy=2*u*(c.y-a.y)+2*t*(b.y-c.y),r=Math.max(-28,Math.min(28,Math.atan2(vy,Math.abs(vx)||1)*57.3*.6))*dir;K.push({transform:`translate(${x}px,${y}px) rotate(${r}deg) scaleX(${dir})`})}
+  const an=d.animate(K,{duration:ms,easing:'ease-in-out',fill:'forwards'});BD.x=b.x;BD.y=b.y;return an.finished.catch(()=>{})}
+// if there's a bird sitting next to the question, that one takes off, so there's only ever one
+function bdLeave(s){const h=document.querySelector('#ex .prompt .hud');if(!h)return null;const r=bdRect(h),a=bdArea();if(r.y<-10||r.y+r.h>a.h+10)return null;BD.home=h;h.style.visibility='hidden';return{x:r.x+r.w/2-s/2,y:r.y+r.h/2-s/2}}
+const bdHush=()=>R&&R.cur&&!(R.cur.listen||R.cur.listenAy||R.cur.en)&&!(AU&&!AU.paused);
+async function bdTrip(tk,to,s,stay){const A=bdArea(),left=Math.random()<.5,edge=k=>({x:k?-s-10:A.w+10,y:20+Math.random()*A.h*.4});const from=bdLeave(s)||edge(left);$('fly').className='clip';
+  const d=bdMake(s,BIRD_FLY);if(bdHush())tsfx('swish');let p=from;
+  for(const q of to){await bdFly(d,p,q,Math.max(900,Math.hypot(q.x-p.x,q.y-p.y)*4.500),q.lift??60);if(BD.tk!==tk)return;p=q}
+  if(stay){if(!(await stay(d,p)))return}
+  const end=BD.home?(r=>({x:r.x+r.w/2-s/2,y:r.y+r.h/2-s/2}))(bdRect(BD.home)):edge(p.x<A.w/2);
+  await bdFly(d,p,end,1100,40);if(BD.tk!==tk)return;d.remove();if(BD.home)BD.home.style.visibility='';BD.home=null;BD.mode=''}
+const bdSit=(size,flip,cls='')=>bdMake(size,`<svg class="hud" viewBox="0 0 120 120" aria-hidden="true" style="width:100%;height:100%"><use href="#hud"/></svg>`,cls+(flip?' flip':''));
+// pokes its head in from a side, the top or behind the bottom bar, has a look, and ducks out
+async function bdPeek(tk){const A=bdArea(),s=96,k=pick(['l','r','t','b','l','r']);bdLeave(s);$('fly').className='clip';const d=bdSit(s,k==='r'||(k!=='l'&&Math.random()<.5));
+  const y=A.h*(.15+Math.random()*.55),x=A.w*(.15+Math.random()*.5),P={l:[[-s,y,18],[-s*.3,y,14]],r:[[A.w,y,-18],[A.w-s*.7,y,-14]],t:[[x,-s,180],[x,-s*.36,180]],b:[[x,A.h,0],[x,A.h-s*.64,0]]}[k];
+  const T=([a,b,r],w=0)=>`translate(${a}px,${b}px) rotate(${r+w}deg)`,o=P[0],i=P[1];
+  await d.animate([{transform:T(o)},{transform:T(i),offset:.14,easing:'ease-in-out'},{transform:T(i,7),offset:.3},{transform:T(i,-6),offset:.48},{transform:T(i,8),offset:.64},{transform:T(i),offset:.84},{transform:T(o)}],{duration:3800,fill:'forwards'}).finished.catch(()=>{});
+  if(BD.tk!==tk)return;d.remove();if(BD.home)BD.home.style.visibility='';BD.home=null;BD.mode=''}
+// lands on the answer you just picked and has a good look at it
+function bdLook(el){if(!bdOn()||calmMotion()||BD.mode==='glass'||BD.mode==='lens'||BD.mode==='look'||!R||!R.cur||R.cur.t==='match'||Math.random()<.4)return;bdStop();const tk=BD.tk,s=60,A=bdArea(),r=bdRect(el);if(r.y<40||r.y>A.h)return bdPlan(tk);BD.mode='look';
+  bdTrip(tk,[{x:Math.min(A.w-s-4,r.x+r.w-s-2),y:r.y-s+12,lift:50}],s,async(d,p)=>{d.style.visibility='hidden';const t=bdSit(s,1);t.animate([0,-12,6,-14,0].map(g=>({transform:`translate(${p.x}px,${p.y}px) rotate(${g}deg)`})),{duration:1900,easing:'ease-in-out',fill:'forwards'});const ok=await bdWait(1900,tk);if(ok){t.remove();d.style.visibility=''}return ok}).then(()=>{if(BD.tk===tk)bdPlan(tk)})}
+// keeps something happening while you think
+async function bdPlan(tk){let first=1;for(;;){if(!(await bdWait(first?1800+Math.random()*2500:5500+Math.random()*6000,tk)))return;first=0;if(!bdOn()||document.hidden||!$('rv').hidden||BD.mode)continue;BD.mode='out';const A=bdArea();
+  if(Math.random()<.5)await bdPeek(tk);else{const s=88,l=Math.random()<.5,n=Math.random()<.5?1:2,to=[];for(let i=0;i<n;i++)to.push({x:(i%2?l:!l)?A.w*.06:A.w*.94-s,y:20+Math.random()*(A.h*.6),lift:30+Math.random()*70});await bdTrip(tk,to,s)}
+  if(BD.tk!==tk)return}}
+// called for every new question
+function bdNew(x){bdStop();if(!bdOn()||!R)return;const tk=BD.tk,q=['mcq','gap','arr','match'].includes(x.t);if(q){R.qn=(R.qn||0)+1;R.mag=R.mag||2+Math.floor(Math.random()*3)}
+  if(q&&R.qn>=R.mag){R.mag=R.qn+5+Math.floor(Math.random()*4);return bdOffer(tk)}
+  if(!calmMotion()&&x.t!=='rec')bdPlan(tk)}
+// finds a spot that covers as little as possible
+function bdSpot(w,h){const A=bdArea(),B=[...document.querySelectorAll('#ex .q,#ex .prompt .say,#ex .opt,#ex .btn,#ex .tile,#ex .card,#ex .pic,#ex .hintB,#ex .ans,#ex .cant,#ex .note')].map(e=>({...bdRect(e),k:e.matches('.opt,.btn,.tile,.hintB,.cant')?6:1}));let best=null;
+  for(let y=6;y<=A.h-h-6;y+=14)for(const x of[A.w-w-8,8,(A.w-w)/2]){let c=0;for(const b of B)c+=Math.max(0,Math.min(x+w,b.x+b.w)-Math.max(x,b.x))*Math.max(0,Math.min(y+h,b.y+b.h)-Math.max(y,b.y))*b.k;if(!best||c<best.c-1)best={x,y,c}}return best||{x:A.w-w-8,y:6}}
+async function bdOffer(tk){if(!(await bdWait(900,tk))||!bdOn())return;BD.mode='glass';const s=84,A=bdArea(),p=bdSpot(s,s+18),from=bdLeave(s)||{x:A.w+10,y:30};
+  const d=bdMake(s,BIRD_FLY+GLASS);if(calmMotion())d.style.transform=`translate(${p.x}px,${p.y+14}px)`;else{if(bdHush())tsfx('swish');await bdFly(d,from,{x:p.x,y:p.y+14},1300,60);if(BD.tk!==tk)return}
+  d.remove();const b=document.createElement('button');b.className='glassB'+(p.x>A.w/2?' flip':'');b.id='glassB';b.setAttribute('aria-label','Magnifying glass: zoom in on the question');b.style.cssText=`left:${p.x}px;top:${p.y+14}px;width:${s}px;height:${s}px`;b.innerHTML=`<span class="bob">${BIRD_FLY}${GLASS}</span><i>Tap me!</i>`;$('fly').appendChild(b);
+  b.onclick=()=>{if(BD.tk===tk)bdLens(tk,p.x+s/2,p.y+s/2)}}
+// the magnifying glass: a live, enlarged copy of the question that follows the lens
+function bdLens(tk,x,y){BD.mode='lens';const A=bdArea(),E=$('ex'),f=$('fly');f.innerHTML='';tsfx('pop');
+  const L=document.createElement('div');L.className='lens';L.id='lens';L.innerHTML=`<div class="grip"></div><div class="rim"><div class="lzc" aria-hidden="true"></div><u></u></div><span class="bob">${BIRD_FLY}</span><i class="tip">Drag me</i>`;f.appendChild(L);const C=L.querySelector('.lzc');
+  const copy=()=>{const c=E.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.querySelectorAll('.hud').forEach(e=>e.style.visibility='');C.innerHTML=c.innerHTML;const g=getComputedStyle(E);C.style.width=E.offsetWidth+'px';C.style.padding=g.padding};copy();
+  let due=0;BD.mo=new MutationObserver(()=>{if(!due)due=setTimeout(()=>{due=0;if(BD.tk===tk)copy()},60)});BD.mo.observe(E,{childList:true,subtree:true,attributes:true,characterData:true});
+  const ox=E.offsetLeft,inn=(v,a,b)=>Math.max(a,Math.min(b,v));let px=x,py=y,held=0,idle=performance.now(),tw=null,Q=[];
+  const line=(el,rtl)=>{if(!el)return;const g=document.createRange();g.selectNodeContents(el);const r=g.getBoundingClientRect(),F=f.getBoundingClientRect(),l=r.left-F.left,w=r.width,cy=r.top-F.top+Math.min(r.height,120)/2,m=Math.min(w/2,LR/LZ*.8);if(cy<0||cy>A.h||!w)return;const p=[l+m,l+w-m];if(rtl)p.reverse();Q.push([p[0],cy,650]);if(Math.abs(p[1]-p[0])>12)Q.push([p[1],cy,Math.max(900,Math.abs(p[1]-p[0])*9)]);Q.push([p[1],cy,500])};
+  line(E.querySelector('.q'));const w=E.querySelector('.prompt .say')||E.querySelector('.pic')||E.querySelector('.gapbox')||E.querySelector('.opt');line(w,w&&/[\u0600-\u06FF]/.test(w.textContent));
+  if(calmMotion()&&Q.length){const z=Q.find(q=>q);px=z[0];py=z[1];Q=[]}
+  const away=async()=>{if(BD.tk!==tk||L.dataset.off)return;L.dataset.off=1;tsfx('unpop');L.classList.add('off');if(await bdWait(420,tk)){bdStop();if(!calmMotion())bdPlan(BD.tk)}};
+  L.onpointerdown=e=>{e.preventDefault();held={dx:px-e.clientX,dy:py-e.clientY,m:0,sx:e.clientX,sy:e.clientY};Q=[];tw=null;try{L.setPointerCapture(e.pointerId)}catch(_){}L.classList.add('held')};
+  L.onpointermove=e=>{if(!held)return;held.m=Math.max(held.m,Math.hypot(e.clientX-held.sx,e.clientY-held.sy));px=inn(e.clientX+held.dx,0,A.w);py=inn(e.clientY+held.dy,0,A.h);idle=performance.now()};
+  L.onpointerup=L.onpointercancel=e=>{const h=held;held=0;idle=performance.now();L.classList.remove('held');if(h&&h.m<6&&e.type==='pointerup')away()};
+  const step=now=>{if(BD.tk!==tk)return;if(!held){if(!tw&&Q.length){const q=Q.shift();tw={x:px,y:py,X:q[0],Y:q[1],t:now,d:q[2]}}if(tw){const k=Math.min(1,Math.max(0,(now-tw.t)/tw.d)),e=k<.5?2*k*k:1-2*(1-k)*(1-k);px=tw.x+(tw.X-tw.x)*e;py=tw.y+(tw.Y-tw.y)*e;if(k===1)tw=null;idle=now}else if(now-idle>9000)away()}
+    const hov=held||calmMotion()?0:Math.sin(now/420)*2.5;L.style.transform=`translate(${px-LR}px,${py-LR+hov}px)`;L.classList.toggle('lft',px>A.w*.56);
+    C.style.transform=`translate(${LR-6-(px-ox)*LZ}px,${LR-6-(py+hov+E.scrollTop)*LZ}px) scale(${LZ})`;BD.raf=requestAnimationFrame(step)};BD.raf=requestAnimationFrame(step)}
+$('ex').addEventListener('click',e=>{const o=e.target.closest('.opt,.tile');if(o&&R&&R.state==='ask')setTimeout(()=>{const s=document.querySelector('#ex .opt.sel')||document.querySelector('#ans .tile:last-child');if(s)bdLook(s)},60)});
 // ---------- LESSON RUNNER ----------
 let R;
 function lessonPop(){if($('rv')&&!$('rv').hidden){rvClose();navPush('lesson',lessonPop);return}
   if(R&&!R.ended&&R.pos>0&&R.state!=='fin'&&!R.bq){R.bq=1;toast('Go back again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>{if(R)R.bq=0},2500);navPush('lesson',lessonPop);return}
   closeLesson(1);R=null}
 function showLesson(h){stopPlay();warmClips();warmWbw();fvLoad().catch(()=>{});if(!$('ls').classList.contains('on')){navPush('lesson',lessonPop);setTimeout(fxStart,150)}$('lPrev').hidden=true;rvClose();$('ls').classList.add('on');$('ex').innerHTML=h;$('lBar').style.width='0%';$('lHt').textContent=st.hearts;$('lf').className='lf';$('chk').disabled=true;document.body.style.overflow='hidden'}
-function closeLesson(fromPop){finStop();if(!fromPop)navDrop('lesson');rvClose();$('lPrev').hidden=true;$('ls').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
+function closeLesson(fromPop){bdStop();finStop();if(!fromPop)navDrop('lesson');rvClose();$('lPrev').hidden=true;$('ls').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
 $('lX').onclick=()=>{if(R&&!R.ended&&R.pos>0&&!$('lX').dataset.c){$('lX').dataset.c=1;toast('Tap ✕ again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>delete $('lX').dataset.c,2500);return}if(R&&R.gift){const g=GIFTS[R.gift];toast(`Gift: ${g[0]} ${g[1]} added`)}closeLesson();R=null};
 const bareW=t=>String(t).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2\u0640]/g,'').replace(/ٱ/g,'ا');
 function knownBare(){const k=new Set();for(const x of Object.keys(st.mem||{})){if(x.startsWith('w|'))k.add(bareW(x.split('|')[1]));else if(x.startsWith('v:')&&VOC[+x.slice(2)])k.add(bareW(VOC[+x.slice(2)][0]))}return k}
@@ -1781,7 +1868,7 @@ function run(ex,meta){
   showLesson('');next();
 }
 function next(){
-  recStop();
+  recStop();bdStop();
   if(R.cur&&(R.state==='info'||R.state==='done')){R.hist=R.hist||[];R.hist.push({h:$('ex').innerHTML.replace(/ id="/g,' data-oid="'),f:R.state==='done'?[$('lf').classList.contains('ok'),$('fbT').textContent,$('fbS').textContent]:null})}
   $('lPrev').hidden=!(R.hist&&R.hist.length);
   $('lf').className='lf';$('lX').dataset.c='';$('chk').style.display='';
@@ -1827,7 +1914,7 @@ function next(){
     R.state='match';$('chk').disabled=true;
   }
   if((x.t==='mcq'||x.t==='gap')&&x.opts.length>2&&!R.jump&&(st.hint||0)>0)h+=`<button class="hintB" id="hintB">💡 Use a hint (${st.hint} left)</button>`;
-  box.innerHTML=h+'</div>';box.scrollTop=0;
+  box.innerHTML=h+'</div>';box.scrollTop=0;bdNew(x);
 }
 $('ex').onclick=e=>{
   const ay=e.target.closest('[data-ay]');if(ay){const[an,aa]=ay.dataset.ay.split(':').map(Number);if(ay.dataset.w)playClip(an,aa,ay.dataset.w);else playAyah(an,aa,ay.dataset.txt||'');return}
@@ -1872,7 +1959,7 @@ function feedback(ok,ansText){
   $('chk').textContent='Continue';$('chk').className='btn '+(ok?'g':'r');$('chk').disabled=false;
   $('lBar').style.width=(R.pos/R.total*100)+'%';
 }
-$('chk').onclick=()=>{
+$('chk').onclick=()=>{bdStop();
   if(!R)return;const x=R.cur;
   if(R.state==='info'){tsfx('swish');R.pos++;return next()}
   if(R.state==='ended'){closeLesson();R=null;return}
@@ -1891,7 +1978,7 @@ $('chk').onclick=()=>{
   else{R.wrong++;if(R.jump){R.pos++;if(R.wrong>Math.floor(R.total*.25))R.q=[]}else{const j=x.end?-1:R.q.findIndex(y=>y.end);const y=x.src||x;if(j<0)R.q.push(y);else R.q.splice(j,0,y)}if(!R.practice){setTimeout(()=>tsfx('thud'),450);st.hearts--;if(st.hearts<5&&st.hearts===4)st.heartT=Date.now();$('lHt').textContent=st.hearts;bar()}}
   feedback(ok,ans);
 };
-function outOfHearts(){
+function outOfHearts(){bdStop();
   if(!R)R={};fx([['deflate'],['crickets',.6]]);$('lPrev').hidden=true;rvClose();R.state='ended';R.ended=true;
   $('lf').className='lf';$('chk').textContent='Quit lesson';$('chk').className='btn r';$('chk').disabled=false;
   $('ex').innerHTML=`<div class="end">${hud(130)}<h2>Out of hearts!</h2><p class="sub">You lost all 4 hearts. Refill them to carry on from here, or start the lesson again.</p><button class="btn g full" id="carry" style="margin-top:8px">Refill and carry on · ${COST.refill} 💎</button><button class="btn ghost full" id="redo" style="margin-top:8px">Start again for free</button><p class="note">You have ${st.dev?'∞':st.gems} gems</p></div>`;
@@ -1938,7 +2025,7 @@ function finish(){
   R.state='fin';
 }
 
-if(/selftest/.test(location.search)){window.__iq={finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st}}
+if(/selftest/.test(location.search)){window.__iq={finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,bdPeek,bdTrip,bdStop,bdOffer,bdLook,bdNew}}
 {let n=0,t;$('logo').addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);if(n>=7){n=0;setDev(!st.dev)}})}
 // things arrive as you scroll to them, and again when you scroll back; the tile pattern drifts and the stats lean with your speed
 {const pick1='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .stk,.tab.on .goal,.tab.on .kp>div,.tab.on .shopi,.tab.on h3';let io=null,seen=new WeakSet(),raf=0,lastY=scrollY,lastT=0,stopT;const calm=matchMedia('(prefers-reduced-motion:reduce)');
