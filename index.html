@@ -434,7 +434,7 @@ nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-we
 .lens>.bob .bf{transform:scaleX(-1)}.lens.lft .grip{transform:rotate(135deg);left:34px}.lens.lft>.bob{left:-68px}.lens.lft>.bob .bf{transform:none}
 .hgem{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none}.hgem svg{width:100%;height:100%;display:block;overflow:visible}.lzc .hgem{animation:hgem .9s ease-in-out infinite alternate!important}@keyframes hgem{from{transform:rotate(-10deg) scale(.92)}to{transform:rotate(10deg) scale(1.1)}}.lzc .hgem.got{animation:hgot 1.6s cubic-bezier(.3,1.4,.5,1) forwards!important}@keyframes hgot{30%{transform:scale(2.4) rotate(20deg)}to{transform:scale(2) rotate(360deg)}}
 .lens .tip.win{animation:none;opacity:1;font-size:15px;padding:5px 14px}.lens.held .tip.win{display:block}
-.lens .tip{left:50%;bottom:-16px;transform:translateX(-50%);animation:tipOut .4s 5s forwards}.lens.held .tip{display:none}.lens.held{cursor:grabbing}@keyframes tipOut{to{opacity:0}}
+.lens .tip{left:50%;bottom:-16px;transform:translateX(-50%);}.lens.held{cursor:grabbing}.rim{transition:border-color .25s,box-shadow .25s}.lens.warm .rim{border-color:#ff9d2e}.lens.hot .rim{border-color:#ff4d2e;box-shadow:0 0 26px #ff4d2ecc,inset 0 0 0 2px #7a4b1d}@keyframes tipOut{to{opacity:0}}
 .lens.off>*{transition:transform .4s ease-in,opacity .4s;opacity:0}.lens.off .rim{transform:scale(.1)}
 @media(prefers-reduced-motion:reduce){#fly *{animation:none!important}}#ls>#rv{position:absolute;z-index:3}
 /* fast double taps must not zoom the page; the mushaf handles its own pinch */
@@ -1857,7 +1857,7 @@ function bdLens(tk,x,y){BD.mode='lens';const A=bdArea(),E=$('ex'),f=$('fly');f.i
   L.onpointermove=e=>{if(!held)return;held.m=Math.max(held.m,Math.hypot(e.clientX-held.sx,e.clientY-held.sy));px=inn(e.clientX+held.dx,0,A.w);py=inn(e.clientY+held.dy,0,A.h);if(held.m>12)L.dataset.mv=1;idle=performance.now()};
   L.onpointerup=L.onpointercancel=e=>{const h=held;held=0;idle=performance.now();L.classList.remove('held');if(h&&h.m<6&&e.type==='pointerup')away()};
   const step=now=>{if(BD.tk!==tk)return;if(!held&&now-idle>15000)away();
-    if(R.hid&&!L.dataset.off){const G=gemAt(R.hid);gm.style.left=G.x-ox+'px';gm.style.top=G.y+E.scrollTop+'px';const d=Math.hypot(G.x-px,G.y-py);if(L.dataset.mv&&d<LR/LZ*.72){if(!on)on=now;else if(now-on>450)got()}else on=0}
+    if(R.hid&&!L.dataset.off){const G=gemAt(R.hid);gm.style.left=G.x-ox+'px';gm.style.top=G.y+E.scrollTop+'px';const d=Math.hypot(G.x-px,G.y-py);if(L.dataset.mv&&!on){const h=d<75?2:d<150?1:0;if(L._h!==h){L._h=h;L.classList.toggle('hot',h===2);L.classList.toggle('warm',h===1);L.querySelector('.tip').textContent=['Cold... keep looking','Getting warmer!','Very hot!'][h]}}if(L.dataset.mv&&d<LR/LZ*.72){if(!on)on=now;else if(now-on>450)got()}else on=0}
     const hov=held||calmMotion()?0:Math.sin(now/420)*2.5;L.style.transform=`translate(${px-LR}px,${py-LR+hov}px)`;L.classList.toggle('lft',px>A.w*.56);
     C.style.transform=`translate(${LR-6-(px-ox)*LZ}px,${LR-6-(py+hov+E.scrollTop)*LZ}px) scale(${LZ})`;BD.raf=requestAnimationFrame(step)};BD.raf=requestAnimationFrame(step)}
 $('ex').addEventListener('click',e=>{const o=e.target.closest('.opt,.tile');if(o&&R&&R.state==='ask')setTimeout(()=>{const s=document.querySelector('#ex .opt.sel')||document.querySelector('#ans .tile:last-child');if(s)bdLook(s)},60)});
