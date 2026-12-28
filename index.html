@@ -424,7 +424,7 @@ nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-we
 @media(prefers-reduced-motion:reduce){.smash *{animation:none!important}.sst .old,.swv,.shd{display:none}}
 .gls{position:absolute;width:62%;left:52%;top:58%;overflow:visible}
 .bob{display:block;position:absolute;inset:0;animation:bob 1s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
-.glassB{position:absolute;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.glassB.flip .bob>svg{transform:scaleX(-1)}.glassB.flip .gls{left:auto;right:52%}
+.glassB{position:absolute;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.glassB.flip .bob>svg{transform:scaleX(-1)}.glassB.flip .gls{left:auto;right:52%}.glassB.flip>i{left:auto;right:0;transform-origin:100% 50%;animation-name:pulse3;transform:none}@keyframes pulse3{to{transform:scale(1.1)}}
 .glassB>i,.lens .tip{position:absolute;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;background:var(--gold);color:#1b1408;border-radius:99px;padding:3px 10px}.glassB>i{left:50%;top:-14px;transform:translateX(-50%);animation:pulse2 .8s ease-in-out infinite alternate}@keyframes pulse2{to{transform:translateX(-50%) scale(1.1)}}
 .lens{position:absolute;left:0;top:0;width:176px;height:176px;pointer-events:auto;touch-action:none;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none}
 .rim{position:absolute;inset:0;border-radius:50%;border:6px solid #d9a02b;overflow:hidden;background:var(--bg);box-shadow:0 10px 28px #0007,inset 0 0 0 2px #7a4b1d;animation:lensIn .4s cubic-bezier(.3,1.5,.5,1)}@keyframes lensIn{from{transform:scale(.2)}}
@@ -432,6 +432,8 @@ nav button{font-weight:500;font-size:12px}nav button.on{color:var(--ink);font-we
 .lzc{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;box-sizing:border-box}.lzc *{animation:none!important;transition:none!important}
 .grip{position:absolute;left:142px;top:134px;width:62px;height:16px;border-radius:9px;background:#7a4b1d;border:2px solid #4c2d10;transform-origin:0 50%;transform:rotate(45deg)}.lens>.bob{left:160px;top:128px;right:auto;bottom:auto;width:84px;height:84px}
 .lens>.bob .bf{transform:scaleX(-1)}.lens.lft .grip{transform:rotate(135deg);left:34px}.lens.lft>.bob{left:-68px}.lens.lft>.bob .bf{transform:none}
+.hgem{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none}.hgem svg{width:100%;height:100%;display:block;overflow:visible}.lzc .hgem{animation:hgem .9s ease-in-out infinite alternate!important}@keyframes hgem{from{transform:rotate(-10deg) scale(.92)}to{transform:rotate(10deg) scale(1.1)}}.lzc .hgem.got{animation:hgot 1.6s cubic-bezier(.3,1.4,.5,1) forwards!important}@keyframes hgot{30%{transform:scale(2.4) rotate(20deg)}to{transform:scale(2) rotate(360deg)}}
+.lens .tip.win{animation:none;opacity:1;font-size:15px;padding:5px 14px}.lens.held .tip.win{display:block}
 .lens .tip{left:50%;bottom:-16px;transform:translateX(-50%);animation:tipOut .4s 5s forwards}.lens.held .tip{display:none}.lens.held{cursor:grabbing}@keyframes tipOut{to{opacity:0}}
 .lens.off>*{transition:transform .4s ease-in,opacity .4s;opacity:0}.lens.off .rim{transform:scale(.1)}
 @media(prefers-reduced-motion:reduce){#fly *{animation:none!important}}#ls>#rv{position:absolute;z-index:3}
@@ -1827,30 +1829,35 @@ function bdGrow(ok){if(!R)return;R.run=ok?Math.max(0,R.run||0)+1:-1;$('ls').styl
 // keeps something happening while you think
 async function bdPlan(tk){let first=1;for(;;){if(!(await bdWait(first?1200+Math.random()*1800:2500+Math.random()*3500,tk)))return;first=0;if(!bdOn()||document.hidden||!$('rv').hidden||BD.mode)continue;BD.mode='out';await bdDo(tk);if(BD.tk!==tk)return}}
 // called for every new question
-function bdNew(x){bdStop();if(!bdOn()||!R)return;const tk=BD.tk,q=['mcq','gap','arr','match'].includes(x.t);if(q){R.qn=(R.qn||0)+1;R.mag=R.mag||2+Math.floor(Math.random()*3)}
-  if(q&&R.qn>=R.mag){R.mag=R.qn+5+Math.floor(Math.random()*4);return bdOffer(tk)}
+function bdNew(x){bdStop();if(!bdOn()||!R)return;const tk=BD.tk,q=['mcq','gap','arr','match'].includes(x.t);if(q&&!R.jump){R.qn=(R.qn||0)+1;if(R.mag==null)R.mag=gemQuiz()?2+Math.floor(Math.random()*3):0}
+  if(q&&R.mag&&R.qn>=R.mag){R.mag=0;R.hid=gemHide();if(R.hid)return bdOffer(tk)}
   if(!calmMotion()&&x.t!=='rec')bdPlan(tk)}
+// about one quiz in three hides a gem behind a word. You can only see it through Hudhud's glass, and you can ignore it
+const HIDGEM=5;
+function gemQuiz(){st.hg=(st.hg??1)-1;const hit=st.hg<=0;if(hit)st.hg=2+Math.floor(Math.random()*3);save();return hit}
+// picks a word anywhere on the question (it says nothing about which answer is right)
+function gemHide(){const A=bdArea(),L=[...document.querySelectorAll('#ex .q,#ex .prompt .say,#ex .gapbox,#ex .opt,#ex .note,#ex .bank .tile')].filter(e=>{const b=bdRect(e);return /[A-Za-z\u0600-\u06FF]/.test(e.textContent)&&b.w>20&&b.y>4&&b.y+b.h<A.h-4});if(!L.length)return null;return{el:pick(L),fx:.12+Math.random()*.76,fy:.35+Math.random()*.3}}
+function gemAt(H){const g=document.createRange();g.selectNodeContents(H.el);let b=g.getBoundingClientRect();if(!b.width)b=H.el.getBoundingClientRect();const F=$('fly').getBoundingClientRect();return{x:b.left-F.left+b.width*H.fx,y:b.top-F.top+b.height*H.fy}}
 // finds a spot that covers as little as possible
 function bdSpot(w,h){const A=bdArea(),B=[...document.querySelectorAll('#ex .q,#ex .prompt .say,#ex .opt,#ex .btn,#ex .tile,#ex .card,#ex .pic,#ex .hintB,#ex .ans,#ex .cant,#ex .note')].map(e=>({...bdRect(e),k:e.matches('.opt,.btn,.tile,.hintB,.cant')?6:1}));let best=null;
   for(let y=6;y<=A.h-h-6;y+=14)for(const x of[A.w-w-8,8,(A.w-w)/2]){let c=0;for(const b of B)c+=Math.max(0,Math.min(x+w,b.x+b.w)-Math.max(x,b.x))*Math.max(0,Math.min(y+h,b.y+b.h)-Math.max(y,b.y))*b.k;if(!best||c<best.c-1)best={x,y,c}}return best||{x:A.w-w-8,y:6}}
 async function bdOffer(tk){if(!(await bdWait(900,tk))||!bdOn())return;BD.mode='glass';const s=84,A=bdArea(),p=bdSpot(s,s+18),from=bdLeave(s)||{x:A.w+10,y:30};
   const d=bdMake(s,BIRD_FLY+GLASS);if(calmMotion())d.style.transform=`translate(${p.x}px,${p.y+14}px)`;else{if(bdHush())tsfx('swish');await bdFly(d,from,{x:p.x,y:p.y+14},1300,60);if(BD.tk!==tk)return}
-  d.remove();const b=document.createElement('button');b.className='glassB'+(p.x>A.w/2?' flip':'');b.id='glassB';b.setAttribute('aria-label','Magnifying glass: zoom in on the question');b.style.cssText=`left:${p.x}px;top:${p.y+14}px;width:${s}px;height:${s}px`;b.innerHTML=`<span class="bob">${BIRD_FLY}${GLASS}</span><i>Tap me!</i>`;$('fly').appendChild(b);
+  d.remove();const b=document.createElement('button');b.className='glassB'+(p.x>A.w/2?' flip':'');b.id='glassB';b.setAttribute('aria-label','A gem is hidden behind a word. Tap for the magnifying glass, or just carry on.');b.style.cssText=`left:${p.x}px;top:${p.y+14}px;width:${s}px;height:${s}px`;b.innerHTML=`<span class="bob">${BIRD_FLY}${GLASS}</span><i>Hidden gem!</i>`;$('fly').appendChild(b);
   b.onclick=()=>{if(BD.tk===tk)bdLens(tk,p.x+s/2,p.y+s/2)}}
 // the magnifying glass: a live, enlarged copy of the question that follows the lens
 function bdLens(tk,x,y){BD.mode='lens';const A=bdArea(),E=$('ex'),f=$('fly');f.innerHTML='';tsfx('pop');
-  const L=document.createElement('div');L.className='lens';L.id='lens';L.innerHTML=`<div class="grip"></div><div class="rim"><div class="lzc" aria-hidden="true"></div><u></u></div><span class="bob">${BIRD_FLY}</span><i class="tip">Drag me</i>`;f.appendChild(L);const C=L.querySelector('.lzc');
-  const copy=()=>{const c=E.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.querySelectorAll('.hud').forEach(e=>e.style.visibility='');C.innerHTML=c.innerHTML;const g=getComputedStyle(E);C.style.width=E.offsetWidth+'px';C.style.padding=g.padding};copy();
+  const L=document.createElement('div');L.className='lens';L.id='lens';L.innerHTML=`<div class="grip"></div><div class="rim"><div class="lzc" aria-hidden="true"></div><u></u></div><span class="bob">${BIRD_FLY}</span><i class="tip">Find the gem!</i>`;f.appendChild(L);const C=L.querySelector('.lzc'),gm=document.createElement('b');gm.className='hgem';gm.innerHTML='<svg viewBox="0 0 24 24"><use href="#igem"/></svg>';let on=0;
+  const copy=()=>{const c=E.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.querySelectorAll('.hud').forEach(e=>e.style.visibility='');C.innerHTML=c.innerHTML;if(R.hid)C.appendChild(gm);const g=getComputedStyle(E);C.style.width=E.offsetWidth+'px';C.style.padding=g.padding};copy();
   let due=0;BD.mo=new MutationObserver(()=>{if(!due)due=setTimeout(()=>{due=0;if(BD.tk===tk)copy()},60)});BD.mo.observe(E,{childList:true,subtree:true,attributes:true,characterData:true});
-  const ox=E.offsetLeft,inn=(v,a,b)=>Math.max(a,Math.min(b,v));let px=x,py=y,held=0,idle=performance.now(),tw=null,Q=[];
-  const line=(el,rtl)=>{if(!el)return;const g=document.createRange();g.selectNodeContents(el);const r=g.getBoundingClientRect(),F=f.getBoundingClientRect(),l=r.left-F.left,w=r.width,cy=r.top-F.top+Math.min(r.height,120)/2,m=Math.min(w/2,LR/LZ*.8);if(cy<0||cy>A.h||!w)return;const p=[l+m,l+w-m];if(rtl)p.reverse();Q.push([p[0],cy,650]);if(Math.abs(p[1]-p[0])>12)Q.push([p[1],cy,Math.max(900,Math.abs(p[1]-p[0])*9)]);Q.push([p[1],cy,500])};
-  line(E.querySelector('.q'));const w=E.querySelector('.prompt .say')||E.querySelector('.pic')||E.querySelector('.gapbox')||E.querySelector('.opt');line(w,w&&/[\u0600-\u06FF]/.test(w.textContent));
-  if(calmMotion()&&Q.length){const z=Q.find(q=>q);px=z[0];py=z[1];Q=[]}
-  const away=async()=>{if(BD.tk!==tk||L.dataset.off)return;L.dataset.off=1;tsfx('unpop');L.classList.add('off');if(await bdWait(420,tk)){bdStop();if(!calmMotion())bdPlan(BD.tk)}};
-  L.onpointerdown=e=>{e.preventDefault();held={dx:px-e.clientX,dy:py-e.clientY,m:0,sx:e.clientX,sy:e.clientY};Q=[];tw=null;try{L.setPointerCapture(e.pointerId)}catch(_){}L.classList.add('held')};
-  L.onpointermove=e=>{if(!held)return;held.m=Math.max(held.m,Math.hypot(e.clientX-held.sx,e.clientY-held.sy));px=inn(e.clientX+held.dx,0,A.w);py=inn(e.clientY+held.dy,0,A.h);idle=performance.now()};
+  const ox=E.offsetLeft,inn=(v,a,b)=>Math.max(a,Math.min(b,v));let px=inn(x,LR+4,A.w-LR-4),py=inn(y,LR*.6,A.h-LR-20),held=0,idle=performance.now();
+  const away=async()=>{if(BD.tk!==tk||L.dataset.off)return;L.dataset.off=1;tsfx('unpop');L.classList.add('off');if(await bdWait(420,tk)){bdStop();if(R&&R.hid)bdOffer(BD.tk);else if(!calmMotion())bdPlan(BD.tk)}};
+  const got=async()=>{R.hid=null;st.gems+=HIDGEM;bar();save();gm.classList.add('got');const t=L.querySelector('.tip');t.textContent=`You found it! +${HIDGEM} 💎`;t.classList.add('win');if(!calmMotion())confetti();fx([['cork'],['applause',.12,1]]);if(await bdWait(2000,tk))away()};
+  L.onpointerdown=e=>{e.preventDefault();held={dx:px-e.clientX,dy:py-e.clientY,m:0,sx:e.clientX,sy:e.clientY};try{L.setPointerCapture(e.pointerId)}catch(_){}L.classList.add('held')};
+  L.onpointermove=e=>{if(!held)return;held.m=Math.max(held.m,Math.hypot(e.clientX-held.sx,e.clientY-held.sy));px=inn(e.clientX+held.dx,0,A.w);py=inn(e.clientY+held.dy,0,A.h);if(held.m>12)L.dataset.mv=1;idle=performance.now()};
   L.onpointerup=L.onpointercancel=e=>{const h=held;held=0;idle=performance.now();L.classList.remove('held');if(h&&h.m<6&&e.type==='pointerup')away()};
-  const step=now=>{if(BD.tk!==tk)return;if(!held){if(!tw&&Q.length){const q=Q.shift();tw={x:px,y:py,X:q[0],Y:q[1],t:now,d:q[2]}}if(tw){const k=Math.min(1,Math.max(0,(now-tw.t)/tw.d)),e=k<.5?2*k*k:1-2*(1-k)*(1-k);px=tw.x+(tw.X-tw.x)*e;py=tw.y+(tw.Y-tw.y)*e;if(k===1)tw=null;idle=now}else if(now-idle>9000)away()}
+  const step=now=>{if(BD.tk!==tk)return;if(!held&&now-idle>15000)away();
+    if(R.hid&&!L.dataset.off){const G=gemAt(R.hid);gm.style.left=G.x-ox+'px';gm.style.top=G.y+E.scrollTop+'px';const d=Math.hypot(G.x-px,G.y-py);if(L.dataset.mv&&d<LR/LZ*.72){if(!on)on=now;else if(now-on>450)got()}else on=0}
     const hov=held||calmMotion()?0:Math.sin(now/420)*2.5;L.style.transform=`translate(${px-LR}px,${py-LR+hov}px)`;L.classList.toggle('lft',px>A.w*.56);
     C.style.transform=`translate(${LR-6-(px-ox)*LZ}px,${LR-6-(py+hov+E.scrollTop)*LZ}px) scale(${LZ})`;BD.raf=requestAnimationFrame(step)};BD.raf=requestAnimationFrame(step)}
 $('ex').addEventListener('click',e=>{const o=e.target.closest('.opt,.tile');if(o&&R&&R.state==='ask')setTimeout(()=>{const s=document.querySelector('#ex .opt.sel')||document.querySelector('#ans .tile:last-child');if(s)bdLook(s)},60)});
@@ -2080,7 +2087,7 @@ function finish(){
   R.state='fin';
 }
 
-if(/selftest/.test(location.search)){window.__iq={streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdPeek,bdTrip,bdStop,bdOffer,bdLook,bdNew}}
+if(/selftest/.test(location.search)){window.__iq={streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdPeek,bdTrip,bdStop,bdOffer,bdLook,gemAt,gemHide,bdNew}}
 {let n=0,t;$('logo').addEventListener('click',()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);if(n>=7){n=0;setDev(!st.dev)}})}
 // things ease into place as you scroll to them. They only move, never fade out, and what's already on screen is left alone
 {const what='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .kp>div,.tab.on .shopi';let io=null,seen=new WeakSet(),shown=new WeakMap(),lastY=scrollY,dir=1,W=innerWidth,wt;const calm=matchMedia('(prefers-reduced-motion:reduce)');
