@@ -1,5 +1,9 @@
 # Notices
 
+## Iqra's third listener
+
+`models/muaalem-int4/` holds Quran Muaalem FastConformer (obadx and contributors, LiteRT exports by Abdelkareem), Quran Muaalem License 1.0. See the README, LICENSE and NOTICE there. `lt/` and `third-1.js` include LiteRT.js (Google, Apache-2.0). The small judge inside `ear-6.js` was trained on clips from RetaSy/quranic_audio_dataset (CC-BY-4.0).
+
 This repository's code is MIT-licensed (`LICENSE`). The notices below cover the data, models, and libraries `@tilawa/core` ships or is built from across current (`3.x`) and historical (`0.x`–`2.x`) releases. The old Python harness `lab/` was removed from the tree; it is in history at [`2a29b3b`](https://github.com/yazinsai/tilawa/tree/2a29b3b/lab).
 
 ## `@tilawa/core` 3.x (Tilawa v6)
