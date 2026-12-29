@@ -202,7 +202,7 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .badge{background:var(--panel);border-radius:16px;padding:12px;text-align:center;border:2px solid var(--line)}
 .badge.got{border-color:var(--gold)}.badge:not(.got){opacity:.5}
 .badge b{display:block}
-#pop{position:fixed;left:50%;bottom:calc(var(--navb,150px) + 12px);transform:translateX(-50%);z-index:30;width:min(92vw,420px);display:none}
+#pop{position:fixed;left:50%;bottom:calc(var(--navb,150px) + 12px);transform:translateX(-50%);z-index:45;width:min(92vw,420px);display:none}
 #pop.on{display:block;animation:slide .25s}
 .toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:900;padding:10px 18px;border-radius:20px;z-index:40;animation:slide .3s;width:max-content;max-width:min(88vw,400px);text-align:center}
 .spark{position:fixed;pointer-events:none;z-index:50;width:10px;height:10px;border-radius:3px;animation:burst .9s ease-out forwards}
@@ -242,8 +242,7 @@ html.topnav .mwrap{top:var(--navh,58px);padding-bottom:env(safe-area-inset-botto
 .mplay{flex:none;width:52px;height:52px;border-radius:50%;background:#3fbf6b;color:#fff;font-size:22px;box-shadow:0 4px 16px #0006}
 body.mus .top{display:none}body.mus .wrap{padding:0;z-index:auto}
 #splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1f6f4f,#0b1030 70%);overflow:hidden;transition:opacity .45s;cursor:pointer}
-#splash.out{opacity:0;pointer-events:none}#splash.wait *{animation-play-state:paused!important}#splash.wait .bookw,#splash.wait .cov{animation:none}#splash.wait .bk{display:none}#splash .sw{height:auto;border:0;border-radius:0}#splash.ask .bookw{animation:spWait 1.2s ease-in-out infinite!important;animation-play-state:running!important}@keyframes spWait{50%{transform:translateY(-10px) scale(1.04)}}#splash:not(.wait) .snd,#splash:not(.ask) .snd{display:none}
-#splash .snd{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#cfe8dc;font:800 14px Readex Pro,system-ui,sans-serif;background:#ffffff1a;border:1.5px solid #f2b632;border-radius:20px;padding:12px 22px;font-size:17px}
+#splash.out{opacity:0;pointer-events:none}#splash .sw{height:auto;border:0;border-radius:0}
 #splash .bookw{position:relative;width:200px;height:150px;animation:spDrop .6s cubic-bezier(.3,1.6,.5,1) both,spHop .4s 2.3s ease-in-out 1}
 #splash .book{position:absolute;inset:0;perspective:900px;animation:spCentre .55s .6s ease-in-out both}
 #splash .pg{position:absolute;top:0;width:100px;height:150px;background:#fbf3df;box-shadow:inset 6px 0 10px #0002;padding:22px 14px;box-sizing:border-box}
@@ -284,7 +283,7 @@ body.mus .top{display:none}body.mus .wrap{padding:0;z-index:auto}
 #where label{display:block;font-weight:800;margin:14px 0 6px}
 #where select,#where input,#where textarea{width:100%;font:700 16px Readex Pro,system-ui,sans-serif;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
 #where textarea{min-height:90px}
-body:has(#mset:not([hidden])) #pop{z-index:45}#mset{position:fixed;inset:0;z-index:40;background:#0d1f2f;color:#f4f4f6;overflow-y:auto}
+#mset{position:fixed;inset:0;z-index:40;background:#0d1f2f;color:#f4f4f6;overflow-y:auto}
 .msh{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#14293c;font-size:20px;z-index:1}
 .msb{padding:6px 16px 40px;max-width:640px;margin:0 auto}.msb h3{color:#8e8e93;font-size:14px;margin:20px 0 6px}
 .msrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;background:#14293c;border-radius:14px;padding:12px 14px;margin-bottom:8px;min-height:58px;color:#f4f4f6}
@@ -399,7 +398,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 #mRec{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:scale .4s,background .4s}#mRec.hold{scale:1.18;background:#a8452f}body.fol #mRec{background:var(--coral);border-color:#ff9c88}#mstM{position:fixed;z-index:46;left:50%;top:calc(env(safe-area-inset-top) + 10px);translate:-50% 0;width:min(94vw,430px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:9px 10px 10px;border-radius:16px;background:#0a1a28;color:#fff;border:2px solid #ffb02e;box-shadow:0 8px 26px #0009;font-weight:600;font-size:15px;animation:mstI .32s cubic-bezier(.2,1.4,.4,1)}#mstM[hidden]{display:none}#mstM.bad{border-color:#ff5a3c}#mstM .ayb.qr{font-size:22px;line-height:1.95;max-height:30vh;overflow:hidden}#mstM .bx .qr{font-size:23px;line-height:1.8}#mstM .mt{line-height:1.5}#mstM .qs,.mstL .qs{font-family:IqraAr,serif;font-size:1.35em;color:#ff9c88}#mstM .ltr,.mstL .ltr{font-family:IqraAr,serif;font-size:1.35em;font-weight:700;line-height:1}@keyframes mstI{from{transform:translateY(-70px);opacity:0}}
 #folB #folE{padding:4px 12px}#mv .mw.xb{background:#ff5a3c55;box-shadow:0 2px 0 #ff5a3c}#mv .mw.xm{background:#ffb02e4d;box-shadow:0 2px 0 #ffb02e}#rec .srow>span:nth-child(2){flex:1}.mstL{max-height:min(48vh,calc(100vh - 440px));min-height:150px;overflow:auto;display:grid;gap:8px;margin:10px 0}.mstL button{display:grid;gap:2px;text-align:start;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;color:inherit}.mstL .qr{font-size:23px;line-height:1.7;text-align:right}.mstL .g{color:var(--ok)}.mstL .r{color:var(--coral)}#folB i{width:10px;height:10px;border-radius:50%;background:var(--coral);animation:memPulse 1.2s infinite}#folB button{border:1.5px solid #ffffff59;border-radius:20px;min-height:40px;padding:4px 14px;color:#fff;font-weight:600}
 #rpN{width:100%;min-height:64px;font:500 16px Readex Pro,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
-#ers,#tch,#mem{position:fixed;inset:0;z-index:40;background:#0d1f2f;color:#f4f4f6;overflow-y:auto;--line:#4b6f8d}#mem .msh .mic{border-color:#4b6f8d}#mem h3{color:#a9bccb;font-size:14px;margin:16px 0 4px}#mem .msb{padding-bottom:calc(170px + env(safe-area-inset-bottom))}body:has(#ers:not([hidden])) #pop,body:has(#tch:not([hidden])) #pop,body:has(#mem:not([hidden])) #pop,body:has(#rec:not([hidden])) #pop{z-index:45}
+#ers,#tch,#mem{position:fixed;inset:0;z-index:40;background:#0d1f2f;color:#f4f4f6;overflow-y:auto;--line:#4b6f8d}#mem .msh .mic{border-color:#4b6f8d}#mem h3{color:#a9bccb;font-size:14px;margin:16px 0 4px}#mem .msb{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .mctl3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.mctl3 label{font-size:13px;color:#a9bccb;min-width:0}
 .memA{border:1.5px solid #4b6f8d;border-radius:16px;padding:8px 12px;margin:10px 0;background:#14293c;direction:rtl;text-align:center;transition:border-color .2s}.memA.now{border-color:var(--gold)}
 .memA button{font-family:IqraQuran,serif;font-size:30px;line-height:2;color:#f4f4f6;padding:0 5px;border-radius:8px}.memA button.hid{color:transparent;background:#294a66;box-shadow:inset 0 0 0 1px #4b6f8d;margin:3px 2px;line-height:1.75}.memA .no{font-size:14px;color:var(--gold);padding-inline:6px;font-family:Readex Pro,sans-serif}.memA small{display:block;direction:ltr;color:#a9bccb;font-size:14px;line-height:1.5;padding:4px 0}
@@ -487,10 +486,11 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 #tour{position:fixed;inset:0;z-index:58;touch-action:none}#trH{position:fixed;border:3px solid var(--gold);border-radius:18px;box-shadow:0 0 0 9999px #04101ccc;transition:left .3s,top .3s,width .3s,height .3s;pointer-events:none}#trH.no{left:50%!important;top:50%!important;width:0!important;height:0!important;border:0}
 #trB{position:fixed;left:50%;transform:translateX(-50%);width:min(92vw,420px);max-height:calc(100vh - 16px);overflow:auto;background:var(--panel);color:var(--ink);border:1.5px solid var(--gold);border-radius:20px;padding:16px;transition:top .3s}#trB h2{margin:0;font-size:22px}#trB p{margin:8px 0 14px;font-size:16px;line-height:1.5}#trB.in .hud{animation:trHop .5s}.trF{display:flex;gap:8px;margin-top:14px}.trF .btn{min-height:48px;padding:8px 14px}.trF .g{flex:1}@keyframes trHop{40%{transform:translateY(-12px) rotate(-8deg)}}
 @media(prefers-reduced-motion:reduce){#trH,#trB{transition:none}#trB.in .hud{animation:none}}
+#tfx{position:fixed;inset:0;z-index:200;pointer-events:none;contain:strict}.sl .srow{content-visibility:auto;contain-intrinsic-size:auto 68px}.nodes{content-visibility:auto;contain-intrinsic-size:auto 700px;padding-block:44px 14px;margin-block:-44px -14px}nav button:active,.mic:active,.recCard:active,.srow:active,.opt:active,.tile:active{opacity:.75}
 </style>
 </head>
 <body>
-<div id="splash" aria-label="Iqra"><div class="fl"></div><div class="sw"></div><div class="bookw"><div class="rays"></div><div class="book"><div class="pg r"><u></u><u></u><u></u><u></u><u></u></div><div class="cov"><div class="fr"><b></b></div><div class="bk"><u></u><u></u><u></u><u></u><u></u></div></div></div></div><div class="sar">اقرأ</div><div class="sen"><span>I</span><span>Q</span><span>R</span><span>A</span></div><div class="tag">Learn the language of the Quran</div><div class="snd">Tap to open</div></div>
+<div id="splash" aria-label="Iqra"><div class="fl"></div><div class="sw"></div><div class="bookw"><div class="rays"></div><div class="book"><div class="pg r"><u></u><u></u><u></u><u></u><u></u></div><div class="cov"><div class="fr"><b></b></div><div class="bk"><u></u><u></u><u></u><u></u><u></u></div></div></div></div><div class="sar">اقرأ</div><div class="sen"><span>I</span><span>Q</span><span>R</span><span>A</span></div><div class="tag">Learn the language of the Quran</div></div>
 <script>/* the loading screen is for opening the app, never for a refresh */try{const n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='reload')||sessionStorage.getItem('iqR')){sessionStorage.removeItem('iqR');document.getElementById('splash').remove()}}catch(e){}</script>
 <div id="where" hidden></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -534,6 +534,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 <nav id="nav"><i id="navP"></i><i id="navB"></i><button data-t="tLearn" class="on"><span class="ar">القرآن</span>Learn Quran</button><button data-t="tFusha"><span class="ar">الفُصحى</span>Learn Arabic</button><button data-t="tQuran"><span class="ar">سور</span>Surahs</button><button data-t="tMushaf"><span class="ar">مصحف</span>Mushaf</button><button data-t="tMe"><span class="ar">أنا</span>Me</button></nav>
 
 <div id="pop"></div>
+<div id="tfx" aria-hidden="true"></div>
 <div id="mset" hidden></div>
 <div id="ers" hidden></div>
 <div id="mem" hidden></div>
@@ -681,7 +682,7 @@ function qariPick(){showPop(`<div class="card"><h2 style="font-size:20px">Choose
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qari]');if(!b)return;st.qari=b.dataset.qari;save();hidePop();stopPlay();const l=$('mQari');if(l)l.textContent='🎧';if(!$('mset').hidden)mSettings();if(qOpen&&$('tQuran').classList.contains('on'))renderSurah();toast('Qari: '+qari()[1])});
 document.addEventListener('click',e=>{if(e.target.closest('[data-qpick]'))qariPick()});
 function playAyah(n,a){if(qari()[2])return playAyat(n,a-1,false);stopPlay();const tok=playTok;playSeg(n,a,tok).catch(()=>{if(tok===playTok)noAudio()})}
-function stopPlay(){playTok++;MST='idle';{const sp=$('mStop');if(sp)sp.hidden=true;const b=$('mPlay');if(b)b.setAttribute('aria-label','Play from the highlighted ayah')}try{speechSynthesis.cancel()}catch(e){};try{if(AU){AU.pause();AU.defaultPlaybackRate=AU.playbackRate=1}}catch(e){};if(typeof memStop==='function')memStop();document.querySelectorAll('.ayah.playing').forEach(x=>x.classList.remove('playing'));document.querySelectorAll('#playAll,[data-playall]').forEach(b=>b.textContent=b.id==='mPlay'?'▶':'▶ Play surah')}
+function stopPlay(){playTok++;MST='idle';{const sp=$('mStop');if(sp)sp.hidden=true;const b=$('mPlay');if(b)b.setAttribute('aria-label','Play from the highlighted ayah')}try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){};try{if(AU){if(!AU.paused)AU.pause();AU.defaultPlaybackRate=AU.playbackRate=1}}catch(e){};if(typeof memStop==='function')memStop();document.querySelectorAll('.ayah.playing').forEach(x=>x.classList.remove('playing'));document.querySelectorAll('#playAll,[data-playall]').forEach(b=>b.textContent=b.id==='mPlay'?'▶':'▶ Play surah')}
 async function playAyat(n,from,all,own){
   stopPlay();const tok=playTok;let d;try{d=await surah(n);await amap()}catch(e){return noAudio()}
   if(tok!==playTok)return;
@@ -739,9 +740,9 @@ function warmWbw(){wbwLoad().then(M=>{if(M.f.length===1)audioUrl('audio/'+M.f[0]
 let ac,OUT,OUTG;function out(){if(!OUT){const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=6;c.attack.value=.002;c.release.value=.12;const g=ac.createGain();g.gain.value=1.9;// limiter, then a soft ceiling: as loud as it can be without crackling
   const l=ac.createDynamicsCompressor(),h=ac.createGain(),w=ac.createWaveShaper(),k=new Float32Array(2049);l.threshold.value=-10;l.knee.value=4;l.ratio.value=20;l.attack.value=.001;l.release.value=.09;h.gain.value=.2;for(let i=0;i<2049;i++)k[i]=.96*Math.tanh((i/1024-1)*10);w.curve=k;
   c.connect(g).connect(l).connect(h).connect(w).connect(ac.destination);OUT=c;OUTG=g}return OUT}
-function nbuf(d){const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*d),ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;return b}
+let NB=null;function nbuf(){if(NB&&NB.sampleRate===ac.sampleRate)return NB;const b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;return NB=b}
 function env(g,t,d,v){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d)}
-function noise(t,d,fr,v,to,type,q){const n=ac.createBufferSource();n.buffer=nbuf(d);const f=ac.createBiquadFilter(),g=ac.createGain();f.type=type||'lowpass';if(q)f.Q.value=q;f.frequency.setValueAtTime(fr,t);if(to)f.frequency.exponentialRampToValueAtTime(to,t+d);env(g,t,d,v);n.connect(f).connect(g).connect(out());n.start(t);n.stop(t+d)}
+function noise(t,d,fr,v,to,type,q){const n=ac.createBufferSource();n.buffer=nbuf(d);const f=ac.createBiquadFilter(),g=ac.createGain();f.type=type||'lowpass';if(q)f.Q.value=q;f.frequency.setValueAtTime(fr,t);if(to)f.frequency.exponentialRampToValueAtTime(to,t+d);env(g,t,d,v);n.connect(f).connect(g).connect(out());n.start(t,Math.random()*Math.max(0,2.9-d));n.stop(t+d)}
 function chirp(t,f0,f1,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);env(g,t,d,v);o.connect(g).connect(out());o.start(t);o.stop(t+d+.02)}
 const FX={
  quack(t){for(let i=0;i<2;i++){const u=t+i*.22,o=ac.createOscillator(),f=ac.createBiquadFilter(),f2=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(260+Math.random()*30,u);o.frequency.linearRampToValueAtTime(200,u+.16);f.type='bandpass';f.Q.value=5;f.frequency.setValueAtTime(1500,u);f.frequency.exponentialRampToValueAtTime(800,u+.16);f2.type='peaking';f2.frequency.value=2600;f2.gain.value=10;env(g,u,.17,.9);o.connect(f).connect(f2).connect(g).connect(out());o.start(u);o.stop(u+.19);noise(u,.05,3000,.15,0,'bandpass',2)}},
@@ -936,11 +937,14 @@ function navBack(){if(NAV.some(e=>!e.dead)){try{history.back()}catch(e){}}else g
 addEventListener('popstate',()=>{const e=NAV.pop();if(!e)return;if(e.dead){if(NAV.length)try{history.back()}catch(x){}return}e.fn()});
 const curTab=()=>{const t=document.querySelector('.tab.on');return t?t.id:'tLearn'};
 let nbX=null;
-function navBlob(go){const b=$('navB'),t=document.querySelector('nav button.on');if(!b||!t||!t.offsetWidth)return;const x=t.offsetLeft,w=t.offsetWidth,o=nbX;Object.assign(b.style,{left:x+'px',width:w+'px',top:t.offsetTop+'px',height:t.offsetHeight+'px'});nbX=x;
+let nbC={},nbA=null;
+function navBlob(go){const b=$('navB'),t=document.querySelector('nav button.on');if(!b||!t)return;if(!go)nbC={};const g=nbC[t.dataset.t]=nbC[t.dataset.t]||[t.offsetLeft,t.offsetWidth,t.offsetTop,t.offsetHeight],[x,w]=g,o=nbX;if(!w){nbC={};return}Object.assign(b.style,{left:x+'px',width:w+'px',top:g[2]+'px',height:g[3]+'px'});nbX=x;
   if(!go||o===null||o===x||calmMotion())return;const L=Math.min(o,x),W=Math.abs(x-o)+w,d=x>o?1:-1,px=v=>v+'px';
-  try{b.getAnimations().forEach(a=>a.cancel());b.animate([{left:px(o),width:px(w),scale:'1 1'},{left:px(L+(d<0?0:w*.12)),width:px(W-w*.12),scale:'1 1.12',opacity:.75,offset:.38},{left:px(x+(d>0?5:-5)),width:px(w),scale:'1.04 .95',opacity:1,offset:.7},{left:px(x),width:px(w),scale:'1 1'}],{duration:460,easing:'ease-out'});
-    $('navP').animate([{filter:'brightness(1)'},{filter:'brightness(1.3)',offset:.35},{filter:'brightness(1)'}],{duration:460})}catch(e){}}
-function goTab(t){if(t!=='tMushaf')folStop();setTimeout(fitCheck,0);if(t==='tFusha')setTimeout(renderFusha,0);stopPlay();document.body.classList.toggle('mus',t==='tMushaf');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id===t));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));navBlob(1);hidePop();if(t==='tMe')renderMe();if(t==='tQuran'&&!qOpen)renderSurahList();if(t==='tMushaf'&&SUR.length)renderMushaf(1);scrollTo(0,0)}
+  try{if(nbA)nbA.cancel();nbA=b.animate([{left:px(o),width:px(w),scale:'1 1'},{left:px(L+(d<0?0:w*.12)),width:px(W-w*.12),scale:'1 1.12',opacity:.75,offset:.38},{left:px(x+(d>0?5:-5)),width:px(w),scale:'1.04 .95',opacity:1,offset:.7},{left:px(x),width:px(w),scale:'1 1'}],{duration:460,easing:'ease-out'});
+    }catch(e){}}
+// put new content in only if it's different from what's already there. Redrawing 114 surahs or 180 lessons on every tap is what made it lag
+function setH(el,h){if(el._h===h&&el._f&&el._f===el.firstElementChild&&el._l===el.lastElementChild)return false;el.innerHTML=h;el._h=h;el._f=el.firstElementChild;el._l=el.lastElementChild;return true}
+function goTab(t){if(t!=='tMushaf')folStop();setTimeout(fitCheck,0);if(t==='tFusha')renderFusha();stopPlay();document.body.classList.toggle('mus',t==='tMushaf');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id===t));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));navBlob(1);hidePop();if(t==='tMe')renderMe();if(t==='tQuran'&&!qOpen)renderSurahList();if(t==='tMushaf'&&SUR.length){if(META&&mP&&st.mp&&$('mSheet')&&mPageOf(st.mp)===mP){mFit();mSel(st.mp);mTitle()}else renderMushaf(1)}scrollTo(0,0)}
 $('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const prev=curTab();if(prev!==b.dataset.t)navPush('tab',()=>goTab(prev));goTab(b.dataset.t)};
 
 // data
@@ -998,7 +1002,7 @@ function renderPath(){
   const due=0;if(due)h=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:var(--ok)"><span><b>${due} ayah${due>1?'s':''} to practise reciting</b><div class="note">Recite, then compare with the qari.</div></span><button class="btn g" data-recdue style="min-height:44px;padding:6px 14px">Practise</button></div>`+h;
   renderAotd();
   memBackfill();{const n=recapDue(),tot=Object.keys(st.mem||{}).filter(k=>inArea(k,'')).length;if(tot>=3)h=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:var(--gold)"><span><b>Recap quiz</b><div class="note">${n?`${n} thing${n>1?'s':''} due to review so you don't forget`:'Quick revision of what you\'ve learnt'}</div></span><button class="btn gold" data-recap style="min-height:44px;padding:6px 14px">${n?'Review':'Practise'}</button></div>`+h}
-  $('tdTop').innerHTML=td;$('path').innerHTML=h;
+  setH($('tdTop'),td);setH($('path'),h);
   const cur=$('path').querySelector('.cur');if(cur&&st.onb&&!td&&!renderPath.done){renderPath.done=1;setTimeout(()=>cur.scrollIntoView({block:'center'}),100)}
 }
 document.addEventListener('click',e=>{if(e.target.closest('#fpath [data-fsrecap]'))return startRecap('fs');const fb=e.target.closest('#fpath [data-fs]');if(fb){const i=+fb.dataset.fs,fs=st.fs||0,x=FSL()[i];
@@ -1037,12 +1041,12 @@ function sRow(n){const s=SUR[n-1],ch=chunks(n),d=st.q[n]||0;
   return `<button class="srow" data-s="${n}"><span class="no">${n}</span><span style="flex:1"><b>${esc(s[2])}</b><div class="note">${esc(s[3])} · ${s[5]} ayat${ch?` · ${Math.min(d,ch.length)}/${ch.length} lessons`:''}</div>${d?`<div class="pb"><i style="width:${ch?Math.min(100,d/ch.length*100):0}%"></i></div>`:''}</span><span class="ar">${esc(s[1])}</span></button>`}
 function renderSurahList(){
   qOpen=0;const o=ORDER();
-  $('qv').innerHTML=`<h2>The whole Quran</h2><p class="sub">All 114 surahs. Learn them in bite-size lessons or read them word by word.</p>
+  const same=!setH($('qv'),`<h2>The whole Quran</h2><p class="sub">All 114 surahs. Learn them in bite-size lessons or read them word by word.</p>
   <input class="inp" id="qs" placeholder="Search by name or number" aria-label="Search surahs">
   <button class="recCard" id="recC"><span class="mc">🎤</span><span><b>Recite</b><small>Say any ayah and Iqra finds the surah</small></span></button>${erCard()}${planCard()}
-  <div id="qlist"></div>`;$('recC').onclick=recOpen;
+  <div id="qlist"></div>`);$('recC').onclick=recOpen;
   const draw=f=>{f=f.toLowerCase().trim();const hit=n=>!f||String(n)===f||SUR[n-1][2].toLowerCase().includes(f)||SUR[n-1][3].toLowerCase().includes(f)||SUR[n-1][1].includes(f);
-    const a=o.filter(hit);$('qlist').innerHTML=a.length?`<div class="sl">${a.map(sRow).join('')}</div>`:'<p class="sub">No surah matches that.</p>'};
+    const a=o.filter(hit);setH($('qlist'),a.length?`<div class="sl">${a.map(sRow).join('')}</div>`:'<p class="sub">No surah matches that.</p>')};if(same)$('qs').value='';
   draw('');$('qs').oninput=e=>draw(e.target.value);
 }
 const CH={};
@@ -1100,24 +1104,22 @@ function fitCheck(){try{const de=document.documentElement,tall=innerHeight>scree
 function navFit(){navBlob();const n=document.querySelector('nav'),d=document.documentElement;d.style.setProperty('--navb',(d.classList.contains('topnav')?0:n.offsetHeight)+'px')}
 addEventListener('load',fitCheck);addEventListener('resize',fitCheck);try{new ResizeObserver(navFit).observe(document.querySelector('nav'),{box:'border-box'});new MutationObserver(navFit).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}navFit();setTimeout(fitCheck,1500);
 // ---------- TAP ANIMATION: everything you press squishes and sends out a little burst ----------
+let tapT=0;
 document.addEventListener('click',e=>{if(!e.isTrusted||!e.clientX)return;const t=e.target.closest('button,.opt,.tile,[data-ma],[data-l],[data-tj],[data-ph],[data-ql],[data-qv],[data-fs],[data-s],.mw,.wbw>div,a,select,[data-say]');if(!t||t.disabled)return;
   if(calmMotion())return;
   const T=(el,K,d)=>{try{el.animate(K,{duration:d,easing:'ease-out'})}catch(_){}},nv=t.closest('nav')&&t.querySelector('.ar');
   if(nv)T(nv,[{translate:'0 0'},{translate:'0 -9px',offset:.4},{translate:'0 0'}],360);else if(t.matches('.node'))T(t,[{scale:'1',rotate:'0deg'},{scale:'.84',offset:.35},{scale:'1',rotate:'360deg'}],480);else T(t,[{scale:'1'},{scale:'.94',offset:.35},{scale:'1.03',offset:.7},{scale:'1'}],300);
-  const r=document.createElement('i');r.className='tring';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),480);
-  const cols=['#efb02e','#27b18c','#ee5a3e','#4a88f2'];for(let k=0;k<9;k++){const d=document.createElement('i'),a=k/9*6.28+Math.random()*.5,R=30+Math.random()*34;d.className='tdot';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${cols[k%4]};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),480)}},{passive:true,capture:true});
+  const r=document.createElement('i');r.className='tring';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';const FXL=$('tfx');FXL.appendChild(r);setTimeout(()=>r.remove(),480);const fast=e.timeStamp-(tapT||-999)<350;tapT=e.timeStamp;if(fast)return;
+  const cols=['#efb02e','#27b18c','#ee5a3e','#4a88f2'];for(let k=0;k<7;k++){const d=document.createElement('i'),a=k/7*6.28+Math.random()*.5,R=30+Math.random()*34;d.className='tdot';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${cols[k%4]};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px`;FXL.appendChild(d);setTimeout(()=>d.remove(),480)}},{passive:true,capture:true});
+document.addEventListener('touchstart',()=>{},{passive:true}); // lets iPhones show a button being pressed straight away
 // ---------- WELCOME SPLASH ----------
 // soft wind with birds singing, fades in and out
 (function(){const sp=document.getElementById('splash'),inn=async()=>{await Promise.race([CLOUD,new Promise(r=>setTimeout(r,3500))]);if(RESTORE_H)hashRestore();else if(FRESH)openWhere(1)};if(!sp){if(!/selftest/.test(location.search))setTimeout(inn,0);return}if(/selftest/.test(location.search)&&!/splash/.test(location.search)){sp.remove();return}for(let i=0;i<18;i++){const k=document.createElement('i'),a=Math.random()*6.28,r=120+Math.random()*160;k.style.cssText=`left:50%;top:42%;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${1.02+Math.random()*.2}s;background:${['#f2b632','#22a06b','#ff8a1f','#5ec8f2','#fff'][i%5]}`;sp.appendChild(k)}
-  let done=0,open=0;const IA=new Audio();IA.preload='auto';
+  let done=0;const IA=new Audio();IA.preload='auto';
   const end=()=>{if(done)return;done=1;setTimeout(()=>IA.pause(),450);sp.classList.add('out');setTimeout(()=>{sp.remove();inn()},460)};
-  // the sound belongs to the loading screen: the book opens with it, and it never starts once you're in.
-  // Phones block sound until a touch, so there the closed book waits for a tap (or opens silently after 5 seconds)
-  const go=t=>{if(open)return;open=1;sp.classList.remove('wait');if(t)sp.getAnimations({subtree:true}).forEach(a=>{a.currentTime=550});setTimeout(end,t?3100:3400)};
-  let tapd=0;sp.addEventListener('click',()=>{if(open)return end();if(tapd)return;tapd=1;if(st.sfx)IA.play().then(()=>go(1)).catch(()=>go(1));setTimeout(()=>go(1),600)});
-  if(!st.sfx)return go();
-  sp.classList.add('wait');setTimeout(()=>go(1),5000);IA.src='audio/intro.mp3';
-  IA.play().then(()=>{if(done)return IA.pause();go(1)}).catch(e=>{if(open||tapd)return;if(e.name==='NotAllowedError')sp.classList.add('ask');else go(1)})})();
+  // it runs by itself. The sound plays with it where the phone allows that; if it's blocked (iPhone, until a touch) touching the loading screen starts it. It never starts once you're in
+  let on=0;setTimeout(end,3000);if(!st.sfx)return sp.addEventListener('click',end);
+  const go=()=>IA.play().then(()=>{on=1;if(done)IA.pause()}).catch(()=>{});IA.src='audio/intro.mp3';go();sp.addEventListener('click',()=>on?end():go())})();
 // ---------- WHERE DID YOU LEAVE OFF? (tap the box you were on) ----------
 let PICK=0;
 function startPick(){PICK=1;st.onb=1;closeWhere();goTab('tLearn');renderPath();if(qOpen)renderSurah();scrollTo(0,0);showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0003;text-align:center">${hud(90,'happy')}<b style="font-size:22px;display:block;margin-top:6px">Please click where you left off</b><div class="note">Tap the lesson you were on and Iqra will carry on from there.</div><button class="btn g full" id="pkOk" style="margin-top:12px">OK</button></div>`);$('pkOk').onclick=hidePop}
@@ -1304,7 +1306,7 @@ function renderFusha(){const el=$('fpath');if(!el)return;fsMove();if(!FS.length)
           const lock=un4||(k>fs&&!(st.dev||PICK)),cur=!un4&&k===fs,off=[0,48,72,48,0,-48,-72,-48][k%8],lab=x.dlg?'💬':esc(x.items[0][0].split(' ')[0]);
           h+=`<div style="position:relative;transform:translateX(${off}px)"><button class="node ${k<fs?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="--c:${fc}" data-fs="${k}" aria-label="Fusha lesson ${k+1}"><span class="qr" style="font-size:${x.dlg?26:18}px;line-height:1.2">${lab}</span>${cur?'<span class="bub">FUSHA</span>':''}</button></div>`});
         h+='</div>'}
-  el.innerHTML=h;$('spB').onclick=sayPractice;if(st.til&&st.t3)tlLoad().catch(()=>{});const c=el.querySelector('.node.cur');if(c&&st.a>=9&&!el.querySelector('.tdC'))setTimeout(()=>c.scrollIntoView({block:'center'}),50)}
+  setH(el,h);$('spB').onclick=sayPractice;const c=el.querySelector('.node.cur');if(c&&st.a>=9&&!el.querySelector('.tdC'))setTimeout(()=>c.scrollIntoView({block:'center'}),50)}
 function startJump(to){
   const prev=LESS.slice(0,to),lets=prev.filter(l=>l.k==='let').flatMap(l=>l.it),har=prev.some(l=>l.k==='har'),vocs=prev.filter(l=>l.k==='voc').flatMap(l=>l.it);
   const gens=[];
@@ -1610,8 +1612,9 @@ const mPageOf=m=>META[m.s][0][m.a-1];
 function mAyat(P){const o=[];for(let s=1;s<=114;s++){const L=META[s][0];if(L[L.length-1]<P)continue;if(L[0]>P)break;L.forEach((p,i)=>{if(p===P)o.push([s,i+1])})}return o}
 const mBis=()=>{const b='بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';return st.mtj?tjColour(b.split(' ')):b};
 // biggest text that still shows the whole page, top to bottom; zoom multiplies it and the page then scrolls inside its frame
+const FIT={};
 function mFit(){const A=$('mPg'),S=$('mSheet');if(!A||!S||!A.clientHeight)return;const pad=12,H=A.clientHeight-pad,set=f=>S.style.setProperty('--f',f+'px');
-  if(st.mtr)mBase=24;else{let lo=8,hi=40;S.style.minHeight='0';for(let i=0;i<9;i++){const m=(lo+hi)/2;set(m);if(S.offsetHeight<=H&&S.scrollWidth<=S.clientWidth+1)lo=m;else hi=m}mBase=Math.floor(lo*10)/10;S.style.minHeight=''}
+  const fk=[mP,A.clientWidth,A.clientHeight,st.mtj?1:0,document.fonts&&document.fonts.status].join();if(st.mtr)mBase=24;else if(FIT[fk])mBase=FIT[fk];else{let lo=8,hi=40;S.style.minHeight='0';for(let i=0;i<9;i++){const m=(lo+hi)/2;set(m);if(S.offsetHeight<=H&&S.scrollWidth<=S.clientWidth+1)lo=m;else hi=m}FIT[fk]=mBase=Math.floor(lo*10)/10;S.style.minHeight=''}
   set(mBase*(st.mz||1))}
 function mSel(m){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));const el=mEl(m.s,m.a);if(el){el.classList.add('sel');if((st.mz||1)>1||st.mtr)el.scrollIntoView({block:'center'})}}
 function mTitle(){const M=st.mp,t=$('mPick');if(t)t.innerHTML=mHead(M.s,M.a);const n=$('mNo');if(n)n.textContent=mPageOf(M);const b=$('mBm');if(b)b.classList.toggle('on',bmHas(M));mCurA=[M.s,M.a]}
@@ -2134,11 +2137,11 @@ async function wkGo(k){const H={a:'َ',i:'ِ',u:'ُ'},[e]=k.slice(1).split('>'),
   const L=[...Y.values()].slice(0,5);if(!L.length)return toast('Couldn\'t find any ayat for that one');await prStart(L);if(PRQ)PRQ.wk=k}
 
 // ---------- SAY IT: speaking practice in Learn Arabic. The third listener checks it's the right word. It can't judge every sound in everyday Arabic, so it doesn't claim to ----------
-let SAYD=null,SAYP=null,SAYR=null,sayN=0;const sayLoad=()=>SAYP||(SAYP=getJ('data/say.json').then(d=>SAYD=d).catch(()=>{SAYP=null}));
+let SAYW=0,SAYD=null,SAYP=null,SAYR=null,sayN=0;const sayLoad=()=>SAYP||(SAYP=getJ('data/say.json').then(d=>SAYD=d).catch(()=>{SAYP=null}));
 const sayOn=()=>!!(T3==='on'&&SAYD&&!window.claude&&st.nsp!==today());
 const sayQ=(w,hard)=>({t:'say',ar:w[0],en:w[1],tr:w[2]||'',hide:hard,tell:`${w[0]} means ${w[1]}`});
 function sayMix(ex,learn){if(!sayOn())return;const W=learn.map(k=>k.split('|').slice(1)).filter(w=>SAYD[w[0]]);if(!W.length)return;const P=shuf(W).slice(0,2);P.forEach((w,i)=>{const lastN=ex.map((x,j)=>x.t==='intro'&&x.k&&x.k[0]===w[0]?j:-1).reduce((a,b)=>Math.max(a,b),-1);const at=Math.min(ex.length,Math.max(lastN+2,Math.round(ex.length*(i?1:.7))));const c=ex.findIndex((x,j)=>j>lastN+1&&x.t==='dq'&&!x.rk&&x.k[0]===w[0]);if(c>0){ex[c]=sayQ(w,i)}else ex.splice(at,0,sayQ(w,i))})}
-async function sayPractice(){if(!tlReady())return;await sayLoad();if(!SAYD)return toast('Couldn\'t load the words. Check your internet.');if(T3!=='on'){if(T3==='slow')return toast('Speaking practice needs a quicker phone, sorry');if(!st.t3)return aiNote();t3Load();return toast(T3==='get'?`Still getting the listener: ${Math.round(T3f*100)}%. Try again in a bit`:'Getting the listener. Try again in a minute')}
+async function sayPractice(){const quick=st.til&&st.t3&&!window.claude&&navigator.mediaDevices&&T3!=='on';if(!quick&&!tlReady())return;await sayLoad();if(!SAYD)return toast('Couldn\'t load the words. Check your internet.');if(T3!=='on'){if(T3==='slow')return toast('Speaking practice needs a quicker phone, sorry');if(!st.t3)return aiNote();if(SAYW)return toast(T3==='get'&&T3f<1?`Getting the listener ready: ${Math.round(T3f*100)}%`:'Getting ready…');toast('Getting the listener ready. It opens by itself');const t0=Date.now();SAYW=setInterval(()=>{const x=T3==='on',z=T3==='slow'||T3==='bad'||Date.now()-t0>3e5||!$('tFusha').classList.contains('on')||$('ls').classList.contains('on');if(!x&&!z)return;clearInterval(SAYW);SAYW=0;if(z){if(T3==='slow'||T3==='bad')toast(T3==='slow'?'Speaking practice needs a quicker phone, sorry':'Couldn\'t load the listener. Check your internet');return}sayPractice()},300);tlLoad().then(()=>t3Load()).catch(()=>{clearInterval(SAYW);SAYW=0;toast('Couldn\'t load the listener. Check your internet')});return}
   delete st.nsp;const W=fsTaught(st.fs||0).filter(w=>SAYD[w[0]]);if(W.length<4)return toast('Finish a Learn Arabic lesson first');const ex=shuf(W).slice(0,10).map((w,i)=>sayQ(w,i>=4));showLesson('');run(ex,{kind:'spk',i:0,learn:[]})}
 function sayStop(){const r=SAYR;SAYR=null;if(r)r.off()}
 async function sayRec(x){if(SAYR){if(SAYR.done)SAYR.done();return}stopPlay();const b=$('syM'),p=$('syP'),me=SAYR={off(){this.dead=1;try{this.str&&this.str.getTracks().forEach(t=>t.stop());this.ctx&&this.ctx.state!=='closed'&&this.ctx.close()}catch(e){}}};
@@ -2605,7 +2608,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v102'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v103'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
