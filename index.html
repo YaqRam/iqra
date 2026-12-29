@@ -482,6 +482,8 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 .erw{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.erw>.qr{font-size:26px;line-height:1.7;min-width:64px;text-align:center}.erw small{flex:1;font-size:14px;line-height:1.45}.erw .pill,.erw .x{min-width:44px;min-height:44px;flex:0 0 auto}
 [data-mw].erm{text-decoration:underline;text-decoration-color:#ffc65c;text-decoration-thickness:3px;text-underline-offset:12px}#ers .kp,#tch .card{--panel:#14293c}#ers .kp>div{background:#14293c;color:#f4f4f6}#tch .card{background:#14293c;color:#f4f4f6}#tch .note,#ers .note,#tch .sub{color:#a9bccb}#tch .inp{background:#14293c;color:#f4f4f6}#tch textarea.inp{min-height:80px;margin-top:8px}
 #ers{--ink:#f4f4f6}.frL{display:grid;gap:8px;margin-bottom:10px}.fr{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--panel);min-height:58px}.fr.me{border-color:var(--gold)}.fr>b{font-size:20px;min-width:28px;text-align:center}.fr>span{flex:1;font-weight:800;overflow-wrap:anywhere}.fr small{display:block;font-weight:500;font-size:13px;color:var(--mute)}.fr>i{font-style:normal;font-weight:800}.fr .x{min-width:44px;min-height:44px}
+.tdC{border:1.5px solid var(--gold);border-radius:18px;background:var(--panel);padding:14px;margin-bottom:16px;display:grid;gap:8px}.tdH{display:flex;justify-content:space-between;align-items:baseline}.tdH b{font-size:20px}.tdH span{font-weight:700;color:var(--mute);font-size:14px}.tdS{display:flex;align-items:center;gap:12px;text-align:start;min-height:56px;padding:8px 12px;border:1.5px solid var(--line);border-radius:14px;color:inherit;background:var(--bg)}.tdS.nx{border-color:var(--gold)}.tdS .ic{font-size:24px;width:32px;text-align:center;flex:none}.tdS.ok .ic{color:var(--ok);font-weight:900}.tdS small{display:block;color:var(--mute);font-size:13px;font-weight:500}.tdS.ok b{opacity:.65}
+.wkR{display:flex;align-items:center;gap:12px;padding:6px 2px}.wkR>span{flex:1;min-width:0}.wkR i{display:block;height:8px;border-radius:6px;background:#ff8d76;margin:6px 0 4px}.wkR small{color:#a9bccb;font-size:13px}.wkR .btn{min-height:44px;padding:6px 14px;color:#f4f4f6}.wkR bdi{font-size:20px}#syM.on{background:#e4573d}
 </style>
 </head>
 <body>
@@ -512,6 +514,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 
 <main class="wrap">
  <section class="tab on" id="tLearn">
+  <div id="tdTop"></div>
   <div class="stk" id="stk"></div>
   <div id="aotd"></div>
   <div class="goal"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="gR" cx="32" cy="32" r="26" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="163" transform="rotate(-90 32 32)" style="transition:stroke-dashoffset .6s"/></svg>
@@ -962,7 +965,7 @@ function levelPicker(first){return `<div class="card" id="onb" style="margin-bot
   <p class="note" style="margin-top:12px">Not sure? Pick the lower one. You can also tap <b>Jump here</b> on any unit to take a quick test and skip ahead.</p></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const v=+b.dataset.lv;st.a=Math.max(st.a,v);st.onb=1;save();renderPath();if($('tMe').classList.contains('on'))renderMe();renderPath.done=0;renderPath();toast(v?'Path updated. Good luck!':'Bismillah, let\'s start!')});
 function renderPath(){
-  let h=pickBanner()+devBanner()+(st.onb||st.dev||PICK?'':levelPicker(1));
+  let h=pickBanner()+devBanner()+(st.onb||st.dev||PICK?'':levelPicker(1)),td=tdHtml('q');
   UNITS.forEach((u,ui)=>{
     h+=`<div class="unit" style="background:${u.c}">${u.from>st.a&&!(st.dev||PICK)?`<button class="jump" data-jump="${u.from}">Jump here</button>`:''}<small>Unit ${ui+1}</small><b>${esc(u.title)}</b><small>${esc(u.sub)}</small></div><div class="nodes">`;
     for(let i=u.from;i<u.from+u.n;i++){const L=LESS[i];
@@ -991,8 +994,8 @@ function renderPath(){
   const due=0;if(due)h=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:var(--ok)"><span><b>${due} ayah${due>1?'s':''} to practise reciting</b><div class="note">Recite, then compare with the qari.</div></span><button class="btn g" data-recdue style="min-height:44px;padding:6px 14px">Practise</button></div>`+h;
   renderAotd();
   memBackfill();{const n=recapDue(),tot=Object.keys(st.mem||{}).filter(k=>inArea(k,'')).length;if(tot>=3)h=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:var(--gold)"><span><b>Recap quiz</b><div class="note">${n?`${n} thing${n>1?'s':''} due to review so you don't forget`:'Quick revision of what you\'ve learnt'}</div></span><button class="btn gold" data-recap style="min-height:44px;padding:6px 14px">${n?'Review':'Practise'}</button></div>`+h}
-  $('path').innerHTML=h;
-  const cur=$('path').querySelector('.cur');if(cur&&st.onb&&!renderPath.done){renderPath.done=1;setTimeout(()=>cur.scrollIntoView({block:'center'}),100)}
+  $('tdTop').innerHTML=td;$('path').innerHTML=h;
+  const cur=$('path').querySelector('.cur');if(cur&&st.onb&&!td&&!renderPath.done){renderPath.done=1;setTimeout(()=>cur.scrollIntoView({block:'center'}),100)}
 }
 document.addEventListener('click',e=>{if(e.target.closest('#fpath [data-fsrecap]'))return startRecap('fs');const fb=e.target.closest('#fpath [data-fs]');if(fb){const i=+fb.dataset.fs,fs=st.fs||0,x=FSL()[i];
     if(st.a<9&&!st.dev)return toast('Finish the vowel marks first, or pick a higher starting level');if(i>fs&&!st.dev)return jumpOffer('Fusha lesson '+(i+1),'#2b5cb8',()=>jumpFS(i));
@@ -1021,7 +1024,7 @@ $('path').onclick=e=>{const c=e.target.closest('[data-chest]');if(c){if(st.a<=+c
 };
 function showPop(h){$('pop').innerHTML=h;if(!$('pop').classList.contains('on'))navPush('pop',()=>$('pop').classList.remove('on'));$('pop').classList.add('on')}
 function hidePop(){if($('pop').classList.contains('on'))navDrop('pop');$('pop').classList.remove('on')}
-document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#frS,#frA,[data-ainote],#mQari,#rpB,#rec,#memM,#mHid,#mRec,#folB,[data-qpick],[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],.w,#gC,#shopB,#gemB,[data-chest],.mw,[data-cert]'))hidePop()});
+document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#frS,#frA,[data-plan],[data-td],#spB,#syM,[data-ainote],#mQari,#rpB,#rec,#memM,#mHid,#mRec,#folB,[data-qpick],[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],.w,#gC,#shopB,#gemB,[data-chest],.mw,[data-cert]'))hidePop()});
 
 // ---------- QURAN TAB ----------
 let qOpen=0,qMode='learn';
@@ -1032,7 +1035,7 @@ function renderSurahList(){
   qOpen=0;const o=ORDER();
   $('qv').innerHTML=`<h2>The whole Quran</h2><p class="sub">All 114 surahs. Learn them in bite-size lessons or read them word by word.</p>
   <input class="inp" id="qs" placeholder="Search by name or number" aria-label="Search surahs">
-  <button class="recCard" id="recC"><span class="mc">🎤</span><span><b>Recite</b><small>Say any ayah and Iqra finds the surah</small></span></button>${erCard()}
+  <button class="recCard" id="recC"><span class="mc">🎤</span><span><b>Recite</b><small>Say any ayah and Iqra finds the surah</small></span></button>${erCard()}${planCard()}
   <div id="qlist"></div>`;$('recC').onclick=recOpen;
   const draw=f=>{f=f.toLowerCase().trim();const hit=n=>!f||String(n)===f||SUR[n-1][2].toLowerCase().includes(f)||SUR[n-1][3].toLowerCase().includes(f)||SUR[n-1][1].includes(f);
     const a=o.filter(hit);$('qlist').innerHTML=a.length?`<div class="sl">${a.map(sRow).join('')}</div>`:'<p class="sub">No surah matches that.</p>'};
@@ -1305,14 +1308,14 @@ function startFS(i){const L=FSL(),cur=L[i];if(!cur)return;showLesson('<div class
 function jumpFS(to){const ks=fsTaught(to);if(ks.length<4)return toast('Nothing to test before this lesson');
   jumpRun([()=>{const w=pick(ks);return{t:'mcq',q:'What does this mean?',show:w[0],showQr:1,ans:w[1],opts:shuf([w[1],...shuf([...new Set(ks.map(x=>x[1]).filter(m=>m!==w[1]))]).slice(0,3)])}},
     ()=>{const w=pick(ks);return{t:'mcq',q:`How do you say "${w[1]}"?`,ans:w[0],optQr:1,opts:shuf([w[0],...shuf(ks.map(x=>x[0]).filter(x=>x!==w[0])).slice(0,3)])}}],{area:'fs',to,i:to,learn:ks.map(w=>'f|'+w[0]+'|'+w[1])})}
-function renderFusha(){const el=$('fpath');if(!el)return;fsMove();if(!FS.length){el.innerHTML='<div class="load">Loading…</div>';return}let h='';h+=pickBanner();{fsMemFix();const n=recapDue('fs'),tot=Object.keys(st.mem||{}).filter(k=>inArea(k,'fs')).length;if(tot>=3)h+=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:#2b5cb8"><span><b>Recap quiz</b><div class="note">${n?`${n} thing${n>1?'s':''} due to review so you don't forget`:'Quick revision of the Arabic you\'ve learnt'}</div></span><button class="btn" data-fsrecap style="min-height:44px;padding:6px 14px;background:#2b5cb8">${n?'Review':'Practise'}</button></div>`}
+function renderFusha(){const el=$('fpath');if(!el)return;fsMove();if(!FS.length){el.innerHTML='<div class="load">Loading…</div>';return}let h='';h+=pickBanner()+tdHtml('fs')+`<button class="recCard" id="spB"><span class="mc">🗣️</span><span><b>Speaking practice</b><small>Say words you've learnt out loud and Iqra listens</small></span></button>`;{fsMemFix();const n=recapDue('fs'),tot=Object.keys(st.mem||{}).filter(k=>inArea(k,'fs')).length;if(tot>=3)h+=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:#2b5cb8"><span><b>Recap quiz</b><div class="note">${n?`${n} thing${n>1?'s':''} due to review so you don't forget`:'Quick revision of the Arabic you\'ve learnt'}</div></span><button class="btn" data-fsrecap style="min-height:44px;padding:6px 14px;background:#2b5cb8">${n?'Review':'Practise'}</button></div>`}
       {const fc='#2b5cb8',un4=st.a<9&&!(st.dev||PICK),fs=st.fs||0,L=FSL();let lastU=-1;
         h+=`<div class="unit" style="background:${fc}"><small>Speak &amp; read Fusha</small><b>Arabic for real life</b><small>${un4?'Unlocks after the vowel marks':'Talk to people in Arabic countries and read Arabic books'}</small></div>`;
         L.forEach((x,k)=>{if(x.ui!==lastU){if(lastU>=0)h+='</div>';lastU=x.ui;h+=`<div class="unit" style="background:${fc}"><small>Fusha unit ${x.ui+1}</small><b>${esc(FS[x.ui].t)}</b><small>${esc(FS[x.ui].sub)}</small></div><div class="nodes">`}
           const lock=un4||(k>fs&&!(st.dev||PICK)),cur=!un4&&k===fs,off=[0,48,72,48,0,-48,-72,-48][k%8],lab=x.dlg?'💬':esc(x.items[0][0].split(' ')[0]);
           h+=`<div style="position:relative;transform:translateX(${off}px)"><button class="node ${k<fs?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="--c:${fc}" data-fs="${k}" aria-label="Fusha lesson ${k+1}"><span class="qr" style="font-size:${x.dlg?26:18}px;line-height:1.2">${lab}</span>${cur?'<span class="bub">FUSHA</span>':''}</button></div>`});
         h+='</div>'}
-  el.innerHTML=h;const c=el.querySelector('.node.cur');if(c)setTimeout(()=>c.scrollIntoView({block:'center'}),50)}
+  el.innerHTML=h;$('spB').onclick=sayPractice;if(st.til&&st.t3)tlLoad().catch(()=>{});const c=el.querySelector('.node.cur');if(c&&!el.querySelector('.tdC'))setTimeout(()=>c.scrollIntoView({block:'center'}),50)}
 function startJump(to){
   const prev=LESS.slice(0,to),lets=prev.filter(l=>l.k==='let').flatMap(l=>l.it),har=prev.some(l=>l.k==='har'),vocs=prev.filter(l=>l.k==='voc').flatMap(l=>l.it);
   const gens=[];
@@ -1761,7 +1764,7 @@ let ME=null;
 const hzDue=()=>Object.keys(st.hz||{}).filter(k=>st.hz[k][1]<=Date.now());
 async function openMem(s,a,b,lv){try{await surah(s)}catch(e){return toast('Couldn\'t load this surah. Check your connection.')}stopPlay();const o=$('mem');if(b==='all')b=memCap(s,a);b=Math.min(b||a,memCap(s,a));
   if(o.hidden)navPush('mem',closeMem);ME={s,a,b:Math.max(a,b||a),lv:lv||0,hid:new Set(),on:0,sure:0};memHide();o.hidden=false;document.body.style.overflow='hidden';o.scrollTop=0;memDraw()}
-function closeMem(){memRecStop(1);stopPlay();$('mem').hidden=true;ME=null;PRQ=null;document.body.style.overflow=$('rec').hidden&&$('ers').hidden?'':'hidden';if(!$('ers').hidden)ersDraw();if($('tMushaf').classList.contains('on'))renderMushaf(1)}
+function closeMem(){memRecStop(1);stopPlay();$('mem').hidden=true;ME=null;PRQ=null;document.body.style.overflow=$('rec').hidden&&$('ers').hidden?'':'hidden';if(!$('ers').hidden)ersDraw();setTimeout(planPaint,60);if($('tMushaf').classList.contains('on'))renderMushaf(1)}
 function memCap(s,a){const A=cache[s].ayat;let w=0,y=a;for(;y<=A.length;y++){w+=A[y-1][0].length;if(w>250&&y>a)return y-1}return A.length}
 function memHide(){ME.hid=new Set();const A=cache[ME.s].ayat;for(let a=ME.a;a<=ME.b;a++){const n=A[a-1][0].length,k=ME.lv===3?n:Math.ceil(n*ME.lv/3);shuf(Array.from({length:n},(_,i)=>i)).slice(0,k).forEach(i=>ME.hid.add(a+':'+i))}}
 function memDraw(){const {s,a,b}=ME,n=SUR[s-1][5],A=cache[s].ayat,rp=st.hzr||5,sl=st.hzs||1,due=hzDue().length,tot=Object.keys(st.hz||{}).length;
@@ -1806,7 +1809,7 @@ function memRec(){if(!tlReady())return;stopPlay();const {s,a,b}=ME,els=[],at={};
 function memKnow(good){const {s,a,b}=ME;st.hz=st.hz||{};
   if(good&&ME.lv<3&&!ME.sure){ME.lv=3;ME.sure=1;stopPlay();memHide();memDraw();$('memP').textContent='Say it from memory first, then tap "I know it" again.';return}
   stopPlay();for(let y=a;y<=b;y++){const k=s+':'+y,v=st.hz[k];if(!good)st.hz[k]=[0,Date.now()+864e5];else if(!v)st.hz[k]=[1,Date.now()+864e5];else if(v[1]<=Date.now()){const x=Math.min(v[0]+1,5);st.hz[k]=[x,Date.now()+MINT[x]*864e5]}}
-  save();const nx=st.hz[s+':'+a][1]-Date.now(),dy=Math.max(1,Math.round(nx/864e5));ME.lv=0;ME.sure=0;memHide();memDraw();if(good){confetti();sfx(1,1);$('memP').textContent=`Allahumma barik! Revise it in ${dy} day${dy>1?'s':''}.`}else $('memP').textContent='No problem. Listen again, it comes back tomorrow.'}
+  save();if(good){if(st.pl)planKnow();else if(!hzDue().length)tdMark('hz')}const nx=st.hz[s+':'+a][1]-Date.now(),dy=Math.max(1,Math.round(nx/864e5));ME.lv=0;ME.sure=0;memHide();memDraw();if(good){confetti();sfx(1,1);$('memP').textContent=`Allahumma barik! Revise it in ${dy} day${dy>1?'s':''}.`}else $('memP').textContent='No problem. Listen again, it comes back tomorrow.'}
 $('mem').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!ME)return;const d=t.dataset,id=t.id;
   if(id==='memX'){if(NAV.some(x=>!x.dead&&x.tag==='mem'))return navBack();return closeMem()}
   if(d.mw){if(ME.rec)return;t.classList.remove('ok','bad','miss');t.classList.toggle('hid');if(ME.hid.has(d.mw))ME.hid.delete(d.mw);else ME.hid.add(d.mw);return}
@@ -1822,13 +1825,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mem]');if(
 // anyone recites is sent anywhere, and it doesn't use the phone's own speech recognition, which goes deaf after one go on some iPhones
 // All of it lives in til/ear-8.js, a thread of its own: the sound goes straight there from the mic, so a busy screen can't slow it down
 let TL=null,TLP=null,TLon=null,TLR=null;
-// A third, bigger listener has the last word on every mistake (til/third-1.js, Quran Muaalem, QML 1.0). Its licence, and good manners with the Quran, ask for this notice before first use and in the menu
+// A third, bigger listener has the last word on every mistake (til/third-2.js, Quran Muaalem, QML 1.0). Its licence, and good manners with the Quran, ask for this notice before first use and in the menu
 const AIN='<p class="note ain">This Quranic Teacher is an artificial-intelligence model that may make mistakes. It is intended for assistance only and must not be relied upon. It is not a replacement for a proficient, authorized teacher, because the Quran is only received through oral transmission (mushafahah).</p><p class="ar ain" dir="rtl" lang="ar">هذا المعلّم القرآني نموذج ذكاء اصطناعي قد يخطئ؛ فهو للإعانة فقط ولا يُعتمد عليه، وليس بديلاً عن معلّمٍ مُتقِنٍ مُجاز؛ لأنّ القرآن لا يُؤخذ إلا بالمشافهة.</p>';
 let T3='',T3f=0;// '' not started, 'get' downloading, 'on', 'slow' this phone can't keep up, 'bad' didn't load
 const t3Say=()=>T3==='on'?'Best listener: on':T3==='get'?`Getting the best listener… ${Math.round(T3f*100)}%`:T3==='slow'?'This phone uses the smaller listener':T3==='bad'?'The best listener didn\'t load. Check your internet and reopen Iqra':st.til&&!st.t3&&!window.claude?'Basic listener on. It misses a lot of wrong harakat':'';
 const t3Pt=()=>{document.querySelectorAll('.t3N').forEach(e=>e.textContent=t3Say())};
-function t3Load(){if(!st.t3||!TL||T3==='get'||T3==='on'||T3==='slow')return;T3='get';T3f=0;const w=new Worker('til/third-1.js'),b=new URL('til/',location.href.split('#')[0]).href,off=x=>{T3=x;w.terminate();t3Pt()};let cold=0;
-  w.onerror=e=>{if(e.preventDefault)e.preventDefault();off('bad')};w.onmessage=({data:m})=>{if(m.t==='load'){T3f=m.f;if(m.f<1)cold=1;t3Pt()}else if(m.t==='slow')off('slow');else if(m.t==='fail')off('bad');else if(m.t==='ok'){const c=new MessageChannel();w.postMessage({t:'port',port:c.port1},[c.port1]);T3W=w;T3b=()=>{T3='on';t3Pt();if(cold)toast('Best listener ready')};TL.postMessage({t:'third',port:c.port2,base:b},[c.port2])}};
+function t3Load(){if(!st.t3||!TL||T3==='get'||T3==='on'||T3==='slow')return;T3='get';T3f=0;const w=new Worker('til/third-2.js'),b=new URL('til/',location.href.split('#')[0]).href,off=x=>{T3=x;w.terminate();t3Pt()};let cold=0;
+  w.onerror=e=>{if(e.preventDefault)e.preventDefault();off('bad')};w.onmessage=({data:m})=>{if(m.t==='said'){if(SAYCB)SAYCB(m)}else if(m.t==='load'){T3f=m.f;if(m.f<1)cold=1;t3Pt()}else if(m.t==='slow')off('slow');else if(m.t==='fail')off('bad');else if(m.t==='ok'){const c=new MessageChannel();w.postMessage({t:'port',port:c.port1},[c.port1]);T3W=w;T3b=()=>{T3='on';sayLoad();t3Pt();if(cold)toast('Best listener ready')};TL.postMessage({t:'third',port:c.port2,base:b},[c.port2])}};
   w.postMessage({t:'load',base:b,size:[151168,60040328]});t3Pt()}
 let T3W=null,T3b=null;
 function t3Ask(f){showPop(`<div class="card" style="text-align:center"><div style="font-size:40px;line-height:1.2">🎤</div><h2 style="font-size:20px;margin:4px 0">${st.til?'A better listener is here':'Get the Quran listener'}</h2><p class="note" style="margin:0 0 8px">${st.til?'It spots more real mistakes and tells you off less when you\'re right. It\'s about 75 MB, once.':'It\'s about 120 MB, once. Wifi is best.'} It works without internet after that, and your recitation never leaves your phone.</p>${AIN}<button class="btn g full" id="t3Y">Download</button><button class="btn ghost full" id="t3X" style="margin-top:8px">Not now</button></div>`);$('t3Y').onclick=()=>{st.t3=1;save();f(1)};$('t3X').onclick=()=>{hidePop();if(st.til){st.t3=0;save()}}}
@@ -1981,8 +1984,8 @@ $('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 // ---------- MY MISTAKES: words got wrong when reciting are kept, practised a few a day, and dropped once they've been said right on two different days ----------
 const erK=(s,a,w)=>s+':'+a+':'+w,BACK='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
-function erAdd(s,a,w,o){if(!cache[s]||!(cache[s].ayat[a-1]||[[]])[0][w])return;const E=st.er=st.er||{},k=erK(s,a,w),v=E[k]||{n:0};E[k]={n:v.n+1,t:Date.now(),d:0,ok:0,c:o.c,exp:o.exp||'',got:o.got||'',kd:o.kd||'',on:o.on||''};const K=Object.keys(E);if(K.length>200)K.sort((x,y)=>E[x].t-E[y].t).slice(0,K.length-200).forEach(x=>delete E[x])}
-function erOff(s,a,w){const v=(st.er||{})[erK(s,a,w)];if(!v)return;if(v.n>1)v.n--;else delete st.er[erK(s,a,w)]}
+function erAdd(s,a,w,o){if(!cache[s]||!(cache[s].ayat[a-1]||[[]])[0][w])return;const E=st.er=st.er||{},k=erK(s,a,w),v=E[k]||{n:0};E[k]={n:v.n+1,t:Date.now(),d:0,ok:0,c:o.c,exp:o.exp||'',got:o.got||'',kd:o.kd||'',on:o.on||''};wkAdd(o);const K=Object.keys(E);if(K.length>200)K.sort((x,y)=>E[x].t-E[y].t).slice(0,K.length-200).forEach(x=>delete E[x])}
+function erOff(s,a,w){const v=(st.er||{})[erK(s,a,w)];if(!v)return;const W=(st.ws||{})[wkOf(v)];if(W)W.pop();if(v.n>1)v.n--;else delete st.er[erK(s,a,w)]}
 // said right: once now, once again tomorrow or later, then it's fixed
 function erOk(s,a,w){const k=erK(s,a,w),v=(st.er||{})[k];if(!v||v.d>Date.now())return 0;v.ok++;if(v.ok>=2){delete st.er[k];st.erf=(st.erf||0)+1;return 2}v.d=Date.now()+72e6;return 1}
 const erDue=()=>Object.keys(st.er||{}).filter(k=>st.er[k].d<=Date.now());
@@ -1994,21 +1997,21 @@ function ersClose(){stopPlay();$('ers').hidden=true;document.body.style.overflow
 async function ersDraw(){const o=$('ers'),K=Object.keys(st.er||{}),Y=erAy(K).slice(0,40),D=erAy(erDue()).length;
   o.innerHTML=`<div class="msh"><button class="mic" id="erX" aria-label="Back">${BACK}</button><b>My mistakes</b></div><div class="msb"><div class="kp" style="margin-top:12px"><div><b>To fix</b><span>${K.length}</span></div><div><b>Fixed</b><span>${st.erf||0}</span></div></div>
   ${D?`<button class="btn g full" id="erP" style="margin-top:12px">🎤 Practise ${Math.min(D,5)>1?Math.min(D,5)+' ayat':'1 ayah'} now</button><p class="note">Hear it, say it right, then say it right again another day. After that it comes off the list.</p>`:K.length?'<p class="note" style="margin-top:12px">You\'ve done today\'s. Say them right once more tomorrow and they\'re fixed.</p>':`<div style="text-align:center;padding:26px 0">${hud(120,'happy')}<h2>Nothing here yet</h2><p class="note">When you recite and get a word wrong, Iqra keeps it here so you can fix it.</p></div>`}
-  <div id="erL"></div></div>`;
+  ${wkHtml2()}<div id="erL"></div></div>`;
   for(const s of new Set(Y.map(y=>y.s)))try{await surah(s)}catch(e){}if(o.hidden||!$('erL'))return;
   $('erL').innerHTML=Y.filter(y=>cache[y.s]).map(y=>{const P=new Map();y.w.forEach(w=>P.set(w,mCol(st.er[erK(y.s,y.a,w)].c)));return `<section class="mc" style="margin-top:12px"><button data-erg="${y.s}:${y.a}" aria-label="Practise ayah ${y.s}:${y.a}"><small>${esc(SUR[y.s-1][2])} ${y.s}:${y.a}</small><span class="qr ayb">${ayMark(y.s,y.a,P)}</span></button>${y.w.sort((a,b)=>a-b).map(w=>{const v=st.er[erK(y.s,y.a,w)];return `<div class="erw"><button class="pill" data-erh="${y.s}:${y.a}:${w}" aria-label="Hear the qari say it">▶</button><span class="qr">${esc(cache[y.s].ayat[y.a-1][0][w][0])}</span><small>${mstNote({...v,n:0})}<br>${v.n>1?v.n+' times':'Once'}${v.ok?' · said right once':''}</small><button class="x erd" data-erd="${y.s}:${y.a}:${w}" aria-label="Take it off the list">✕</button></div>`}).join('')}</section>`}).join('')}
 $('ers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(b.id==='erX'){if(NAV.some(x=>!x.dead&&x.tag==='ers'))return navBack();return ersClose()}
   if(b.id==='erP')return prStart(erAy(erDue()).slice(0,5));if(d.erg){const[s,a]=d.erg.split(':').map(Number);return prStart(erAy(Object.keys(st.er||{})).filter(y=>y.s===s&&y.a===a))}
-  if(d.erh){const[s,a,w]=d.erh.split(':').map(Number);return playClip(s,a,w+'-'+w)}if(d.erd){delete st.er[d.erd];save();ersDraw()}});
+  if(d.wk)return wkGo(d.wk);if(d.erh){const[s,a,w]=d.erh.split(':').map(Number);return playClip(s,a,w+'-'+w)}if(d.erd){delete st.er[d.erd];save();ersDraw()}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-ers]')){if($('pop').classList.contains('on'))hidePop();ersOpen()}});
 async function prStart(L){if(!L.length)return;PRQ={L,i:0,ok:0};prGo()}
 async function prGo(){const q=PRQ,y=q.L[q.i];await openMem(y.s,y.a,y.a,0);if(PRQ!==q||!ME)return;ME.pr=1;prMark()}
-function prMark(){if(!PRQ||!ME||!ME.pr)return;if($('memNx'))$('memNx').remove();const y=PRQ.L[PRQ.i];y.w.forEach(w=>{const b=document.querySelector(`[data-mw="${y.a}:${w}"]`);if(b)b.classList.add('erm')});$('mem').querySelector('.msh b').textContent=`Fix it: ${PRQ.i+1} of ${PRQ.L.length}`;$('memP').textContent='Listen to the underlined '+(y.w.length>1?'words':'word')+', then recite the ayah.';prBtn(0)}
+function prMark(){if(!PRQ||!ME||!ME.pr)return;if($('memNx'))$('memNx').remove();const y=PRQ.L[PRQ.i];y.w.forEach(w=>{const b=document.querySelector(`[data-mw="${y.a}:${w}"]`);if(b)b.classList.add('erm')});$('mem').querySelector('.msh b').textContent=`Fix it: ${PRQ.i+1} of ${PRQ.L.length}`;$('memP').textContent=(PRQ.wk?'Take care with the underlined ':'Listen to the underlined ')+(y.w.length>1?'words':'word')+(PRQ.wk?' when you recite.':', then recite the ayah.');prBtn(0)}
 function prBtn(done){let b=$('memPr');if(!b){b=document.createElement('button');b.id='memPr';b.style.minHeight='48px';$('memF').appendChild(b)}b.className='btn full '+(done?'g':'ghost');b.textContent=PRQ.i+1<PRQ.L.length?(done?'Next ›':'Skip ›'):'Finish'}
-function prNext(){if(!PRQ)return;if(ME&&ME.rec)memRecStop(1);if(++PRQ.i<PRQ.L.length)return prGo();const n=PRQ.ok,t=PRQ.t||0;PRQ=null;if(NAV.some(x=>!x.dead&&x.tag==='mem'))navBack();else closeMem();setTimeout(()=>{if($('ers').hidden)return;if(n){confetti();sfx(1,1)}toast(n?`${n} word${n>1?'s':''} said right${t?`, ${t} fixed for good`:''}!`:'No problem, they\'ll be here next time.')},350)}
+function prNext(){if(!PRQ)return;if(ME&&ME.rec)memRecStop(1);if(++PRQ.i<PRQ.L.length)return prGo();const n=PRQ.ok,t=PRQ.t||0,wk=PRQ.wk,gd=PRQ.g||0;PRQ=null;if(!erDue().length||n)tdMark('er');if(wk&&gd>=3&&(st.ws||{})[wk]){st.ws[wk].splice(0,2);save()}if(NAV.some(x=>!x.dead&&x.tag==='mem'))navBack();else closeMem();setTimeout(()=>{if($('ers').hidden)return;if(n||gd){confetti();sfx(1,1)}toast(wk?`${gd} said right. Do a few every day and it'll go.`:n?`${n} word${n>1?'s':''} said right${t?`, ${t} fixed for good`:''}!`:'No problem, they\'ll be here next time.')},350)}
 // after reciting from memory: right words count towards fixed, wrong ones are kept
 function erMem(r){const {s}=ME;let ok=0,t=0;const bad=new Map([...r.mk.values()].filter(x=>x.m).map(x=>[x.i,x.m]));r.els.forEach((el,i)=>{const[a,w]=el.dataset.mw.split(':').map(Number),c=el.dataset.c;if(c==='ok'){const z=erOk(s,a,w);if(z){ok++;if(z===2)t++}}else if(bad.has(i)&&(c==='bad'||c==='miss')){const m=bad.get(i);erAdd(s,a,w,{...m,c:CHC[m.c]||m.c})}});save();
-  if(PRQ&&ME.pr){const y=PRQ.L[PRQ.i],good=y.w.every(w=>{const e=r.els.find(e=>e.dataset.mw===y.a+':'+w);return e&&e.dataset.c==='ok'});PRQ.ok+=ok;PRQ.t=(PRQ.t||0)+t;prBtn(good);if(good)$('memP').textContent=t?'Said right on two days. Fixed, ma sha Allah!':ok?'That\'s it! Say it right once more tomorrow and it\'s fixed.':'That\'s right, ma sha Allah!';else $('memP').textContent='Not quite yet. Listen again, then try once more.'}}
+  if(PRQ&&ME.pr){const y=PRQ.L[PRQ.i],good=y.w.every(w=>{const e=r.els.find(e=>e.dataset.mw===y.a+':'+w);return e&&e.dataset.c==='ok'});PRQ.ok+=ok;PRQ.t=(PRQ.t||0)+t;if(good&&!y.g){y.g=1;PRQ.g=(PRQ.g||0)+1}prBtn(good);if(good)$('memP').textContent=t?'Said right on two days. Fixed, ma sha Allah!':ok?'That\'s it! Say it right once more tomorrow and it\'s fixed.':'That\'s right, ma sha Allah!';else $('memP').textContent='Not quite yet. Listen again, then try once more.'}}
 
 // ---------- FRIENDS: a weekly XP board with no accounts and no server. A score is a link, and opening or pasting it adds that person ----------
 const wkKey=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return dstr(d)};
@@ -2050,6 +2053,77 @@ $('tch').addEventListener('click',async e=>{const b=e.target.closest('button');i
 $('tch').addEventListener('change',e=>{if(e.target.id==='tcU'){TC.u=+e.target.value;tcDraw()}});
 {const h=location.hash;if(/^#check\b/.test(h)){history.replaceState(null,'',location.pathname+location.search);const go=()=>document.getElementById('splash')?setTimeout(go,300):tcOpen();setTimeout(go,600)}
  else if(/^#f=/.test(h)){history.replaceState(null,'',location.pathname+location.search);const go=()=>{if(document.getElementById('splash'))return setTimeout(go,400);const n=frAdd(h);if(n>0){const f=Object.values(st.fr).pop();toast(`${f.n} added. See your friends on the Me tab`);if($('tMe').classList.contains('on'))renderMe()}};setTimeout(go,900)}}
+
+// ---------- TODAY: one button that does what matters today. A lesson, reciting mistakes, memorising, then a quick recap ----------
+const tdG=()=>{if(!st.td||st.td.d!==today())st.td={d:today()};return st.td};
+function tdMark(k){const t=tdG();if(t[k])return;t[k]=1;save();setTimeout(tdPaint,60)}
+const tdArea=()=>$('tFusha').classList.contains('on')?'fs':'q';
+function tdSteps(ar){const t=tdG(),S=[],er=erAy(erDue()).length,hz=hzDue().length,rv=recapDue(ar==='fs'?'fs':''),pl=st.pl;
+  S.push({k:'les',ic:'📖',t:ar==='fs'?'Learn Arabic lesson':'Learn Quran lesson',s:'One lesson, about 5 minutes'});
+  if(er||t.er)S.push({k:'er',ic:'🎯',t:'Fix your reciting mistakes',s:er?`${Math.min(er,5)} ${er>1?'ayat':'ayah'} to say again`:'Done'});
+  if(pl){const n=planNow();S.push({k:'hz',ic:'🧠',t:'Memorise '+SUR[pl.s-1][2],s:n?`Ayah ${n[0]}${n[1]>n[0]?' to '+n[1]:''}`:'Today\'s ayat'})}else if(hz||t.hz)S.push({k:'hz',ic:'🧠',t:'Revise what you know by heart',s:hz?`${hz} ${hz>1?'ayat':'ayah'} ready`:'Done'});
+  if(rv>=4||t.rv)S.push({k:'rv',ic:'🔁',t:'Quick recap',s:rv?`${rv} things you're starting to forget`:'Done'});
+  return S.map(x=>({...x,ok:!!t[x.k]}))}
+function tdHtml(ar){if(PICK||!SUR.length||(ar==='q'&&!st.onb))return '';const S=tdSteps(ar),dn=S.filter(x=>x.ok).length,all=dn===S.length,nx=S.find(x=>!x.ok);
+  return `<section class="tdC" data-tda="${ar}"><div class="tdH"><b>${all?'Done for today, ma sha Allah!':'Today'}</b><span>${dn} of ${S.length}</span></div><div class="pb"><i style="width:${dn/S.length*100}%"></i></div>${S.map(x=>`<button class="tdS ${x.ok?'ok':x===nx?'nx':''}" data-td="${x.k}"><span class="ic">${x.ok?'✓':x.ic}</span><span><b>${x.t}</b><small>${x.ok?'Done':esc(x.s)}</small></span></button>`).join('')}${all?'':`<button class="btn g full" data-td="${nx.k}">${dn?'Carry on':'Start'}</button>`}</section>`}
+function tdPaint(){document.querySelectorAll('.tdC').forEach(c=>{const d=document.createElement('div');d.innerHTML=tdHtml(c.dataset.tda);if(d.firstChild)c.replaceWith(d.firstChild)});
+  const t=tdG();if(!t.g&&t.les&&tdSteps(tdArea()).every(x=>x.ok)){t.g=1;st.gems+=5;bar();save();if(!$('ls').classList.contains('on')){toast('Today is done! +5 gems');confetti();sfx(1,1)}}}
+function tdGo(k,ar){if(k==='les'){if(ar==='fs'){if(st.a<9)return toast('Finish the letters and vowel marks in Learn Quran first');return startFS(Math.min(st.fs||0,FSL().length-1))}return st.a<LESS.length?startArabic(st.a):startQV(Math.min(st.qv||0,QVN()-1))}
+  if(k==='er'){const L=erAy(erDue()).slice(0,5);ersOpen();if(L.length)prStart(L);return}
+  if(k==='rv')return startRecap(ar==='fs'?'fs':'');
+  if(k==='hz'){if(st.pl)return planGo();const K=hzDue().map(x=>x.split(':').map(Number)).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);if(!K.length)return openMem(1,1);let[s,a]=K[0],b=a;for(const q of K)if(q[0]===s&&q[1]===b+1&&b-a<9)b++;return openMem(s,a,b,3)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(b)return tdGo(b.dataset.td,b.closest('.tdC').dataset.tda);if(e.target.closest('[data-plan]'))planOpen()});
+
+// ---------- MEMORISING PLAN: a surah and a finish date. What's left is shared out again every day, so missing a day just makes the others a bit longer ----------
+const DAY=864e5,midn=()=>{const d=new Date();d.setHours(12,0,0,0);return d.getTime()},dNice=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const planLeft=pl=>{const o=[];for(let a=1;a<=SUR[pl.s-1][5];a++)if(!(st.hz||{})[pl.s+':'+a])o.push(a);return o};
+const planDays=pl=>Math.max(1,Math.round((pl.e-midn())/DAY)+1);
+// today's ayat: fixed once worked out, so learning the first one doesn't bring another
+function planNow(){const pl=st.pl;if(!pl)return null;if(pl.d===today()&&pl.n)return pl.n;const L=planLeft(pl);if(!L.length)return null;if(pl.e<midn()-DAY/2)pl.e=midn()+6*DAY;const days=planDays(pl),A=cache[pl.s],w=a=>A?A.ayat[a-1][0].length:1,tot=L.reduce((z,a)=>z+w(a),0),aim=tot/days;let b=L[0],c=w(b);for(const a of L.slice(1)){if(a!==b+1||c+w(a)*.5>aim)break;b=a;c+=w(a)}
+  if(!A){surah(pl.s).then(()=>{pl.n=null;tdPaint()}).catch(()=>{});return[L[0],b]}pl.d=today();pl.n=[L[0],b];save();return pl.n}
+async function planGo(){const pl=st.pl;if(!pl)return;try{await surah(pl.s)}catch(e){return toast('Couldn\'t load this surah. Check your connection.')}const n=planNow();if(!n)return planOpen();openMem(pl.s,n[0],n[1],0)}
+function planKnow(){const pl=st.pl;if(!pl||!ME||ME.s!==pl.s)return;const n=pl.d===today()?pl.n:null,L=planLeft(pl);if(n){let all=true;for(let a=n[0];a<=n[1];a++)if(L.includes(a))all=false;if(all)tdMark('hz')}
+  if(!L.length){const nm0=SUR[pl.s-1][2];st.pl=null;save();setTimeout(()=>{confetti();showPop(`<div class="card" style="text-align:center">${hud(120,'happy')}<h2>You've memorised ${esc(nm0)}!</h2><p class="note">Allahumma barik. Keep revising it so it stays, and recite it to a teacher.</p><button class="btn g full" id="plD">Alhamdulillah</button></div>`);$('plD').onclick=hidePop},900)}}
+const planCard=()=>{const pl=st.pl;if(!pl||!SUR.length)return `<button class="recCard" data-plan><span class="mc">🧠</span><span><b>Memorising plan</b><small>Pick a surah and a finish date. Iqra shares out the ayat</small></span></button>`;const N=SUR[pl.s-1][5],k=N-planLeft(pl).length;return `<button class="recCard" data-plan><span class="mc">🧠</span><span style="flex:1"><b>Memorising ${esc(SUR[pl.s-1][2])}</b><small>${k} of ${N} ayat · done by ${dNice(pl.e)}</small><div class="pb" style="margin-top:6px"><i style="width:${k/N*100}%"></i></div></span></button>`};
+function planOpen(ch){const pl=st.pl;if(pl&&!ch){const N=SUR[pl.s-1][5],L=planLeft(pl),n=planNow(),dn=tdG().hz;showPop(`<div class="card"><h2 style="font-size:20px;margin:0 0 4px">Memorising ${esc(SUR[pl.s-1][2])}</h2><div class="pb" style="height:10px"><i style="width:${(N-L.length)/N*100}%"></i></div><p class="note" style="margin:8px 0 12px">${N-L.length} of ${N} ayat known. ${L.length} left, ${planDays(pl)} day${planDays(pl)>1?'s':''} to go, finishing ${dNice(pl.e)}.</p>${n?`<button class="btn g full" id="plG">${dn?'Go over today\'s again':'Do today\'s'}: ayah ${n[0]}${n[1]>n[0]?' to '+n[1]:''}</button>`:''}<button class="btn ghost full" id="plC" style="margin-top:8px">Change the plan</button><button class="btn ghost full" id="plS" style="margin-top:8px">Stop the plan</button><p class="note" style="margin:8px 0 0">Ayat count once you tap "I know it" in Memorise.</p></div>`);if(n)$('plG').onclick=()=>{hidePop();planGo()};$('plC').onclick=()=>planOpen(1);$('plS').onclick=()=>{st.pl=null;save();hidePop();planPaint();toast('Plan stopped. The ayat you know are still saved.')};return}
+  const s0=pl?pl.s:67,iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},e0=pl?pl.e:midn()+29*DAY;
+  showPop(`<div class="card"><h2 style="font-size:20px;margin:0 0 8px">Memorising plan</h2><label class="note">Surah<select class="inp" id="plU">${SUR.map(x=>`<option value="${x[0]}" ${x[0]===s0?'selected':''}>${x[0]}. ${esc(x[2])} (${x[5]} ayat)</option>`).join('')}</select></label><label class="note" style="display:block;margin-top:10px">Finish by<input class="inp" type="date" id="plE" value="${iso(e0)}" min="${iso(midn())}"></label><div class="chips" id="plQ">${[[7,'1 week'],[14,'2 weeks'],[30,'30 days'],[60,'60 days']].map(x=>`<button data-d="${x[0]}">${x[1]}</button>`).join('')}</div><p id="plT" class="note" style="min-height:44px"></p><button class="btn g full" id="plY">Start the plan</button></div>`);
+  const T=()=>{const s=+$('plU').value,e=new Date($('plE').value+'T12:00').getTime(),q={s,e},n=planLeft(q).length,d=planDays(q),x=n/d;$('plT').innerHTML=!e||e<midn()-DAY/2?'Pick a date from today onwards.':!n?'You already know all of this one by heart.':`<b>${n} ayat in ${d} day${d>1?'s':''}: ${x<=1?'about 1 ayah '+(x<.75?'every '+Math.round(1/x)+' days':'a day'):'about '+Math.round(x)+' ayat a day'}.</b>${x>7?' That\'s a lot. Give yourself longer if you want it to stick.':''}`;$('plY').disabled=!e||e<midn()-DAY/2||!n;return{s,e}};T();
+  $('plU').onchange=T;$('plE').onchange=T;$('plQ').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;$('plE').value=iso(midn()+(+b.dataset.d-1)*DAY);T()};$('plY').onclick=async()=>{const q=T();st.pl={s:q.s,e:q.e,b:midn()};delete tdG().hz;save();hidePop();try{await surah(q.s)}catch(e){}planNow();planPaint();planOpen()}}
+function planPaint(){tdPaint();if($('tQuran').classList.contains('on')&&!qOpen)renderSurahList()}
+
+// ---------- WEAK SPOTS: what gets mixed up most in the last 60 days ----------
+const wkOf=o=>{const v=x=>({'ā':'a','ī':'i','ū':'u'})[x]||x,c=o.c;if(c==='omitted_word'||c==='missed')return'm';if(o.kd==='shadda')return's';if(o.kd==='short'||o.kd==='len')return'v';if(o.kd==='ta')return't';if(c==='harakah')return'h'+v(o.exp||'')+'>'+v(o.got||'');if(c==='letter')return'l'+(o.exp||'')+'>'+(o.got||'');return'w'};
+function wkAdd(o){const W=st.ws=st.ws||{},k=wkOf(o);W[k]=[...(W[k]||[]),Date.now()].slice(-40)}
+const wkTop=()=>{const c=Date.now()-60*DAY;return Object.entries(st.ws||{}).map(([k,t])=>[k,t.filter(x=>x>c).length]).filter(x=>x[1]>=2&&x[0]!=='w'&&x[0]!=='m').sort((a,b)=>b[1]-a[1]).slice(0,4)};
+const wkName=k=>{const N={a:'fatha',i:'kasra',u:'damma'},C=x=>x[0].toUpperCase()+x.slice(1);if(k==='s')return'Missing the shadda';if(k==='v')return'Long and short vowels';if(k==='t')return'Stopping on ة';const[e,g]=k.slice(1).split('>');if(k[0]==='h')return!e?`Adding a ${N[g]}`:!g?`Leaving out the ${N[e]}`:`${C(N[e])} said as ${N[g]}`;return g?`<bdi>${e}</bdi> said as <bdi>${g}</bdi>`:`Leaving out <bdi>${e}</bdi>`};
+const wkHtml2=()=>{const T=wkTop();if(!T.length)return '';const mx=T[0][1];return `<h3>Your weak spots</h3><section class="mc">${T.map(([k,n])=>`<div class="wkR"><span><b>${wkName(k)}</b><i style="width:${Math.max(8,n/mx*100)}%"></i><small>${n} times lately</small></span><button class="btn ghost" data-wk="${esc(k)}">Practise</button></div>`).join('')}</section>`};
+// words that test exactly that, from his own mistakes first and then the short surahs
+async function wkGo(k){const H={a:'َ',i:'ِ',u:'ُ'},[e]=k.slice(1).split('>'),hit=k==='s'?w=>/[\u0651]/.test(w.replace(/^ٱل./,'')):k==='v'?w=>/[َُِ][اويٰۥۦى]/.test(w):k==='t'?w=>/ة/.test(w):k[0]==='l'?w=>bareW(w).replace(/[أإ]/g,'ء').includes(e):w=>w.length>4&&(w.slice(0,-1).match(new RegExp(H[e]||'ۡ','g'))||[]).length>=1;
+  const Y=new Map(),put=(s,a,w)=>{const y=s+':'+a,o=Y.get(y)||{s,a,w:[],n:1};if(o.w.length<2&&!o.w.includes(w))o.w.push(w);Y.set(y,o)};
+  for(const[x,v]of Object.entries(st.er||{}))if(wkOf(v)===k){const[s,a,w]=x.split(':').map(Number);put(s,a,w)}
+  const P=shuf([1,...Array.from({length:22},(_,i)=>93+i)]);for(const s of P){if(Y.size>=5)break;try{const d=await surah(s),A=shuf(d.ayat.map((_,i)=>i+1).filter(a=>d.ayat[a-1][0].length<=12&&d.ayat[a-1][0].length>1));for(const a of A){const W=d.ayat[a-1][0].map((w,i)=>hit(w[0])?i:-1).filter(i=>i>=0);if(W.length){shuf(W).slice(0,2).forEach(w=>put(s,a,w));break}}}catch(e){}}
+  const L=[...Y.values()].slice(0,5);if(!L.length)return toast('Couldn\'t find any ayat for that one');await prStart(L);if(PRQ)PRQ.wk=k}
+
+// ---------- SAY IT: speaking practice in Learn Arabic. The third listener checks it's the right word. It can't judge every sound in everyday Arabic, so it doesn't claim to ----------
+let SAYD=null,SAYP=null,SAYR=null,sayN=0;const sayLoad=()=>SAYP||(SAYP=getJ('data/say.json').then(d=>SAYD=d).catch(()=>{SAYP=null}));
+const sayOn=()=>!!(T3==='on'&&SAYD&&!window.claude&&st.nsp!==today());
+const sayQ=(w,hard)=>({t:'say',ar:w[0],en:w[1],tr:w[2]||'',hide:hard,tell:`${w[0]} means ${w[1]}`});
+function sayMix(ex,learn){if(!sayOn())return;const W=learn.map(k=>k.split('|').slice(1)).filter(w=>SAYD[w[0]]);if(!W.length)return;const P=shuf(W).slice(0,2);P.forEach((w,i)=>{const lastN=ex.map((x,j)=>x.t==='intro'&&x.k&&x.k[0]===w[0]?j:-1).reduce((a,b)=>Math.max(a,b),-1);const at=Math.min(ex.length,Math.max(lastN+2,Math.round(ex.length*(i?1:.7))));const c=ex.findIndex((x,j)=>j>lastN+1&&x.t==='dq'&&!x.rk&&x.k[0]===w[0]);if(c>0){ex[c]=sayQ(w,i)}else ex.splice(at,0,sayQ(w,i))})}
+async function sayPractice(){if(!tlReady())return;await sayLoad();if(!SAYD)return toast('Couldn\'t load the words. Check your internet.');if(T3!=='on'){if(T3==='slow')return toast('Speaking practice needs a quicker phone, sorry');if(!st.t3)return aiNote();t3Load();return toast(T3==='get'?`Still getting the listener: ${Math.round(T3f*100)}%. Try again in a bit`:'Getting the listener. Try again in a minute')}
+  delete st.nsp;const W=fsTaught(st.fs||0).filter(w=>SAYD[w[0]]);if(W.length<4)return toast('Finish a Learn Arabic lesson first');const ex=shuf(W).slice(0,10).map((w,i)=>sayQ(w,i>=4));showLesson('');run(ex,{kind:'spk',i:0,learn:[]})}
+function sayStop(){const r=SAYR;SAYR=null;if(r)r.off()}
+async function sayRec(x){if(SAYR){if(SAYR.done)SAYR.done();return}stopPlay();const b=$('syM'),p=$('syP'),me=SAYR={off(){this.dead=1;try{this.str&&this.str.getTracks().forEach(t=>t.stop());this.ctx&&this.ctx.state!=='closed'&&this.ctx.close()}catch(e){}}};
+  try{me.ctx=new (window.AudioContext||window.webkitAudioContext)();me.ctx.resume().catch(()=>{});me.str=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:true}});if(me.dead)return me.off();const u=URL.createObjectURL(new Blob([TLTAP],{type:'application/javascript'}));await me.ctx.audioWorklet.addModule(u);URL.revokeObjectURL(u)}catch(e){sayStop();return memRecHelp(/NotAllowed|Permission|Security/.test(e&&e.name)?'denied':'')}
+  if(!R||R.cur!==x||me.dead)return me.off();const ch=new MessageChannel(),tap=new AudioWorkletNode(me.ctx,'iq'),mute=me.ctx.createGain(),B=[],sr=me.ctx.sampleRate;mute.gain.value=0;tap.port.postMessage(ch.port1,[ch.port1]);me.ctx.createMediaStreamSource(me.str).connect(tap);tap.connect(mute).connect(me.ctx.destination);
+  b.classList.add('on');b.textContent='■';p.textContent='Listening… say it now';let floor=1,on=0,q=0,n=0,fin=0;
+  me.done=async()=>{if(fin)return;fin=1;const n0=B.reduce((z,c)=>z+c.length,0),a=new Float32Array(n0);let i=0;for(const c of B){a.set(c,i);i+=c.length}me.off();if(SAYR===me)SAYR=null;if(!R||R.cur!==x)return;b.classList.remove('on');b.textContent='🎤';if(!on){p.textContent='I didn\'t hear anything. Tap the mic and try again.';return}p.textContent='Checking…';b.disabled=true;
+    let y=a;try{const O=new OfflineAudioContext(1,Math.ceil(n0*16000/sr),16000),f=O.createBuffer(1,n0,sr);f.copyToChannel(a,0);const s0=O.createBufferSource();s0.buffer=f;s0.connect(O.destination);s0.start();y=(await O.startRendering()).getChannelData(0).slice()}catch(e){}
+    const id=++sayN,res=await new Promise(ok=>{const t=setTimeout(()=>ok(null),12000);SAYCB=m=>{if(m.id===id){clearTimeout(t);ok(m)}};T3W.postMessage({t:'say',id,b:y,w:SAYD[x.ar]},[y.buffer])});if(!R||R.cur!==x)return;b.disabled=false;sayDone(x,res)};
+  ch.port2.onmessage=e=>{const c=e.data;if(fin)return;B.push(c);n+=c.length;let z=0;for(let i=0;i<c.length;i++)z+=c[i]*c[i];z=Math.sqrt(z/c.length);if(n<sr*.25)return;floor=Math.min(floor,Math.max(z,.0004));if(z>Math.max(floor*3.5,.004)){on++;q=0}else if(on>3)q+=c.length;if((on>3&&q>sr*.8)||n>sr*6)me.done()}}
+let SAYCB=null;
+function sayDone(x,m){const p=$('syP');if(!m){p.textContent='Something went wrong. Try again.';return}x.tries=(x.tries||0)+1;if(m.s<=3.6){R.answered++;R.pos++;R.run++;R.off=0;sfx(1);bdGrow(true);say(x.ar);return feedback(true)}
+  const h=m.h&&m.h.length>1?`I heard <span class="qr">${esc(chkAr(m.h))}</span>. `:'';sfx(0);$('syA').hidden=false;p.innerHTML=h+(m.s<=5?'Nearly! Listen and try again.':'Listen, then try again.');if(x.tries>=2)$('syS').hidden=false}
 
 // ---------- DRILLS: every new word is tested straight after it's taught, then again a different way ----------
 // a drill is [arabic, meaning, kind]: f Fusha, w Quran word, x joined-on letter, p Quran phrase, l letter, h vowel mark
@@ -2233,7 +2307,7 @@ function lessonPop(){if($('rv')&&!$('rv').hidden){rvClose();navPush('lesson',les
   if(R&&!R.ended&&R.pos>0&&R.state!=='fin'&&!R.bq){R.bq=1;toast('Go back again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>{if(R)R.bq=0},2500);navPush('lesson',lessonPop);return}
   closeLesson(1);R=null}
 function showLesson(h){stopPlay();warmClips();warmWbw();fvLoad().catch(()=>{});if(!$('ls').classList.contains('on')){navPush('lesson',lessonPop);setTimeout(fxStart,150)}$('lPrev').hidden=true;rvClose();$('ls').style.removeProperty('--hs');$('ls').classList.remove('combo');$('ls').classList.add('on');$('ex').innerHTML=h;$('lBar').style.width='0%';$('lHt').textContent=st.hearts;$('lf').className='lf';$('chk').disabled=true;document.body.style.overflow='hidden'}
-function closeLesson(fromPop){bdStop();finStop();if(!fromPop)navDrop('lesson');rvClose();$('lPrev').hidden=true;$('ls').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
+function closeLesson(fromPop){bdStop();sayStop();finStop();if(!fromPop)navDrop('lesson');rvClose();$('lPrev').hidden=true;$('ls').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
 $('lX').onclick=()=>{if(R&&!R.ended&&R.pos>0&&!$('lX').dataset.c){$('lX').dataset.c=1;toast('Tap ✕ again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>delete $('lX').dataset.c,2500);return}if(R&&R.gift){const g=GIFTS[R.gift];toast(`Gift: ${g[0]} ${g[1]} added`)}closeLesson();R=null};
 const bareW=t=>String(t).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2\u0640]/g,'').replace(/ٱ/g,'ا');
 function knownBare(){const k=new Set();for(const x of Object.keys(st.mem||{})){if(x.startsWith('w|'))k.add(bareW(x.split('|')[1]));else if(x.startsWith('v:')&&VOC[+x.slice(2)])k.add(bareW(VOC[+x.slice(2)][0]))}return k}
@@ -2285,20 +2359,21 @@ const arIn=t=>esc(t).replace(/[\u0600-\u06FF][\u0600-\u06FF\s]*[\u0600-\u06FF]|[
 function recapSay(){const n=(R.rkn||new Set()).size,m=[...(R.miss||new Map()).values()];return !n?'Practice makes perfect.':!m.length?`You remembered all ${n}!`:`You remembered ${n-m.length} of ${n}. The rest will come back soon.${m.filter(Boolean).slice(0,4).map(t=>`<br><bdi dir="ltr">${arIn(t)}</bdi>`).join('')}`}
 function run(ex,meta){
   memBackfill();
-  if(!['jump','rec','rev'].includes(meta.kind))drill(ex,meta.kind);
+  if(!['jump','rec','rev','spk'].includes(meta.kind))drill(ex,meta.kind);
   // mix questions from past quizzes into every normal lesson: one to warm up, the rest spread through to the end
   if(['a','q','t','ph','qv','fs'].includes(meta.kind)){const ar=meta.kind==='fs'?'fs':'',have=Object.keys(st.mem||{}).filter(k=>inArea(k,ar)).length,rq=recapPick(have>=12?5:have>=5?3:2,meta.learn,ar);if(rq.length){const endAt=ex.findIndex(x=>x.end);const L=endAt<0?ex.length:endAt;
     const spots=[[],[.7],[.4,1],[0,.5,1],[0,.35,.7,1],[0,.3,.55,.8,1]][rq.length].map(f=>Math.floor(L*f));rq.map((q,j)=>[q,spots[j]]).reverse().forEach(([q,at])=>{while(ex[at-1]&&ex[at-1].k&&ex[at-1].t==='intro'&&at<ex.length)at++;ex.splice(at,0,q)})}}
   if(['a','q','t','ph','qv','fs'].includes(meta.kind))pace(ex);
+  if(meta.kind==='fs')sayMix(ex,meta.learn);
   refill();
   st.hearts=HMAX;
   {const seen=new Set();for(const x of ex){const r=x.listenAy||x.ref||(x.n&&x.a?x.n+':'+x.a:'');if(r&&/^\d+:\d+$/.test(r)&&!seen.has(r)){seen.add(r);const[s1,a1]=r.split(':').map(Number);prefetch(s1,a1)}}}
-  R={q:ex,fix:[],run:0,off:0,pos:0,total:ex.length,meta,wrong:0,answered:0,t0:Date.now(),jump:meta.kind==='jump',practice:st.dev||meta.kind==='jump'||meta.kind==='rec'||meta.kind==='rev'||(meta.kind==='a'?meta.i<st.a:meta.kind==='t'?meta.i<(st.tj||0):meta.kind==='ph'?meta.i<(st.ph||0):meta.kind==='qv'?meta.i<(st.qv||0):meta.kind==='fs'?meta.i<(st.fs||0):meta.i<(st.q[meta.n]||0))};
+  R={q:ex,fix:[],run:0,off:0,pos:0,total:ex.length,meta,wrong:0,answered:0,t0:Date.now(),jump:meta.kind==='jump',practice:st.dev||meta.kind==='jump'||meta.kind==='rec'||meta.kind==='rev'||meta.kind==='spk'||(meta.kind==='a'?meta.i<st.a:meta.kind==='t'?meta.i<(st.tj||0):meta.kind==='ph'?meta.i<(st.ph||0):meta.kind==='qv'?meta.i<(st.qv||0):meta.kind==='fs'?meta.i<(st.fs||0):meta.i<(st.q[meta.n]||0))};
   if(st.xh&&!R.practice){st.hearts=HMAX+2;st.xh=0;save();setTimeout(()=>toast('2 extra hearts added'),400)}
   showLesson('');next();
 }
 function next(){
-  recStop();bdStop();
+  recStop();sayStop();bdStop();
   if(R.cur&&(R.state==='info'||R.state==='done')){R.hist=R.hist||[];R.hist.push({h:$('ex').innerHTML.replace(/ id="/g,' data-oid="'),f:R.state==='done'?[$('lf').classList.contains('ok'),$('fbT').textContent,$('fbS').textContent]:null})}
   $('lPrev').hidden=!(R.hist&&R.hist.length);
   $('lf').className='lf';$('lX').dataset.c='';$('chk').style.display='';
@@ -2307,7 +2382,7 @@ function next(){
   if(R.fix.length&&!R.q.some(y=>!isCard(y))){const n=R.fix.length;R.q.unshift({t:'intro',np:1,html:`<div style="text-align:center">${hud(120,'happy')}<h2 style="margin-top:10px">${R.fixed?'Nearly there!':'Let\'s fix your mistakes'}</h2><p class="sub">${n===1?'One question':n+' questions'} to try again. Get ${n===1?'it':'them'} right to finish.</p></div>`},...R.fix.map(y=>Object.assign(y,{again:1})));R.fix=[];R.fixed=1}
   if(!R.q.length)return finish();
   R.cur=R.q.shift();if(R.cur.t==='dq'){const g=R.cur.again;R.cur=drillQ(R.cur);if(g)R.cur.again=1}if(R.cur.t==='match')matchKind(R.cur);if(R.cur.opts)R.cur.opts=R.cur.opts.filter((o,i,a)=>a.indexOf(o)===i);R.sel=null;R.state='ask';
-  const x=R.cur;const box=$('ex');let h='<div class="ex">'+(isCard(x)||x.t==='rec'?'':x.again?'<div class="qtag m">Previous mistake</div>':x.hard?'<div class="qtag h">Hard one</div>':'');
+  const x=R.cur;const box=$('ex');let h='<div class="ex">'+(isCard(x)||x.t==='rec'||x.t==='say'?'':x.again?'<div class="qtag m">Previous mistake</div>':x.hard?'<div class="qtag h">Hard one</div>':'');
   $('chk').textContent='Check';$('chk').className='btn g';$('chk').disabled=true;
   if(x.t==='intro'){const pc=x.k?picOf(x.k[1],x.k[2]):'';h+=`<div class="intro">${pc?x.html.replace('<p class="big',`<div class="pic" aria-hidden="true">${picHtml(pc)}</div><p class="big`):x.html}${x.speak?`<div style="margin-top:12px"><button class="btn ghost" data-say="${esc(x.speak)}"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button></div>`:''}</div>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info';if(x.speak)setTimeout(()=>R&&R.cur===x&&say(x.speak),300)}
   else if(x.t==='read'){h+=`<div class="pill">Read and listen · ${esc(x.ref)}</div><p class="note">Read along, then play the qari.</p><button class="btn" data-ay="${esc(x.ref)}" data-txt="${esc(x.ws.map(w=>w[0]).join(' '))}" style="margin-bottom:10px;min-height:44px">▶ Play ayah${hasReal(...x.ref.split(':').map(Number))?' · '+esc(qari()[1]):''}</button><div class="card"><div class="ws">${x.ws.map(w=>`<button class="w" data-say="${esc(w[0])}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}</div></div><p class="tr" style="font-size:16px;color:var(--ink)">${esc(x.tr)}</p><p class="note">Saheeh International</p>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info'}
@@ -2333,6 +2408,11 @@ function next(){
     R.picked=[];
     h+=`<div class="ans ${x.ar?'rtl':''}" id="ans"></div><div class="bank ${x.ar?'rtl':''}" id="bank">${x.tiles.map((t,i)=>`<button class="tile ${x.ar?'qr':''}" data-ti="${i}">${esc(t)}</button>`).join('')}</div>`;
   }
+  else if(x.t==='say'){
+    h+=`<p class="q">Say it in Arabic</p><div class="prompt">${hud(70)}<div class="say"><b style="font-size:20px">${esc(x.en)}</b></div></div><div id="syA" style="text-align:center" ${x.hide?'hidden':''}><p class="qr" style="font-size:clamp(34px,10vw,52px);line-height:1.8;margin:0">${esc(x.ar)}</p>${x.tr?`<p class="sub" style="margin:0">Say it: ${esc(x.tr)}</p>`:''}<button class="btn ghost" data-say="${esc(x.ar)}" style="margin-top:8px"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button></div>
+    <div style="text-align:center;margin-top:18px"><button class="recMic" id="syM" aria-label="Tap and speak">🎤</button><p id="syP" role="status" class="note" style="font-size:16px">Tap the mic and say it</p><button class="btn ghost" id="syS" hidden>Carry on</button><div><button class="cant" id="syN">Can't speak now?</button></div></div>`;
+    $('chk').style.display='none';R.state='say';
+  }
   else if(x.t==='rec'){
     h+=`<p class="q">Recite this ayah out loud</p><div class="pill">${x.n}:${x.a}</div><div class="card" style="margin-top:10px"><div class="qr rcw" style="font-size:30px;line-height:2.2;text-align:center">${x.ws.map((w,i)=>`<span id="rw${i}">${esc(w[0])}</span>`).join(' ')}</div></div>
     <div id="rcOut"></div>
@@ -2355,6 +2435,9 @@ $('ex').onclick=e=>{
   const en=e.target.closest('[data-en]');if(en)sayEn(en.dataset.en);
   const cn=e.target.closest('[data-cant]');if(cn){const d=document.createElement('p');d.className=/[\u0600-\u06FF]/.test(cn.dataset.cant)?'qr cantT':'cantT';d.textContent=cn.dataset.cant;cn.replaceWith(d);if(R&&!R.noHear){R.noHear=1;toast('OK, no more listening questions in this lesson')}return}
   if(!R||R.state==='done')return;const x=R.cur;
+  if(R.state==='say'){if(e.target.closest('#syM'))return sayRec(x);
+    if(e.target.closest('#syS')){sayStop();R.pos++;return next()}
+    if(e.target.closest('#syN')){sayStop();st.nsp=today();save();R.pos++;R.q=R.q.filter(y=>{if(y.t==='say'){R.pos++;return false}return true});if(R.meta.kind==='spk'&&R.answered<3){closeLesson();R=null;return}toast('OK, no more speaking today');return next()}return}
   if(R.state==='rec'){
     if(e.target.closest('#recM'))return recCheck(x);
     if(e.target.closest('#recP')){recStop();playAyah(x.n,x.a,x.ws.map(w=>w[0]).join(' '));$('recB').innerHTML=`<p class="tr" style="text-align:center">${esc(x.tr)}</p><button class="btn ghost" id="recP">▶ Hear it again</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn r" data-rg="0">Need practice</button><button class="btn g" data-rg="1">Got it</button></div>`;return}
@@ -2386,7 +2469,7 @@ $('ex').onclick=e=>{
 };
 const PRAISE=['Excellent!','Mashallah!','Nice one!','Spot on!','Brilliant!','Keep going!','Great work!'];
 function feedback(ok,ansText){
-  R.state='done';const lf=$('lf');lf.className='lf '+(ok?'ok':'bad');
+  R.state='done';$('chk').style.display='';const lf=$('lf');lf.className='lf '+(ok?'ok':'bad');
   $('fbT').textContent=ok?R.run&&R.run%5===0?`${R.run} in a row!`:pick(PRAISE):'Not quite';$('ls').classList.toggle('combo',R.run>=5);if(ok&&R.run&&R.run%5===0)setTimeout(()=>tsfx('pop'),250);if(R.cur&&R.cur.tell)$('fbS').innerHTML=arIn(R.cur.tell);else $('fbS').textContent=(ok?'':'Correct answer: '+ansText)+(R.cur&&R.cur.full?(ok?'':' · ')+'Whole ayah: '+R.cur.full:'');
   lf.querySelector('.hud').classList.toggle('happy',ok);
   $('chk').textContent='Continue';$('chk').className='btn '+(ok?'g':'r');$('chk').disabled=false;
@@ -2456,6 +2539,7 @@ function finish(){
   if(m.kind==='fs'&&m.i===(st.fs||0))st.fs=m.i+1;
   if(m.kind==='qv'&&m.i===(st.qv||0)){st.qv=m.i+1;const cv=qvCov(st.qv);if(cv)setTimeout(()=>toast(`You now know the words that make up ${Math.round(cv)}% of the Quran!`),900)}
   if(m.kind==='q'&&m.i===(st.q[m.n]||0))st.q[m.n]=m.i+1;
+  if(['a','q','t','ph','qv','fs'].includes(m.kind))tdMark('les');if(m.kind==='rev')tdMark('rv');
   R.gift=giftDue();kcCount(m);
   {const c=certCheck(m,before);if(c){st.certs=st.certs||[];if(!st.certs.some(x=>x.id===c.id)){c.date=today();st.certs.push(c);R.certNew=c}}}
   bar();
@@ -2468,7 +2552,7 @@ function finish(){
   R.state='fin';
 }
 
-if(/selftest/.test(location.search)){window.__fs=folSum;window.__iq={t3Say,erAdd,erOk,erDue,ersOpen,frAdd,frCode,addXp,wkKey,remAsk,tcOpen,folSum,get ME(){return ME},startArabic,startQV,startFS,startPhrase,startTajweed,startQuran,startRecap,get MST(){return MST_X},get TL(){return TL},surah,tlLoad,get FOL(){return FOL},streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
+if(/selftest/.test(location.search)){window.__fs=folSum;window.__iq={t3Say,tdSteps,tdG,planNow,planGo,wkGo,wkAdd,sayPractice,sayRec,get T3(){return T3},erAdd,erOk,erDue,ersOpen,frAdd,frCode,addXp,wkKey,remAsk,tcOpen,folSum,get ME(){return ME},startArabic,startQV,startFS,startPhrase,startTajweed,startQuran,startRecap,get MST(){return MST_X},get TL(){return TL},surah,tlLoad,get FOL(){return FOL},streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
 
 // things ease into place as you scroll to them. They only move, never fade out, and what's already on screen is left alone
 {const what='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .kp>div,.tab.on .shopi';let io=null,seen=new WeakSet(),shown=new WeakMap(),lastY=scrollY,dir=1,W=innerWidth,wt;const calm=matchMedia('(prefers-reduced-motion:reduce)');
