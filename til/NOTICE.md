@@ -2,7 +2,7 @@
 
 ## Iqra's third listener
 
-`models/muaalem-int4/` holds Quran Muaalem FastConformer (obadx and contributors, LiteRT exports by Abdelkareem), Quran Muaalem License 1.0. See the README, LICENSE and NOTICE there. `lt/` and `third-3.js` include LiteRT.js (Google, Apache-2.0). The small judge inside `ear-11.js` was trained on clips from RetaSy/quranic_audio_dataset (CC-BY-4.0).
+`models/muaalem-int4/` holds Quran Muaalem FastConformer (obadx and contributors, LiteRT exports by Abdelkareem), Quran Muaalem License 1.0. See the README, LICENSE and NOTICE there. `lt/` and `third-3.js` include LiteRT.js (Google, Apache-2.0). The small judge inside `ear-12.js` was trained on clips from RetaSy/quranic_audio_dataset (CC-BY-4.0).
 
 `models/letters-1.bin` is Iqra's own letter listener. It was trained on recitations from Salama1429/tarteel-ai-everyayah-Quran (CC-BY-4.0), rabah2026/Quran-Ayah-Corpus (Apache-2.0) and RetaSy/quranic_audio_dataset (CC-BY-4.0), plus Saad Al-Ghamdi's recitation, lined up with Quran Muaalem.
 

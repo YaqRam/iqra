@@ -1826,7 +1826,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mem]');if(
 // ---------- RECITE: pick a surah, or just start and the app works out which one it is ----------
 // The listener is Tilawa (github.com/yazinsai/tilawa, MIT): a small speech model made for the Quran. It runs on the phone itself, so nothing
 // anyone recites is sent anywhere, and it doesn't use the phone's own speech recognition, which goes deaf after one go on some iPhones
-// All of it lives in til/ear-11.js, a thread of its own: the sound goes straight there from the mic, so a busy screen can't slow it down
+// All of it lives in til/ear-12.js, a thread of its own: the sound goes straight there from the mic, so a busy screen can't slow it down
 let TL=null,TLP=null,TLon=null,TLR=null;
 // A third, bigger listener has the last word on every mistake (til/third-3.js, Quran Muaalem, QML 1.0). Its licence, and good manners with the Quran, ask for this notice before first use and in the menu
 const AIN='<p class="note ain">This Quranic Teacher is an artificial-intelligence model that may make mistakes. It is intended for assistance only and must not be relied upon. It is not a replacement for a proficient, authorized teacher, because the Quran is only received through oral transmission (mushafahah).</p><p class="ar ain" dir="rtl" lang="ar">هذا المعلّم القرآني نموذج ذكاء اصطناعي قد يخطئ؛ فهو للإعانة فقط ولا يُعتمد عليه، وليس بديلاً عن معلّمٍ مُتقِنٍ مُجاز؛ لأنّ القرآن لا يُؤخذ إلا بالمشافهة.</p>';
@@ -1840,7 +1840,7 @@ let T3W=null,T3b=null;
 function t3Ask(f){showPop(`<div class="card" style="text-align:center"><div style="font-size:40px;line-height:1.2">🎤</div><h2 style="font-size:20px;margin:4px 0">${st.til?'A better listener is here':'Get the Quran listener'}</h2><p class="note" style="margin:0 0 8px">${st.til?'It spots more real mistakes and tells you off less when you\'re right. It\'s about 75 MB, once.':'It\'s about 120 MB, once. Wifi is best.'} It works without internet after that, and your recitation never leaves your phone.</p>${AIN}<button class="btn g full" id="t3Y">Download</button><button class="btn ghost full" id="t3X" style="margin-top:8px">Not now</button></div>`);$('t3Y').onclick=()=>{st.t3=1;save();f(1)};$('t3X').onclick=()=>{hidePop();if(st.til){st.t3=0;save()}}}
 function aiNote(){showPop(`<div class="card"><h2 style="font-size:20px;margin:0 0 6px">About the recitation checker</h2>${AIN}<p class="note t3N">${t3Say()}</p>${st.til&&!st.t3&&!window.claude?'<button class="btn g full" id="aiG">Get the best listener (75 MB)</button>':''}<button class="btn ghost full" id="aiX" style="margin-top:8px">OK</button></div>`);$('aiX').onclick=hidePop;const g=$('aiG');if(g)g.onclick=()=>{st.t3=1;save();hidePop();tlLoad().then(t3Load).catch(()=>{});toast('Getting it now. You can carry on')}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-ainote]'))aiNote()});
-function tlLoad(on){if(on)TLon=on;if(TL)return Promise.resolve(TL);if(!TLP)TLP=new Promise((ok,no)=>{const w=new Worker('til/ear-11.js',{type:'module'}),b=new URL('til/',location.href.split('#')[0]).href;let up=0;
+function tlLoad(on){if(on)TLon=on;if(TL)return Promise.resolve(TL);if(!TLP)TLP=new Promise((ok,no)=>{const w=new Worker('til/ear-12.js',{type:'module'}),b=new URL('til/',location.href.split('#')[0]).href;let up=0;
     w.onerror=e=>{if(e.preventDefault)e.preventDefault();if(!up)w.terminate(),no(e)};w.onmessage=({data:m})=>{if(m.t==='load'){if(TLon)TLon(m.f,m.c)}else if(m.t==='third'){if(T3b)T3b()}else if(m.t==='ok'){up=1;TL=w;mineSend();st.til=1;save();ok(w);t3Load()}else if(m.t==='fail'){w.terminate();no(new Error(m.m))}else if(TLR&&m.id===TLR.id)TLR.got(m)};
     w.postMessage({t:'load',base:b})}).catch(e=>{TLP=null;throw e});return TLP}
 // true when it can listen straight away. Otherwise it gets the listener first (the mic has to be started by a fresh tap)
@@ -2654,7 +2654,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v108'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v109'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
