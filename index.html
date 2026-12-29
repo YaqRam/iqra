@@ -242,8 +242,8 @@ html.topnav .mwrap{top:var(--navh,58px);padding-bottom:env(safe-area-inset-botto
 .mplay{flex:none;width:52px;height:52px;border-radius:50%;background:#3fbf6b;color:#fff;font-size:22px;box-shadow:0 4px 16px #0006}
 body.mus .top{display:none}body.mus .wrap{padding:0;z-index:auto}
 #splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1f6f4f,#0b1030 70%);overflow:hidden;transition:opacity .45s;cursor:pointer}
-#splash.out{opacity:0;pointer-events:none}
-#splash .snd{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#cfe8dc;font:800 14px Readex Pro,system-ui,sans-serif;background:#ffffff1a;border-radius:20px;padding:8px 14px;animation:spFade .6s .8s both}
+#splash.out{opacity:0;pointer-events:none}#splash.wait *{animation-play-state:paused!important}#splash.wait .bookw,#splash.wait .cov{animation:none}#splash.wait .bk{display:none}#splash .sw{height:auto;border:0;border-radius:0}#splash.ask .bookw{animation:spWait 1.2s ease-in-out infinite!important;animation-play-state:running!important}@keyframes spWait{50%{transform:translateY(-10px) scale(1.04)}}#splash:not(.wait) .snd,#splash:not(.ask) .snd{display:none}
+#splash .snd{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#cfe8dc;font:800 14px Readex Pro,system-ui,sans-serif;background:#ffffff1a;border:1.5px solid #f2b632;border-radius:20px;padding:12px 22px;font-size:17px}
 #splash .bookw{position:relative;width:200px;height:150px;animation:spDrop .6s cubic-bezier(.3,1.6,.5,1) both,spHop .4s 2.3s ease-in-out 1}
 #splash .book{position:absolute;inset:0;perspective:900px;animation:spCentre .55s .6s ease-in-out both}
 #splash .pg{position:absolute;top:0;width:100px;height:150px;background:#fbf3df;box-shadow:inset 6px 0 10px #0002;padding:22px 14px;box-sizing:border-box}
@@ -268,7 +268,7 @@ body.mus .top{display:none}body.mus .wrap{padding:0;z-index:auto}
 @keyframes spHop{0%,100%{transform:none}50%{transform:translateY(-22px) rotate(-6deg)}}
 @keyframes spGlow{0%,100%{text-shadow:0 0 24px #f2b63288}50%{text-shadow:0 0 50px #f2b632,0 0 90px #f2b63288}}
 #splash .fl{position:absolute;inset:0;background:#fff;opacity:0;animation:spFlash .5s 1s ease-out}
-#splash .sw{position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);animation:spSweep .8s 1.85s ease-in-out}
+#splash .sw{position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,#ffffff26,transparent);animation:spSweep .8s 1.85s ease-in-out}
 #splash>i{position:absolute;width:10px;height:10px;border-radius:50%;background:#f2b632;opacity:0;animation:spSpark 1.4s ease-out both}
 @keyframes spDrop{0%{transform:translateY(-120vh) rotate(-20deg)}70%{transform:translateY(10px) rotate(6deg)}100%{transform:none}}
 @keyframes spPop{0%{transform:scale(0) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
@@ -490,7 +490,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 </style>
 </head>
 <body>
-<div id="splash" aria-label="Iqra"><div class="fl"></div><div class="sw"></div><div class="bookw"><div class="rays"></div><div class="book"><div class="pg r"><u></u><u></u><u></u><u></u><u></u></div><div class="cov"><div class="fr"><b></b></div><div class="bk"><u></u><u></u><u></u><u></u><u></u></div></div></div></div><div class="sar">اقرأ</div><div class="sen"><span>I</span><span>Q</span><span>R</span><span>A</span></div><div class="tag">Learn the language of the Quran</div></div>
+<div id="splash" aria-label="Iqra"><div class="fl"></div><div class="sw"></div><div class="bookw"><div class="rays"></div><div class="book"><div class="pg r"><u></u><u></u><u></u><u></u><u></u></div><div class="cov"><div class="fr"><b></b></div><div class="bk"><u></u><u></u><u></u><u></u><u></u></div></div></div></div><div class="sar">اقرأ</div><div class="sen"><span>I</span><span>Q</span><span>R</span><span>A</span></div><div class="tag">Learn the language of the Quran</div><div class="snd">Tap to open</div></div>
 <script>/* the loading screen is for opening the app, never for a refresh */try{const n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='reload')||sessionStorage.getItem('iqR')){sessionStorage.removeItem('iqR');document.getElementById('splash').remove()}}catch(e){}</script>
 <div id="where" hidden></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1108,31 +1108,16 @@ document.addEventListener('click',e=>{if(!e.isTrusted||!e.clientX)return;const t
   const cols=['#efb02e','#27b18c','#ee5a3e','#4a88f2'];for(let k=0;k<9;k++){const d=document.createElement('i'),a=k/9*6.28+Math.random()*.5,R=30+Math.random()*34;d.className='tdot';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${cols[k%4]};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),480)}},{passive:true,capture:true});
 // ---------- WELCOME SPLASH ----------
 // soft wind with birds singing, fades in and out
-let NAT=null;
-function natureSound(){if(NAT||!st.sfx)return;try{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.05,D=6.5;
-  const m=ac.createGain();m.gain.setValueAtTime(.0001,t);m.gain.exponentialRampToValueAtTime(2.4,t+1.2);m.gain.setValueAtTime(2.4,t+D-1.8);m.gain.exponentialRampToValueAtTime(.0001,t+D);m.connect(ac.destination);NAT=m;
-  // wind: soft noise, slowly swelling
-  const n=ac.createBufferSource();n.buffer=nbuf(D);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=500;f.Q.value=.7;
-  const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.18;lg.gain.value=260;l.connect(lg).connect(f.frequency);
-  const wg=ac.createGain();wg.gain.value=.22;const l2=ac.createOscillator(),l2g=ac.createGain();l2.frequency.value=.11;l2g.gain.value=.1;l2.connect(l2g).connect(wg.gain);
-  n.connect(f).connect(wg).connect(m);n.start(t);l.start(t);l2.start(t);n.stop(t+D);l.stop(t+D);l2.stop(t+D);
-  // birds: little chirps and trills from a couple of birds, at random
-  const chirp1=(u,f0,f1,d,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f0,u);o.frequency.exponentialRampToValueAtTime(f1,u+d);g.gain.setValueAtTime(.0001,u);g.gain.exponentialRampToValueAtTime(v,u+.008);g.gain.exponentialRampToValueAtTime(.0001,u+d);o.connect(g).connect(m);o.start(u);o.stop(u+d+.02)};
-  let u=t+.7;while(u<t+D-1.2){const kind=Math.random();
-    if(kind<.4){const n2=2+Math.floor(Math.random()*4),b=3200+Math.random()*1400;for(let i=0;i<n2;i++)chirp1(u+i*.085,b,b*1.35,.06,.05)}
-    else if(kind<.75){chirp1(u,4200+Math.random()*600,2600,.16,.045);chirp1(u+.2,2800,4300,.12,.04)}
-    else{for(let i=0;i<6;i++)chirp1(u+i*.045,5200,4700,.035,.03)}
-    u+=.5+Math.random()*.9}
-  setTimeout(()=>{NAT=null},D*1000)}catch(e){}}
-function natureStop(){if(!NAT||!ac)return;try{const t=ac.currentTime;NAT.gain.cancelScheduledValues(t);NAT.gain.setValueAtTime(Math.max(NAT.gain.value,.0002),t);NAT.gain.exponentialRampToValueAtTime(.0001,t+.8)}catch(e){}}
-(function(){const sp=document.getElementById('splash');if(!sp)return;if(/selftest/.test(location.search)&&!/splash/.test(location.search)){sp.remove();return}for(let i=0;i<18;i++){const k=document.createElement('i'),a=Math.random()*6.28,r=120+Math.random()*160;k.style.cssText=`left:50%;top:42%;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${1.02+Math.random()*.2}s;background:${['#f2b632','#22a06b','#ff8a1f','#5ec8f2','#fff'][i%5]}`;sp.appendChild(k)}
-  let done=0,heard=0;
-  // play the breeze straight away; if the phone blocks it, it starts on the very first touch instead (no button)
-  const IA=new Audio('audio/intro.mp3');IA.volume=1;
-  const go=()=>{if(heard||!st.sfx)return;heard=1;IA.play().catch(()=>{heard=0;try{ac=ac||new AudioContext();ac.resume().then(()=>{if(!heard&&ac.state==='running'){heard=1;natureSound()}}).catch(()=>{})}catch(e){}})};
-  if(st.sfx)go();
-  const touch=()=>{go();document.removeEventListener('pointerdown',touch,true)};document.addEventListener('pointerdown',touch,true);
-  const end=()=>{if(done)return;done=1;sp.classList.add('out');setTimeout(async()=>{sp.remove();await Promise.race([CLOUD,new Promise(r=>setTimeout(r,3500))]);if(RESTORE_H)hashRestore();else if(FRESH)openWhere(1)},460)};sp.addEventListener('click',end);setTimeout(end,2700)})();
+(function(){const sp=document.getElementById('splash'),inn=async()=>{await Promise.race([CLOUD,new Promise(r=>setTimeout(r,3500))]);if(RESTORE_H)hashRestore();else if(FRESH)openWhere(1)};if(!sp){if(!/selftest/.test(location.search))setTimeout(inn,0);return}if(/selftest/.test(location.search)&&!/splash/.test(location.search)){sp.remove();return}for(let i=0;i<18;i++){const k=document.createElement('i'),a=Math.random()*6.28,r=120+Math.random()*160;k.style.cssText=`left:50%;top:42%;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${1.02+Math.random()*.2}s;background:${['#f2b632','#22a06b','#ff8a1f','#5ec8f2','#fff'][i%5]}`;sp.appendChild(k)}
+  let done=0,open=0;const IA=new Audio();IA.preload='auto';
+  const end=()=>{if(done)return;done=1;setTimeout(()=>IA.pause(),450);sp.classList.add('out');setTimeout(()=>{sp.remove();inn()},460)};
+  // the sound belongs to the loading screen: the book opens with it, and it never starts once you're in.
+  // Phones block sound until a touch, so there the closed book waits for a tap (or opens silently after 5 seconds)
+  const go=t=>{if(open)return;open=1;sp.classList.remove('wait');if(t)sp.getAnimations({subtree:true}).forEach(a=>{a.currentTime=550});setTimeout(end,t?3100:3400)};
+  let tapd=0;sp.addEventListener('click',()=>{if(open)return end();if(tapd)return;tapd=1;if(st.sfx)IA.play().then(()=>go(1)).catch(()=>go(1));setTimeout(()=>go(1),600)});
+  if(!st.sfx)return go();
+  sp.classList.add('wait');setTimeout(()=>go(1),5000);IA.src='audio/intro.mp3';
+  IA.play().then(()=>{if(done)return IA.pause();go(1)}).catch(e=>{if(open||tapd)return;if(e.name==='NotAllowedError')sp.classList.add('ask');else go(1)})})();
 // ---------- WHERE DID YOU LEAVE OFF? (tap the box you were on) ----------
 let PICK=0;
 function startPick(){PICK=1;st.onb=1;closeWhere();goTab('tLearn');renderPath();if(qOpen)renderSurah();scrollTo(0,0);showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0003;text-align:center">${hud(90,'happy')}<b style="font-size:22px;display:block;margin-top:6px">Please click where you left off</b><div class="note">Tap the lesson you were on and Iqra will carry on from there.</div><button class="btn g full" id="pkOk" style="margin-top:12px">OK</button></div>`);$('pkOk').onclick=hidePop}
@@ -2620,7 +2605,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v101'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v102'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
