@@ -491,6 +491,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 </head>
 <body>
 <div id="splash" aria-label="Iqra"><div class="fl"></div><div class="sw"></div><div class="bookw"><div class="rays"></div><div class="book"><div class="pg r"><u></u><u></u><u></u><u></u><u></u></div><div class="cov"><div class="fr"><b></b></div><div class="bk"><u></u><u></u><u></u><u></u><u></u></div></div></div></div><div class="sar">اقرأ</div><div class="sen"><span>I</span><span>Q</span><span>R</span><span>A</span></div><div class="tag">Learn the language of the Quran</div></div>
+<script>/* the loading screen is for opening the app, never for a refresh */try{const n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='reload')||sessionStorage.getItem('iqR')){sessionStorage.removeItem('iqR');document.getElementById('splash').remove()}}catch(e){}</script>
 <div id="where" hidden></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="hud" viewBox="0 0 120 120">
@@ -2618,7 +2619,8 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker;let had=!!sw.controller,due=0;
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
-const tryIt=()=>{if(due&&calm()){due=0;location.reload()}};setInterval(tryIt,2000);
-sw.addEventListener('controllerchange',()=>{if(had)due=1;had=true;tryIt()});
+const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
+const AV='iqra-v101'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
