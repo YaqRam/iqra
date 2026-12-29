@@ -476,6 +476,9 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 *,*::before,*::after{touch-action:manipulation}.mpage,.mpage *{touch-action:pan-y}textarea{font-size:16px}
 .mic[hidden]{display:none}
 .ain{font-size:15px;line-height:1.5;text-align:start;margin:0 0 10px}.ar.ain{font-size:19px;line-height:1.9}.lnk{color:var(--gold);font-weight:700;text-decoration:underline;padding:10px 4px;font-size:14px}
+.qtag{display:inline-block;font-size:14px;font-weight:800;border:1.5px solid currentColor;border-radius:10px;padding:4px 10px;margin:2px 0 4px}.qtag.m{color:#ff9d5c}.qtag.h{color:var(--gold)}
+.hw{position:relative;color:inherit;font:inherit;line-height:inherit;background:none;border:0;border-bottom:2.5px dotted currentColor;padding:0 3px;min-height:44px;cursor:pointer}.hwb{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 12px;font-size:16px;line-height:1.4;font-weight:700;white-space:nowrap;z-index:5;direction:ltr}.hwb.qr{font-size:24px;line-height:1.7}
+.combo .lbar i{background:linear-gradient(90deg,var(--gold),#ff8a1f)}
 </style>
 </head>
 <body>
@@ -1348,7 +1351,7 @@ async function startQuran(n,ci){
   ch.forEach(ai=>{const ws=d.ayat[ai][0],ref=`${n}:${ai+1}`;
     if(ws.length>=3){const len=Math.min(6,ws.length),s0=Math.random()*(ws.length-len+1)|0,seg=ws.slice(s0,s0+len);
       const dis=shuf(apool.filter(p=>!seg.some(w=>w[0]===p[0]))).slice(0,2).map(p=>p[0]);
-      ex.push({t:'arr',q:'Build this part of the ayah',hint:seg.map(w=>w[1]).join(' · '),ref,ans:seg.map(w=>w[0]),tiles:shuf([...seg.map(w=>w[0]),...dis]),ar:1})}});
+      ex.push({t:'arr',q:'Build this part of the ayah',hint:seg.map(w=>w[1]).join(' · '),ref,ans:seg.map(w=>w[0]),tiles:shuf([...seg.map(w=>w[0]),...dis]),ar:1,hw:seg.map(w=>[w[1],w[0]])})}});
   if(d.ayat.length>=3){const ai=pick(ch),others=shuf(d.ayat.map((a,i)=>i).filter(i=>i!==ai&&d.ayat[i][1]!==d.ayat[ai][1])).slice(0,2);
     ex.push({t:'mcq',q:'What does this ayah mean?',ayah:d.ayat[ai][0].map(w=>w[0]).join(' '),wm:d.ayat[ai][0].map(w=>w[1]).join(' · '),ref:`${n}:${ai+1}`,ans:d.ayat[ai][1],opts:shuf([d.ayat[ai][1],...others.map(i=>d.ayat[i][1])]),long:1})}
   // 4. qari last: listen and build, then read along
@@ -2016,7 +2019,8 @@ function drillQ(D){const[a,m,kd]=D.k,sp=a.includes(' '),far=D.far||dPool(kd),nea
     G.arPic=()=>{const o=pics();return o&&{q:'Tap the right picture',show:a,...qr,speak:sk,ans:pic,optPic:1,opts:o}};
     if(hear)G.hearPic=()=>{const o=pics();return o&&{q:'Listen and tap the right picture',listen:a,cant:a,ans:pic,optPic:1,opts:o}}}
   D.used=D.used||[];const last=(R&&R.dt)||[];let ts=shuf(Object.keys(G));
-  const cost=t=>(D.used.includes(t)?4:0)+(last[0]===t?6:last[1]===t?2:0)-(/pic/i.test(t)&&!D.used.some(u=>/pic/i.test(u))?1:0);ts.sort((x,y)=>cost(x)-cost(y));
+  const want=Math.max(1,Math.min(3,(D.lv||2)+(R&&R.off>=2?-1:R&&R.run>=5?1:0)));if(R&&R.noHear)for(const t of Object.keys(G))if(/^hear/.test(t)&&Object.keys(G).length>1)delete G[t];ts=shuf(Object.keys(G));
+  const cost=t=>Math.abs((DLV[t]||2)-want)*2.5+(D.used.includes(t)?4:0)+(last[0]===t?6:last[1]===t?2:0)-(/pic/i.test(t)&&!D.used.some(u=>/pic/i.test(u))?1:0);ts.sort((x,y)=>cost(x)-cost(y));
   for(const t of ts){const x=G[t]();if(!x)continue;D.used.push(t);if(R)R.dt=[t,...last].slice(0,2);if(x.pic&&!x.q)continue;
     return Object.assign({t:'mcq'},x,{q:(D.rk?'Recap · ':'')+x.q,src:D,dty:t,rk:D.rk,tell:`${a} ${kd==='l'||kd==='h'?'is':'means'} ${m}`})}}
 // takes a lesson and puts a question straight after each new thing, a second one a bit later, and a mixed round at the end
@@ -2035,6 +2039,24 @@ function drill(ex,kind){const ks=ex.filter(x=>x.k).map(x=>x.k);if(!ks.length)ret
   let at=kind==='q'?out.findIndex(x=>x.t==='match')+1:out.findIndex(x=>x.end);if(at<=0)at=out.length;
   const f=shuf(ks).slice(0,n).map(mk);if(at>0&&out[at-1].t==='dq'&&f.length>1&&f[0].k===out[at-1].k)f.push(f.shift());out.splice(at,0,...f);
   ex.length=0;ex.push(...out)}
+// The shape of a lesson: about 15 questions, new things first with an easy check each, then it climbs. Recognise it, hear it, match it, fill it in, build it.
+// Each word comes back harder than last time, and what you got wrong waits until the very end
+const QMAX=15,isCard=x=>x.t==='intro'||x.t==='read';
+const qRank=x=>x.t==='dq'?(x.lv||2):x.t==='match'?2.2:x.t==='gap'?2.6:x.t==='arr'?x.end?9:x.ar?4:3:x.long?3.4:1.5;
+function pace(ex){const kk=x=>x.k&&x.k[0],n=new Map();
+  // how many times has this word come up already? that sets how hard its next question is
+  const set=()=>{n.clear();for(const x of ex)if(x.t==='dq'){const c=(n.get(kk(x))||0)+1;n.set(kk(x),c);x.nth=c;x.lv=x.rk?2:Math.min(3,c)}};set();
+  // too long: extra goes at the same word are dropped first, never a new word's first check
+  const val=(x,i)=>{if(isCard(x)||x.end)return 99;if(x.t==='dq')return x.rk?ex.filter(y=>y.rk).length>3?1:7:x.nth>=3?0:x.nth===2?2:99;const same=ex.filter(y=>y.t===x.t&&!!y.ar===!!x.ar&&!!y.long===!!x.long&&!y.end).length;return x.t==='mcq'&&!x.long&&!x.showHtml?1:same>(x.long?4:x.showHtml?5:x.t==='arr'&&x.ar?3:1)?3:99};
+  while(ex.filter(x=>!isCard(x)).length>QMAX){let bi=-1,bv=50;ex.forEach((x,i)=>{const v=val(x,i);if(v<bv||v===bv&&v<50&&i>bi&&Math.random()<.5){bv=v;bi=i}});if(bi<0)break;ex.splice(bi,1);set()}
+  // after the last new thing everything is put in order, easy to hard, without two of a kind in a row where that can be helped
+  let a=-1;ex.forEach((x,i)=>{if(x.t==='intro'&&!x.end||x.k&&x.t==='intro')a=i});a+=2;const e=ex.findIndex((x,i)=>i>=a&&x.end),b=e<0?ex.length:e;if(b-a<3)return;
+  // finish on something they have to remember for themselves
+  if(!ex.slice(a,b).some(x=>x.t==='arr'))ex.slice(a,b).filter(x=>x.t==='dq'&&!x.rk).slice(-2).forEach(x=>x.lv=3);
+  const tail=ex.slice(a,b).map((x,i)=>[qRank(x)+Math.random()*.5,x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);for(let i=1;i<tail.length;i++)if(kk(tail[i])&&kk(tail[i])===kk(tail[i-1])){const j=tail.findIndex((x,q)=>q>i&&kk(x)!==kk(tail[i-1]));if(j>0){const t=tail.splice(j,1)[0];tail.splice(i,0,t)}}
+  ex.splice(a,b-a,...tail);const hard=ex.slice(a).filter(x=>x.t==='arr'&&x.ar);hard.slice(-2).forEach(x=>x.hard=1)}
+// how hard each way of asking is: 1 pick the meaning, 2 listen or pick the Arabic, 3 remember it or build it
+const DLV={arEn:1,arPic:1,picAr:1,tf:1,hearPic:1,hearAr:2,enAr:2,hearEn:2,sayEn:3,hearB:3};
 // matching can be words to meanings, words to pictures, or sounds to meanings
 function matchKind(x){if(!x.mk||x.mv)return;x.mv=1;const p=[];x.mk.forEach((k,i)=>{const e=picOf(k[1],k[2]);if(e&&!p.some(q=>picClash(q[1],e)))p.push([k[0],e])});
   if(p.length>=3){x.pairs=p;x.pic=1}else if(x.mk.length>2&&Math.random()<.6&&x.mk.every(k=>canHear(k[0],k[2])))x.aud=1}
@@ -2129,7 +2151,7 @@ let R;
 function lessonPop(){if($('rv')&&!$('rv').hidden){rvClose();navPush('lesson',lessonPop);return}
   if(R&&!R.ended&&R.pos>0&&R.state!=='fin'&&!R.bq){R.bq=1;toast('Go back again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>{if(R)R.bq=0},2500);navPush('lesson',lessonPop);return}
   closeLesson(1);R=null}
-function showLesson(h){stopPlay();warmClips();warmWbw();fvLoad().catch(()=>{});if(!$('ls').classList.contains('on')){navPush('lesson',lessonPop);setTimeout(fxStart,150)}$('lPrev').hidden=true;rvClose();$('ls').style.removeProperty('--hs');$('ls').classList.add('on');$('ex').innerHTML=h;$('lBar').style.width='0%';$('lHt').textContent=st.hearts;$('lf').className='lf';$('chk').disabled=true;document.body.style.overflow='hidden'}
+function showLesson(h){stopPlay();warmClips();warmWbw();fvLoad().catch(()=>{});if(!$('ls').classList.contains('on')){navPush('lesson',lessonPop);setTimeout(fxStart,150)}$('lPrev').hidden=true;rvClose();$('ls').style.removeProperty('--hs');$('ls').classList.remove('combo');$('ls').classList.add('on');$('ex').innerHTML=h;$('lBar').style.width='0%';$('lHt').textContent=st.hearts;$('lf').className='lf';$('chk').disabled=true;document.body.style.overflow='hidden'}
 function closeLesson(fromPop){bdStop();finStop();if(!fromPop)navDrop('lesson');rvClose();$('lPrev').hidden=true;$('ls').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
 $('lX').onclick=()=>{if(R&&!R.ended&&R.pos>0&&!$('lX').dataset.c){$('lX').dataset.c=1;toast('Tap ✕ again to quit. You\'ll lose this lesson\'s progress.');setTimeout(()=>delete $('lX').dataset.c,2500);return}if(R&&R.gift){const g=GIFTS[R.gift];toast(`Gift: ${g[0]} ${g[1]} added`)}closeLesson();R=null};
 const bareW=t=>String(t).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2\u0640]/g,'').replace(/ٱ/g,'ا');
@@ -2186,10 +2208,11 @@ function run(ex,meta){
   // mix questions from past quizzes into every normal lesson: one to warm up, the rest spread through to the end
   if(['a','q','t','ph','qv','fs'].includes(meta.kind)){const ar=meta.kind==='fs'?'fs':'',have=Object.keys(st.mem||{}).filter(k=>inArea(k,ar)).length,rq=recapPick(have>=12?5:have>=5?3:2,meta.learn,ar);if(rq.length){const endAt=ex.findIndex(x=>x.end);const L=endAt<0?ex.length:endAt;
     const spots=[[],[.7],[.4,1],[0,.5,1],[0,.35,.7,1],[0,.3,.55,.8,1]][rq.length].map(f=>Math.floor(L*f));rq.map((q,j)=>[q,spots[j]]).reverse().forEach(([q,at])=>{while(ex[at-1]&&ex[at-1].k&&ex[at-1].t==='intro'&&at<ex.length)at++;ex.splice(at,0,q)})}}
+  if(['a','q','t','ph','qv','fs'].includes(meta.kind))pace(ex);
   refill();
   st.hearts=HMAX;
   {const seen=new Set();for(const x of ex){const r=x.listenAy||x.ref||(x.n&&x.a?x.n+':'+x.a:'');if(r&&/^\d+:\d+$/.test(r)&&!seen.has(r)){seen.add(r);const[s1,a1]=r.split(':').map(Number);prefetch(s1,a1)}}}
-  R={q:ex,pos:0,total:ex.length,meta,wrong:0,answered:0,t0:Date.now(),jump:meta.kind==='jump',practice:st.dev||meta.kind==='jump'||meta.kind==='rec'||meta.kind==='rev'||(meta.kind==='a'?meta.i<st.a:meta.kind==='t'?meta.i<(st.tj||0):meta.kind==='ph'?meta.i<(st.ph||0):meta.kind==='qv'?meta.i<(st.qv||0):meta.kind==='fs'?meta.i<(st.fs||0):meta.i<(st.q[meta.n]||0))};
+  R={q:ex,fix:[],run:0,off:0,pos:0,total:ex.length,meta,wrong:0,answered:0,t0:Date.now(),jump:meta.kind==='jump',practice:st.dev||meta.kind==='jump'||meta.kind==='rec'||meta.kind==='rev'||(meta.kind==='a'?meta.i<st.a:meta.kind==='t'?meta.i<(st.tj||0):meta.kind==='ph'?meta.i<(st.ph||0):meta.kind==='qv'?meta.i<(st.qv||0):meta.kind==='fs'?meta.i<(st.fs||0):meta.i<(st.q[meta.n]||0))};
   if(st.xh&&!R.practice){st.hearts=HMAX+2;st.xh=0;save();setTimeout(()=>toast('2 extra hearts added'),400)}
   showLesson('');next();
 }
@@ -2199,9 +2222,11 @@ function next(){
   $('lPrev').hidden=!(R.hist&&R.hist.length);
   $('lf').className='lf';$('lX').dataset.c='';$('chk').style.display='';
   $('lBar').style.width=(R.pos/R.total*100)+'%';
+  // everything got wrong comes back here, after the last question, until it's right
+  if(R.fix.length&&!R.q.some(y=>!isCard(y))){const n=R.fix.length;R.q.unshift({t:'intro',np:1,html:`<div style="text-align:center">${hud(120,'happy')}<h2 style="margin-top:10px">${R.fixed?'Nearly there!':'Let\'s fix your mistakes'}</h2><p class="sub">${n===1?'One question':n+' questions'} to try again. Get ${n===1?'it':'them'} right to finish.</p></div>`},...R.fix.map(y=>Object.assign(y,{again:1})));R.fix=[];R.fixed=1}
   if(!R.q.length)return finish();
-  R.cur=R.q.shift();if(R.cur.t==='dq')R.cur=drillQ(R.cur);if(R.cur.t==='match')matchKind(R.cur);if(R.cur.opts)R.cur.opts=R.cur.opts.filter((o,i,a)=>a.indexOf(o)===i);R.sel=null;R.state='ask';
-  const x=R.cur;const box=$('ex');let h='<div class="ex">';
+  R.cur=R.q.shift();if(R.cur.t==='dq'){const g=R.cur.again;R.cur=drillQ(R.cur);if(g)R.cur.again=1}if(R.cur.t==='match')matchKind(R.cur);if(R.cur.opts)R.cur.opts=R.cur.opts.filter((o,i,a)=>a.indexOf(o)===i);R.sel=null;R.state='ask';
+  const x=R.cur;const box=$('ex');let h='<div class="ex">'+(isCard(x)||x.t==='rec'?'':x.again?'<div class="qtag m">Previous mistake</div>':x.hard?'<div class="qtag h">Hard one</div>':'');
   $('chk').textContent='Check';$('chk').className='btn g';$('chk').disabled=true;
   if(x.t==='intro'){const pc=x.k?picOf(x.k[1],x.k[2]):'';h+=`<div class="intro">${pc?x.html.replace('<p class="big',`<div class="pic" aria-hidden="true">${picHtml(pc)}</div><p class="big`):x.html}${x.speak?`<div style="margin-top:12px"><button class="btn ghost" data-say="${esc(x.speak)}"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button></div>`:''}</div>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info';if(x.speak)setTimeout(()=>R&&R.cur===x&&say(x.speak),300)}
   else if(x.t==='read'){h+=`<div class="pill">Read and listen · ${esc(x.ref)}</div><p class="note">Read along, then play the qari.</p><button class="btn" data-ay="${esc(x.ref)}" data-txt="${esc(x.ws.map(w=>w[0]).join(' '))}" style="margin-bottom:10px;min-height:44px">▶ Play ayah${hasReal(...x.ref.split(':').map(Number))?' · '+esc(qari()[1]):''}</button><div class="card"><div class="ws">${x.ws.map(w=>`<button class="w" data-say="${esc(w[0])}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}</div></div><p class="tr" style="font-size:16px;color:var(--ink)">${esc(x.tr)}</p><p class="note">Saheeh International</p>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info'}
@@ -2222,8 +2247,8 @@ function next(){
     h+=`<p class="q">${esc(x.q)}</p>`;
     if(x.listenAy){h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-ay="${x.listenAy}" style="min-width:120px;min-height:70px;font-size:26px">▶</button><p class="note">${esc(qari()[1])} · ${esc(x.ref)} · tap to hear again</p></div>`;setTimeout(()=>{const[a1,a2]=x.listenAy.split(':').map(Number);playAyah(a1,a2,'')},300)}
     else if(x.listen){h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-say="${esc(x.listen)}" style="min-width:120px;min-height:70px;font-size:26px">▶</button><p class="note">Tap to hear it again. ${esc(x.ref)}</p>${x.cant?`<div><button class="cant" data-cant="${esc(x.cant)}">Can't listen now?</button></div>`:''}</div>`;setTimeout(()=>R&&R.cur===x&&say(x.listen),300)}
-    else if(x.show)h+=`<div class="prompt">${hud(70)}<div class="say"><span class="qr">${x.pre?'… ':''}${esc(x.show.join(' '))}${x.post?' …':''}</span></div></div><p class="note">Word-by-word meanings follow the Arabic order, right to left. ${esc(x.ref)}</p>`;
-    else h+=`<div class="prompt">${hud(70)}<div class="say" style="text-align:start">${esc(x.hint)}</div></div><p class="note">${esc(x.ref)}. Arabic is built right to left.</p>`;
+    else if(x.show)h+=`<div class="prompt">${hud(70)}<div class="say"><span class="qr">${x.pre?'… ':''}${x.show.map((w,i)=>`<button class="hw" data-hw="${esc(x.ans[i]||'')}" data-say="${esc(w)}">${esc(w)}</button>`).join(' ')}${x.post?' …':''}</span></div></div><p class="note">Word-by-word meanings follow the Arabic order, right to left. ${esc(x.ref)}</p>`;
+    else h+=`<div class="prompt">${hud(70)}<div class="say" style="text-align:start">${x.hw?x.hw.map(w=>`<button class="hw" data-hw="${esc(w[1])}">${esc(w[0])}</button>`).join(' · '):esc(x.hint)}</div></div><p class="note">${x.hw?'Stuck? Tap a dotted word. ':''}${esc(x.ref)}. Arabic is built right to left.</p>`;
     R.picked=[];
     h+=`<div class="ans ${x.ar?'rtl':''}" id="ans"></div><div class="bank ${x.ar?'rtl':''}" id="bank">${x.tiles.map((t,i)=>`<button class="tile ${x.ar?'qr':''}" data-ti="${i}">${esc(t)}</button>`).join('')}</div>`;
   }
@@ -2244,9 +2269,10 @@ function next(){
 }
 $('ex').onclick=e=>{
   const ay=e.target.closest('[data-ay]');if(ay){const[an,aa]=ay.dataset.ay.split(':').map(Number);if(ay.dataset.w)playClip(an,aa,ay.dataset.w);else playAyah(an,aa,ay.dataset.txt||'');return}
+  const hw=e.target.closest('[data-hw]');if(hw&&hw.dataset.hw){document.querySelectorAll('#ex .hwb').forEach(b=>b.remove());const b=document.createElement('span');b.className='hwb'+(hasAr(hw.dataset.hw)?' qr':'');b.textContent=hw.dataset.hw;hw.appendChild(b);const r0=b.getBoundingClientRect(),d=r0.left<8?8-r0.left:r0.right>innerWidth-8?innerWidth-8-r0.right:0;if(d)b.style.marginLeft=d*2+'px';setTimeout(()=>b.remove(),2600)}
   const sy=e.target.closest('[data-say]');if(sy&&sy.dataset.say)say(sy.dataset.say);
   const en=e.target.closest('[data-en]');if(en)sayEn(en.dataset.en);
-  const cn=e.target.closest('[data-cant]');if(cn){const d=document.createElement('p');d.className=/[\u0600-\u06FF]/.test(cn.dataset.cant)?'qr cantT':'cantT';d.textContent=cn.dataset.cant;cn.replaceWith(d);return}
+  const cn=e.target.closest('[data-cant]');if(cn){const d=document.createElement('p');d.className=/[\u0600-\u06FF]/.test(cn.dataset.cant)?'qr cantT':'cantT';d.textContent=cn.dataset.cant;cn.replaceWith(d);if(R&&!R.noHear){R.noHear=1;toast('OK, no more listening questions in this lesson')}return}
   if(!R||R.state==='done')return;const x=R.cur;
   if(R.state==='rec'){
     if(e.target.closest('#recM'))return recCheck(x);
@@ -2273,21 +2299,21 @@ $('ex').onclick=e=>{
     const other=R.mpick;R.mpick=null;
     const pa=side==='a'?x.pairs[id]:x.pairs[other.id],pb=side==='b'?x.pairs[id]:x.pairs[other.id];
     if(other.id===id||(!x.pic&&nm(pa[1])===nm(pb[1]))){if(x.aud){const L0=side==='a'?ma:other.el;L0.innerHTML=x.qr?`<span class="qr">${esc(pa[0])}</span>`:esc(pa[0])}[ma,other.el].forEach(b=>{b.classList.remove('sel');b.classList.add('good')});sfx(1);setTimeout(()=>[ma,other.el].forEach(b=>b.classList.add('gone')),300);
-      if(--R.mleft===0){R.answered++;R.pos++;feedback(true)}}
-    else{[ma,other.el].forEach(b=>{b.classList.remove('sel');b.classList.add('bad')});sfx(0);R.matchMiss=1;setTimeout(()=>[ma,other.el].forEach(b=>b.classList.remove('bad')),500)}
+      if(--R.mleft===0){R.answered++;R.pos++;R.run=R.matchMiss2?0:R.run+1;R.matchMiss2=0;feedback(true)}}
+    else{[ma,other.el].forEach(b=>{b.classList.remove('sel');b.classList.add('bad')});sfx(0);R.matchMiss=R.matchMiss2=1;setTimeout(()=>[ma,other.el].forEach(b=>b.classList.remove('bad')),500)}
   }
 };
 const PRAISE=['Excellent!','Mashallah!','Nice one!','Spot on!','Brilliant!','Keep going!','Great work!'];
 function feedback(ok,ansText){
   R.state='done';const lf=$('lf');lf.className='lf '+(ok?'ok':'bad');
-  $('fbT').textContent=ok?pick(PRAISE):'Not quite';if(R.cur&&R.cur.tell)$('fbS').innerHTML=arIn(R.cur.tell);else $('fbS').textContent=(ok?'':'Correct answer: '+ansText)+(R.cur&&R.cur.full?(ok?'':' · ')+'Whole ayah: '+R.cur.full:'');
+  $('fbT').textContent=ok?R.run&&R.run%5===0?`${R.run} in a row!`:pick(PRAISE):'Not quite';$('ls').classList.toggle('combo',R.run>=5);if(ok&&R.run&&R.run%5===0)setTimeout(()=>tsfx('pop'),250);if(R.cur&&R.cur.tell)$('fbS').innerHTML=arIn(R.cur.tell);else $('fbS').textContent=(ok?'':'Correct answer: '+ansText)+(R.cur&&R.cur.full?(ok?'':' · ')+'Whole ayah: '+R.cur.full:'');
   lf.querySelector('.hud').classList.toggle('happy',ok);
   $('chk').textContent='Continue';$('chk').className='btn '+(ok?'g':'r');$('chk').disabled=false;
   $('lBar').style.width=(R.pos/R.total*100)+'%';
 }
 $('chk').onclick=()=>{bdStop();
   if(!R)return;const x=R.cur;
-  if(R.state==='info'){tsfx('swish');R.pos++;return next()}
+  if(R.state==='info'){tsfx('swish');if(!x.np)R.pos++;return next()}
   if(R.state==='ended'){closeLesson();R=null;return}
   if(R.state==='fin')finStop();
   if(R.state==='fin'&&R.certNew&&!R.streakNew){const c=R.certNew;R.certNew=null;stopPlay();$('ex').innerHTML=certHtml(c);bindCert(c,$('ex'));fx([['cork'],['applause',.15,2],['cheer',.2]]);confetti();return}
@@ -2299,9 +2325,9 @@ $('chk').onclick=()=>{bdStop();
   let ok,ans;
   if(x.t==='arr'){const got=R.picked.map(i=>x.tiles[i]);ok=got.length===x.ans.length&&got.every((g,i)=>g===x.ans[i]);ans=x.ans.join(x.ar?' ':' · ')}
   else{ok=R.sel===x.ans;ans=x.ans;document.querySelectorAll('.opt').forEach(b=>{const v=x.opts[+b.dataset.o];if(v===x.ans)b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('bad')})}
-  R.answered++;sfx(ok);bdGrow(ok);if(x.rk){memMark(x.rk,ok);R.rkn=R.rkn||new Set();R.rkn.add(x.rk);if(!ok){R.miss=R.miss||new Map();R.miss.set(x.rk,x.tell||'')}}
+  R.answered++;R.run=ok?R.run+1:0;R.off=ok?0:R.off+1;sfx(ok);bdGrow(ok);if(x.rk){memMark(x.rk,ok);R.rkn=R.rkn||new Set();R.rkn.add(x.rk);if(!ok){R.miss=R.miss||new Map();R.miss.set(x.rk,x.tell||'')}}
   if(ok){R.pos++;if(x.t==='arr'&&x.ar&&!x.listenAy)say(x.say||x.ans.join(' '),x.ref)}
-  else{R.wrong++;if(R.jump){R.pos++;if(R.wrong>Math.floor(R.total*.25))R.q=[]}else{const j=x.end?-1:R.q.findIndex(y=>y.end);const y=x.src||x;if(j<0)R.q.push(y);else R.q.splice(j,0,y)}if(!R.practice){setTimeout(()=>tsfx('thud'),450);st.hearts--;if(st.hearts<5&&st.hearts===4)st.heartT=Date.now();$('lHt').textContent=st.hearts;bar()}}
+  else{R.wrong++;if(R.jump){R.pos++;if(R.wrong>Math.floor(R.total*.25))R.q=[]}else{const y=x.src||x;y.lv=Math.max(1,(y.lv||2)-1);R.fix.push(y)}if(!R.practice){setTimeout(()=>tsfx('thud'),450);st.hearts--;if(st.hearts<5&&st.hearts===4)st.heartT=Date.now();$('lHt').textContent=st.hearts;bar()}}
   feedback(ok,ans);
 };
 function outOfHearts(){bdStop();
@@ -2361,7 +2387,7 @@ function finish(){
   R.state='fin';
 }
 
-if(/selftest/.test(location.search)){window.__fs=folSum;window.__iq={t3Say,get MST(){return MST_X},get TL(){return TL},surah,tlLoad,get FOL(){return FOL},streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
+if(/selftest/.test(location.search)){window.__fs=folSum;window.__iq={t3Say,startArabic,startQV,startFS,startPhrase,startTajweed,startQuran,startRecap,get MST(){return MST_X},get TL(){return TL},surah,tlLoad,get FOL(){return FOL},streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
 
 // things ease into place as you scroll to them. They only move, never fade out, and what's already on screen is left alone
 {const what='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .kp>div,.tab.on .shopi';let io=null,seen=new WeakSet(),shown=new WeakMap(),lastY=scrollY,dir=1,W=innerWidth,wt;const calm=matchMedia('(prefers-reduced-motion:reduce)');
