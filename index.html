@@ -415,6 +415,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 .recBig{text-align:center;border:1.5px solid #4b6f8d;border-radius:20px;padding:20px 16px;margin:12px 0 18px;background:#14293c}.recBig h2{margin:12px 0 4px;font-size:21px}.recBig p{margin:0;color:#a9bccb;font-size:15px}.recMic.on~.hd{min-height:2.1em}.recBig .hd span{display:inline-block;margin:0 .14em}.recBig .hd span.wr{animation:mwIn .32s linear backwards}.recBig .hd{font-family:IqraQuran,serif;font-size:30px;line-height:2;direction:rtl;color:#fff;margin-top:8px;min-height:0}
 .recMic{width:92px;height:92px;border-radius:50%;background:var(--lap2);border:2px solid #ffffff59;font-size:40px;display:inline-grid;place-items:center;position:relative}.recMic.on{background:var(--coral)}.recMic.on::after,.recMic.on::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--coral);animation:recR 1.8s ease-out infinite}.recMic.on::before{animation-delay:.9s}@keyframes recR{to{transform:scale(1.55);opacity:0}}
 #sheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 12px) max(4vw,16px) calc(env(safe-area-inset-bottom) + 28px)}#sheet[hidden],#qbG[hidden]{display:none}#sheet>div{max-width:620px;margin:0 auto}.shH{display:flex;align-items:center;gap:12px;margin-bottom:12px}.shH h2{margin:0;flex:1}.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.intro .srcs{justify-content:center}.srcs a{display:inline-flex;align-items:center;min-height:40px;border:1.5px solid var(--gold);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}@media(max-width:430px){nav#nav{gap:2px;padding-left:8px;padding-right:8px}#nav #navP{left:4px;right:4px}#nav button{font-size:clamp(7.6px,2.3vw,10px);border-radius:16px}#nav button .ar{font-size:17px}}
+.qbT{display:flex;align-items:center;gap:6px;min-height:44px;margin:-4px auto -4px 4px;padding:2px 13px;border:1.5px solid var(--gold);border-radius:99px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.qbT span{font-size:19px;line-height:1}.qbT b{font-weight:600}.qbT:active{opacity:.7}@media(max-width:359px){.qbT b{display:none}}
 .duG{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duB{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;min-height:112px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s}.duB:active{transform:scale(.96)}.duB .ic{font-size:30px;line-height:1.2;margin-bottom:auto}.duB b{font-size:16px;line-height:1.25;margin-top:8px}.duB small{color:var(--mute);font-size:13px}.duD{margin-bottom:12px}.duD summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;min-height:44px}.duD summary::-webkit-details-marker{display:none}.duD summary>span{flex:1}.duD summary b{display:block;font-size:18px;line-height:1.3}.duD summary small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.duD summary em{font-style:normal;font-weight:800;color:var(--ok);font-size:20px}.duD summary i{font-style:normal;font-size:22px;color:var(--mute);transition:rotate .2s}.duD[open] summary i{rotate:180deg}.duF{font-size:30px;line-height:2.1;text-align:center;margin:12px 0 4px}.duE{text-align:center;font-size:17px;line-height:1.5;margin:0}.duD .slR{border-inline:0}
 .slR{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:12px;align-items:center;width:100%;background:none;color:var(--ink);text-align:start;border-inline:0;border-bottom:0;font:inherit}.slR .qr{flex:1;text-align:right;font-size:25px;line-height:1.9}.slR small{flex:1;font-size:15px}.slR small i{display:block;color:var(--mute);font-size:13px;margin-top:2px}.slR:first-child{border-top:0}.hid{filter:blur(9px);user-select:none}
 .qbW{position:relative;width:min(80vw,330px);aspect-ratio:1;margin:26px auto 10px}.qbW svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#qbD{will-change:transform}.qbW .rim{fill:var(--panel);stroke:var(--line);stroke-width:3;transition:stroke .3s}.qbW.on .rim{stroke:var(--ok);stroke-width:6}.qbW .hand{fill:var(--gold);transition:fill .3s}.qbW.on .hand{fill:var(--ok)}#qbT{text-align:center;font-size:24px;font-weight:700;margin:12px 0 2px;min-height:34px}#qbT.on{color:var(--ok)}.qbN{text-align:center}
@@ -554,6 +555,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 
 <div class="top">
   <span class="ar" id="logo" style="font-size:26px;color:var(--lap2)">إقرأ</span>
+  <button class="qbT" data-qibla aria-label="Qibla: point me to the Kaaba"><span aria-hidden="true">🕋</span><b>Qibla</b></button>
   <div class="st"><span title="Day streak"><svg><use href="#ifire"/></svg><b id="tSt">0</b></span><span title="Gems: open the shop" id="gemB" role="button" tabindex="0" style="cursor:pointer"><svg><use href="#igem"/></svg><b id="tGm">0</b></span><span title="Hearts" id="heartB" role="button" tabindex="0" style="cursor:pointer"><svg><use href="#iheart"/></svg><b id="tHt">5</b></span></div>
 </div>
 
@@ -1302,6 +1304,7 @@ function renderMe(){
   ${frHtml()}
   <h3>Reciting</h3>${erCard()}
   <h3>Achievements</h3><div class="badges">${B.map(b=>`<div class="badge ${b[2]?'got':''}"><b>${b[2]?'★ ':''}${b[0]}</b><span class="note">${b[1]}</span></div>`).join('')}</div>
+  <h3>Qibla</h3>${QBTN}
   ${ntHtml()}
   <h3>Hearts and gems</h3><p class="sub">You can hold up to 23 hearts. Each quiz question uses 1. Get 10 right in a row and a random 1 to 3 come back. You also get 1 back every hour, and 1 to 3 when you finish a quiz. Revising old words is free. With none left, new questions wait, but your place is saved. You can also fill up with gems in the shop. Reading, listening and reciting never use hearts. You earn gems from lessons and chests, and spend them on power-ups in the shop. You also get a free power-up as a gift every few lessons.</p>
   <h3>Starting level</h3>${levelPicker(0)}
@@ -1564,24 +1567,26 @@ async function startTajweed(i){
 
 // ---------- DUAS: topics, the duas in each, and quizzes for every one. The wording, meanings and sources are in data/duas.json, checked against sunnah.com and the Quran ----------
 let duT=null;const DUC='#0e6f86',duBy=id=>DUA.L.findIndex(d=>d.id===id),slPill=k=>{const x=DUA.S[k];return`<a href="${x[2]}" target="_blank" rel="noopener">${esc(x[0])}${x[1]==='Quran'?'':' · '+esc(x[1])}</a>`},slSrc=ks=>`<div class="srcs">${ks.map(slPill).join('')}</div>`;
-// the lines of a dua: [arabic, meaning, how to say it, words, ayah]. Quran duas are cut straight from the Quran text
-async function duP(d){if(d.P)return d.P;if(d.p)return d.P=d.p;const o=[];for(const[s,a,f,t,en,m]of d.q){const W=(await surah(s)).ayat[a-1][0].slice(f,t+1);o.push([W.map(w=>w[0]).join(' '),en,'',W.map((w,j)=>[w[0],m[j]]),s+':'+a])}return d.P=o}
+// the lines of a dua: [arabic, meaning, how to say it, words, ayah]. They all come in one small file, so the page never waits for the Quran files
+function duSet(D){if(D&&D.L)D.L.forEach(d=>d.P=d.p||d.qp);return D}
+const duP=async d=>d.P;
 let DUM=null;const duMute=t=>{if(!DUA)return false;if(!DUM){DUM=new Set();for(const d of DUA.L)for(const p of d.p||[]){DUM.add(p[0]);p[3].forEach(w=>DUM.add(w[0]))}}return DUM.has(t)&&!(typeof fsOn==='function'&&fsOn())};
 const duWords=()=>{const o=[],n=new Set();for(const d of DUA.L)for(const p of d.P||d.p||[])for(const w of p[3])if(!n.has(w[0])&&!DUA.K.includes(w[0])){n.add(w[0]);o.push(w)}return o};
 const slLines=(P,hide)=>P.map(x=>`<button class="slR" ${hide?'data-rv':''}><small>${esc(x[1])}${x[2]&&!hide?`<i>${esc(x[2])}</i>`:''}</small><span class="qr ${hide?'hid':''}">${esc(x[0])}</span></button>`).join('');
 const duHear=d=>d.q?[...new Set(d.q.map(q=>q[0]+':'+q[1]))].map(r=>`<button class="btn ghost" data-ay="${r}" data-txt="" style="margin-top:10px">▶ Hear the qari read ${r}</button>`).join(' '):'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(b){const h=b.querySelector('.hid');if(h)h.classList.remove('hid')}},true);
-async function renderDua(keep){const el=$('dua');if(!DUA){el.innerHTML='<div class="load">Couldn\'t load the duas. Check your internet.</div>';return}
-  try{await Promise.all(DUA.L.map(duP))}catch(e){}
+const QBTN='<button class="recCard" data-qibla><span class="mc">🕋</span><span><b>Qibla</b><small>Point me to the Kaaba</small></span></button>';
+let duG=0;async function duLoad(){if(DUA||duG)return;duG=1;try{DUA=duSet(await getJ('data/duas.json'))}catch(e){}duG=0;if($('tDua').classList.contains('on'))renderDua(1,1)}
+async function renderDua(keep,tried){const el=$('dua');if(!DUA){setH(el,`<h2 style="margin-bottom:10px">Duas</h2>${tried?'<div class="card"><b>The duas couldn\'t load</b><div class="note">Check your internet, then try again.</div><button class="btn" data-dtry style="margin-top:12px">Try again</button></div>':'<div class="load">Loading the duas…</div>'}`);if(!tried)duLoad();return}
   if(!keep)duT=null;const got=st.du||{},n=DUA.L.filter(d=>got[d.id]).length;let h='';
   if(duT===null){h=`<h2 style="margin-bottom:2px">Duas</h2><p class="sub">Pick a topic to find a dua for it.</p><div class="duG">${DUA.T.map((t,i)=>{const k=t[2].filter(x=>got[x]).length;return`<button class="duB" data-dt="${i}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${esc(t[1])}</b><small>${k?`${k} of ${t[2].length} learnt`:t[2].length===1?'1 dua':t[2].length+' duas'}</small></button>`}).join('')}</div>
-    <button class="recCard" data-dmix style="margin-top:14px"><span class="mc">🧠</span><span><b>Quiz me on duas</b><small>${n>3?'10 questions on the duas you\'ve learnt':'10 questions from all '+DUA.L.length+' duas'}</small></span></button><button class="recCard" data-qibla><span class="mc">🕋</span><span><b>Qibla</b><small>Point me to the Kaaba</small></span></button>
+    <button class="recCard" data-dmix style="margin-top:14px"><span class="mc">🧠</span><span><b>Quiz me on duas</b><small>${n>3?'10 questions on the duas you\'ve learnt':'10 questions from all '+DUA.L.length+' duas'}</small></span></button>
     <p class="note">Every hadith here is graded sahih or hasan, and each dua shows its source and grade. Scholars sometimes grade the same hadith differently. The English is our own simple wording.</p>`}
   else{const t=DUA.T[duT];h=`<button class="btn ghost" data-dback style="min-height:44px;padding:6px 16px">‹ All topics</button><h2 style="margin:14px 0 2px">${t[0]} ${esc(t[1])}</h2><p class="sub">Tap a dua to open it.</p>${t[2].map(id=>{const i=duBy(id),d=DUA.L[i];return`<details class="card duD" ${t[2].length===1?'open':''}><summary><span><b>${esc(d.t)}</b><small>${esc(d.w)}</small></span>${got[id]?'<em aria-label="Learnt">✓</em>':''}<i aria-hidden="true">⌄</i></summary><p class="qr duF">${esc((d.P||[]).map(p=>p[0]).join(' '))}</p><p class="duE">${esc(d.e)}</p>${duHear(d)}<h3 style="margin:16px 0 0;font-size:16px">Line by line</h3>${slLines(d.P||[])}${slSrc(d.src)}<button class="btn full" data-du="${i}" style="margin-top:14px;background:${DUC}">${got[id]?'Practise this dua':ptOf('du'+id,i)?ptBtn('du'+id,i):'Learn it with quizzes'}</button></details>`}).join('')}`}
   setH(el,h)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-qibla]'))return qbOpen();const q=s=>e.target.closest('#dua '+s);let b;
   if(b=q('[data-dt]')){const y=scrollY;duT=+b.dataset.dt;navPush('dua',()=>{duT=null;renderDua(1).then(()=>scrollTo(0,y))});renderDua(1).then(()=>scrollTo(0,0));return}
-  if(q('[data-dback]')){history.back();return}if(q('[data-dmix]'))return duMix();if(b=q('[data-du]'))return startDU(+b.dataset.du)});
+  if(q('[data-dtry]')){renderDua(1);return}if(q('[data-dback]')){history.back();return}if(q('[data-dmix]'))return duMix();if(b=q('[data-du]'))return startDU(+b.dataset.du)});
 const duTile=(P,o)=>({fp:1,t:'arr',q:'Put it in the order you say it',ref:'',ans:P.map(x=>x[0]),tiles:shuf(P.map(x=>x[0])),ar:1,...o});
 async function startDU(i){const d=DUA.L[i];if(!d)return;showLesson('<div class="load">Getting your lesson ready…</div>');
   let P;try{P=await duP(d);await Promise.all(DUA.L.map(duP))}catch(e){if(!P){closeLesson();return toast('Couldn\'t load this dua. Check your internet.')}}
@@ -1605,7 +1610,7 @@ async function startDU(i){const d=DUA.L[i];if(!d)return;showLesson('<div class="
   ex.push(...F);run(ex,{kind:'du',i,n:d.id,learn})}
 // which dua is it, and when do you say it. Duas that share the same opening line are never offered against each other
 const duAlt=d=>shuf(DUA.L.filter(x=>x!==d&&x.P&&x.P[0][0]!==d.P[0][0]&&x.w!==d.w)),duShow=d=>d.P.slice(0,d.P[0][0].split(' ').length>3?1:2).map(p=>p[0]).join(' ');
-const duAsk=d=>{const s=duShow(d),A=duAlt(d).filter(x=>duShow(x)!==s),clash=DUA.L.some(x=>x!==d&&x.P&&x.P.map(p=>p[0]).join(' ').startsWith(s)),show=clash?d.P.map(p=>p[0]).join(' '):s;return[
+const duAsk=d=>{const s=duShow(d),A=duAlt(d).filter((x,j,L)=>duShow(x)!==s&&L.findIndex(y=>duShow(y)===duShow(x))===j),clash=DUA.L.some(x=>x!==d&&x.P&&x.P.map(p=>p[0]).join(' ').startsWith(s)),show=clash?d.P.map(p=>p[0]).join(' '):s;return[
   {t:'mcq',q:'Which dua is this?',show,showQr:1,ans:d.t,opts:shuf([d.t,...A.slice(0,2).map(x=>x.t)]),long:1},
   {t:'mcq',q:`${d.t}: which dua is it?`,mute:1,ans:show,optQr:1,opts:shuf([show,...A.slice(2,4).map(duShow)]),long:1}]};
 async function duMix(){showLesson('<div class="load">Getting your quiz ready…</div>');try{await Promise.all(DUA.L.map(duP))}catch(e){closeLesson();return toast('Couldn\'t load the duas. Check your internet.')}
@@ -2305,7 +2310,7 @@ function remAsk(){const now=Date.now();if(st.remT||st.lessons<2||(st.remA||0)>=2
   $('rmY').onclick=()=>{const t=$('rmT').value||h;hidePop();addReminder(t)};$('rmN').onclick=hidePop;return true}
 
 // ---------- WELCOME BACK: once a day when Iqra is opened, after the hadith. What's new comes first if something was added, and an evening nudge if the streak is about to run out ----------
-const NEWS={v:133,L:[['🤲','A Duas section','Pick a topic, like sleep, travel or worry, and learn its duas with quizzes. Each one shows its source.'],['🕋','Qibla pointer','It\'s in the new Duas tab. Turn until the arrow goes green.'],['✨','Fresh look for "On fire!"','New bursts of light in the quizzes.']]};
+const NEWS={v:133,L:[['🤲','A Duas section','Pick a topic, like sleep, travel or worry, and learn its duas with quizzes. Each one shows its source.'],['🕋','Qibla pointer','Tap the Kaaba at the top of any page. Turn until the arrow goes green.'],['✨','Fresh look for "On fire!"','New bursts of light in the quizzes.']]};
 const dayGap=()=>{if(!st.last)return 0;const[a,b]=[st.last,today()].map(d=>{const[y,m,q]=d.split('-').map(Number);return new Date(y,m-1,q,12)});return Math.round((b-a)/864e5)};
 function newsPop(auto){st.nwV=NEWS.v;save();showPop(`<div class="card wb"><div class="wbH">${hud(74,'happy')}<h2>New in Iqra</h2></div><ul class="wbL">${NEWS.L.map(x=>`<li><span aria-hidden="true">${x[0]}</span><div><b>${x[1]}</b><small>${x[2]}</small></div></li>`).join('')}</ul><button class="btn g full" id="wbN">Nice one</button></div>`);$('wbN').onclick=()=>{hidePop();if(auto)setTimeout(welcome,300)}}
 function welcome(){if(!freeNow()||st.gd!==1)return;if(!st.lessons){st.nwV=NEWS.v;return}
@@ -2378,7 +2383,7 @@ const TOUR=[
  ['tLearn','#path .node.cur','Your lessons','Tap the glowing one to start. Finish it and the next one opens.'],
  ['tFusha','nav [data-t=tFusha]','Learn Arabic','Arabic for talking to people and reading books. It opens once you know the letters and vowel marks.'],
  ['tFusha','#spB','Speaking practice','Say words you\'ve learnt and Iqra listens to check you said the right one.'],
- ['tDua','nav [data-t=tDua]','Duas','Pick a topic, like sleep, travel or worry, then read and learn its duas. The qibla pointer is here too.'],
+ ['tDua','nav [data-t=tDua]','Duas','Pick a topic, like sleep, travel or worry, then read and learn its duas.'],
  ['tQuran','nav [data-t=tQuran]','Surahs','All 114 surahs. Pick one to learn it in short lessons or read it word by word.'],
  ['tQuran','#recC','Recite','Recite any ayah and Iqra finds the surah, follows along and shows your mistakes.'],
  ['tQuran','#qv [data-ers]','My mistakes','Words you got wrong when reciting are kept here so you can practise them.'],
@@ -2997,7 +3002,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // ---------- BOOT ----------
 (async()=>{
   bar();
-  try{[SUR,VOC,PH,QV]=await Promise.all([getJ('data/surahs.json'),getJ('data/words.json'),getJ('data/phrases.json').catch(()=>[]),getJ('data/qv.json').catch(()=>[]),getJ('data/fusha.json').catch(()=>[]),getJ('data/duas.json').catch(()=>null)]).then(r=>{FS=r[4];DUA=r[5];return r.slice(0,4)})}
+  try{[SUR,VOC,PH,QV]=await Promise.all([getJ('data/surahs.json'),getJ('data/words.json'),getJ('data/phrases.json').catch(()=>[]),getJ('data/qv.json').catch(()=>[]),getJ('data/fusha.json').catch(()=>[]),getJ('data/duas.json').catch(()=>null)]).then(r=>{FS=r[4];DUA=duSet(r[5]);return r.slice(0,4)})}
   catch(e){$('path').innerHTML='<p class="sub">Couldn\'t load the lessons. Check your connection and reload.</p>';return}
   buildLessons();renderPath();
   surah(1).catch(()=>{});
@@ -3008,7 +3013,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v134'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v135'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
