@@ -233,7 +233,7 @@ html.topnav .mwrap{top:var(--navh,58px);padding-bottom:env(safe-area-inset-botto
 .shead::before{left:-9px}.shead::after{right:-9px}
 .mbis{font-family:IqraQuran,serif;text-align:center;margin:6px 0 4px;line-height:2;direction:rtl}
 .mtext{font-family:IqraQuran,serif;direction:rtl;text-align:center;line-height:2;word-spacing:.1em}
-.mtext .ayah{border:0;border-radius:8px;padding:0;cursor:pointer}
+.mdg{white-space:nowrap;word-spacing:0;font-family:Arial,Helvetica,sans-serif;font-size:1em}.mdg.flow{white-space:normal;line-height:2.05!important}.mdg.flow br{display:none}.mdg.flow .mw,.mdg.flow .msy{margin-left:.36em!important}.mdg .mw,.mdg .msy,.mdg .mnb{display:inline-block;vertical-align:baseline;height:1em;line-height:0;position:relative;box-sizing:content-box}.mdg svg{display:block;width:100%;height:1em;overflow:visible;fill:currentColor;pointer-events:none}.mdg svg path{fill:currentColor}.mdg .mw::before{content:"";position:absolute;inset:-.35em 0 -.3em}.mtext.mdg .ayah{padding:calc((var(--l) - 1.14)*.5em) 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}.mtext.mdg.flow{--l:2.05!important}.mtext.mdg.tr .ayah{padding:10px 4px}.mtext.mdg .mw,.mtext.mdg .msy{color:#f4f4f6}.mdg .mnb .mn,.mdg .mnb .mn.d3{font-family:IqraAr,serif;font-size:.62em;width:1.72em;height:1.72em;border-width:1.5px;box-shadow:none}.mdg .mnb .mn.d3{font-size:.5em;width:2.13em;height:2.13em}#mSheet .shead{padding:.3em 1em .1em;line-height:1.55}.mdg .mnb{text-align:center}.mdg .mnb .mn{position:absolute;left:50%;top:50%;transform:translate(-50%,-42%);margin:0;vertical-align:0}.msheet .mbis.mdg{direction:rtl;text-align:center;line-height:1.9}.mdg .mw.on,.mdg .mw.xb,.mdg .mw.xm{background:none!important;box-shadow:none!important}.mdg .mw.on::before{background:#f2b63244;box-shadow:0 0 0 2px #f2b632;border-radius:6px}#mv .mdg .mw.xb::before{background:#ff5a3c55;box-shadow:0 2px 0 #ff5a3c;border-radius:6px}#mv .mdg .mw.xm::before{background:#ffb02e4d;box-shadow:0 2px 0 #ffb02e;border-radius:6px}.mtext .ayah{border:0;border-radius:8px;padding:0;cursor:pointer}
 .mtext .ayah.sel,.mtext .ayah.playing{background:#ffffff26}
 .mtext.tr .ayah{display:block;padding:10px 4px;border-bottom:1px solid #1c364d!important}
 .mtr{display:block;font:500 15px/1.5 Readex Pro,sans-serif;direction:ltr;text-align:left;color:#c7c7cc;margin-top:4px}
@@ -1708,23 +1708,45 @@ function mAyat(P){const o=[];for(let s=1;s<=114;s++){const L=META[s][0];if(L[L.l
 const mBis=()=>{const b='بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';return st.mtj?tjColour(b.split(' ')):b};
 // biggest text that still shows the whole page, top to bottom; zoom multiplies it and the page then scrolls inside its frame
 const FIT={};
-function mFit(){const A=$('mPg'),S=$('mSheet');if(!A||!S||!A.clientHeight)return;const pad=12,H=A.clientHeight-pad,set=f=>S.style.setProperty('--f',f+'px');
-  const fk=[mP,A.clientWidth,A.clientHeight,st.mtj?1:0,document.fonts&&document.fonts.status].join();if(st.mtr)mBase=24;else if(FIT[fk])mBase=FIT[fk];else{let lo=8,hi=40;S.style.minHeight='0';for(let i=0;i<9;i++){const m=(lo+hi)/2;set(m);if(S.offsetHeight<=H&&S.scrollWidth<=S.clientWidth+1)lo=m;else hi=m}FIT[fk]=mBase=Math.floor(lo*10)/10;S.style.minHeight=''}
-  set(mBase*(st.mz||1))}
+function mFlow(){const f=(st.mz||1)>1||!!st.mtr;document.querySelectorAll('#mSheet .mdg').forEach(e=>e.classList.toggle('flow',f))}
+function mFit(){const A=$('mPg'),S=$('mSheet');if(!A||!S||!A.clientHeight)return;const pad=12,H=A.clientHeight-pad,set=f=>S.style.setProperty('--f',f+'px'),MP=S.querySelector('.mtext.mdg');if(MP)S.querySelectorAll('.mdg').forEach(e=>e.classList.remove('flow'));
+  const fk=[mP,A.clientWidth,A.clientHeight,MP?2:st.mtj?1:0,document.fonts&&document.fonts.status].join();if(st.mtr)mBase=24;else if(FIT[fk])mBase=FIT[fk];else{let lo=8,hi=MP?Math.min(40,(S.clientWidth-14)/17.45):40;S.style.minHeight='0';for(let i=0;i<9;i++){const m=(lo+hi)/2;set(m);if(S.offsetHeight<=H&&S.scrollWidth<=S.clientWidth+1)lo=m;else hi=m}FIT[fk]=mBase=Math.floor(lo*10)/10;S.style.minHeight=''}
+  set(mBase*(st.mz||1));mFlow()}
 function mSel(m){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));const el=mEl(m.s,m.a);if(el){el.classList.add('sel');if((st.mz||1)>1||st.mtr)el.scrollIntoView({block:'center'})}}
 function mTitle(){const M=st.mp,t=$('mPick');if(t)t.innerHTML=mHead(M.s,M.a);const n=$('mNo');if(n)n.textContent=mPageOf(M);const b=$('mBm');if(b)b.classList.toggle('on',bmHas(M));mCurA=[M.s,M.a]}
-function mDraw(P,dir){const L=mAyat(P);let h='',open=0;
+// ---------- THE MADINAH PAGE: 15 lines, the same words on every line as the printed mushaf. ----------
+// Every letter, harakah and sign was placed beforehand (DigitalKhatt Madinah font, SIL Open Font License; see data/m1/OFL.txt), so all phones draw the same page
+let MG=null;const MC={};
+function mData(P){const k=Math.floor((P-1)/20);return Promise.all([MG||getJ('data/m1/shapes.json').then(g=>MG=g),MC[k]||getJ('data/m1/'+k+'.json').then(d=>MC[k]=d)])}
+const TJK={h:1,q:1,g:1,m:1,a:1,s:1};
+function mWord(w,x,gap,at,cls){const a=w[1],c=w[2],on=st.mtj;let d='';for(let i=0,n=0;i<a.length;i+=3,n++){const g=MG.g[a[i]];if(!g)continue;const k=on&&c&&TJK[c[n]]?` class="tj-${c[n]}"`:'';d+=`<path${k} transform="translate(${a[i+1]} ${a[i+2]})" d="${g}"/>`}
+  return `<span class="${cls}" ${at} style="width:${(w[0]*x/1000).toFixed(3)}em;margin-left:${(gap*x/1000).toFixed(3)}em"><svg viewBox="0 -1000 ${w[0]} 1000" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)">${d}</g></svg></span>`}
+const mBisP=()=>`<p class="mbis mdg">${MG.b.map((w,i)=>mWord(w,1,i<3?300:0,`data-w="${i}" data-say="${['بِسۡمِ','ٱللَّهِ','ٱلرَّحۡمَٰنِ','ٱلرَّحِيمِ'][i]}"`,'mw')).join('')}</p>`;
+function mPage(P){const pg=MC[Math.floor((P-1)/20)][(P-1)%20];let[s,a]=pg[1],i=0,open=0,ay=0,h='',seen=0;
+  const box=()=>{if(!open){h+=`<div class="mtext mdg ${st.mtr?'tr':''}" style="line-height:${pg[0]};--l:${pg[0]}">`;open=1}},shut=()=>{if(ay){h+='</span>';ay=0}if(open){h+='</div>';open=0}},start=()=>{if(!ay){h+=`<span class="ayah${bmHas({s,a})?' bm':''}" data-su="${s}" data-i="${a-1}">`;ay=1;i=0}};
+  pg[2].forEach((l,n)=>{if(l===1){shut();if(seen){s++;a=1}h+=`<div class="shead"><span>سُورَةُ ${esc(SUR[s-1][1])}</span></div>`;return}
+    if(l===2){shut();h+=mBisP();seen=1;return}
+    seen=1;box();const[x,gap,W]=l;W.forEach((w,j)=>{const last=j===W.length-1,m=last?0:gap;start();
+      if(w===0){h+=`<span class="mnb" style="width:${(1.5*x).toFixed(3)}em;margin-left:${(m*x/1000).toFixed(3)}em">${MK(a)}</span>${st.mtr?`<span class="mtr">${a}. ${esc(cache[s].ayat[a-1][1])}</span>`:''}</span>`;ay=0;a++}
+      else h+=mWord(w,x,m,w[3]?'':`data-w="${i++}"`,w[3]?'msy':'mw')});
+    if(n<pg[2].length-1&&typeof pg[2][n+1]!=='number')h+='<br>'});shut();return h}
+function mDraw(P,dir){let h='';
+  if(MG&&MC[Math.floor((P-1)/20)])try{h=mPage(P)}catch(e){h=''}
+  if(!h)h=mOld(P);
+  $('mPg').innerHTML=`<div class="msheet ${dir>0?'nx':dir<0?'pv':''}" id="mSheet">${h}</div>`;$('mPg').scrollTop=0;mP=P;mFit();
+  for(const q of[P+1,P-1])if(q>0&&q<605){if(MG)mData(q).catch(()=>{});new Set(mAyat(q).map(x=>x[0])).forEach(s=>{if(!cache[s])surah(s).catch(()=>{})})}}
+function mOld(P){const L=mAyat(P);let h='',open=0;
   for(const[s,a]of L){if(a===1){if(open)h+='</div>';open=0;h+=`<div class="shead"><span>سُورَةُ ${esc(SUR[s-1][1])}</span></div>${s!==1&&s!==9?`<p class="mbis">${mBis()}</p>`:''}`}
     if(!open){h+=`<div class="mtext ${st.mtr?'tr':''}">`;open=1}h+=ayHtml(s,a-1,cache[s].ayat[a-1])}
-  $('mPg').innerHTML=`<div class="msheet ${dir>0?'nx':dir<0?'pv':''}" id="mSheet">${h}${open?'</div>':''}</div>`;$('mPg').scrollTop=0;mP=P;mFit();
-  for(const q of[P+1,P-1])if(q>0&&q<605)new Set(mAyat(q).map(x=>x[0])).forEach(s=>{if(!cache[s])surah(s).catch(()=>{})})}
+  return h+(open?'</div>':'')}
 // show the page holding ayah m. Runs straight away when the text is already loaded, so playback can highlight on the new page
 async function mShow(m,sel,dir){const k=++mTok;const need=mAyat(mPageOf(m)).map(x=>x[0]).filter((s,i,o)=>!cache[s]&&o.indexOf(s)===i);
+  {const P=mPageOf(m);if(!MG||!MC[Math.floor((P-1)/20)])try{await Promise.race([mData(P),new Promise((_,no)=>setTimeout(no,9000))])}catch(e){}if(k!==mTok||!$('mPg'))return}
   if(need.length){try{await Promise.all(need.map(surah))}catch(e){return toast("Couldn't load this page. Check your connection.")}if(k!==mTok||!$('mPg'))return}
   st.mp={s:m.s,a:m.a};save();mDraw(mPageOf(m),dir);folPaint();if(sel)mSel(m);mTitle();prefetchSoon(m.s,m.a)}
 function mEnsure(s,a){if(!META||!$('mPg'))return;const P=META[s][0][a-1];if(P!==mP)mShow({s,a},0,P-mP);else{st.mp={s,a};mTitle()}}
 function mTurn(d){const P=mP+d;if(!mP)return;if(P<1||P>604)return toast(P<1?'This is the first page':'This is the last page');const[s,a]=mAyat(P)[0];stopPlay();mShow({s,a},0,d)}
-function mZoom(z,say1){st.mz=Math.round(Math.max(1,Math.min(3,z))*100)/100;save();const A=$('mPg'),r=A&&A.scrollHeight>A.clientHeight?A.scrollTop/(A.scrollHeight-A.clientHeight):0;const S=$('mSheet');if(S)S.style.setProperty('--f',mBase*st.mz+'px');if(A)A.scrollTop=r*(A.scrollHeight-A.clientHeight);if(say1)toast(st.mz===1?'Whole page':'Zoom '+Math.round(st.mz*100)+'%')}
+function mZoom(z,say1){st.mz=Math.round(Math.max(1,Math.min(3,z))*100)/100;save();const A=$('mPg'),r=A&&A.scrollHeight>A.clientHeight?A.scrollTop/(A.scrollHeight-A.clientHeight):0;const S=$('mSheet');if(S){S.style.setProperty('--f',mBase*st.mz+'px');mFlow()}if(A)A.scrollTop=r*(A.scrollHeight-A.clientHeight);if(say1)toast(st.mz===1?'Whole page':'Zoom '+Math.round(st.mz*100)+'%')}
 async function renderMushaf(jump){
   let M=st.mp||{s:1,a:1};if(st.mtj===undefined)st.mtj=1;
   try{if(!META)META=await getJ('data/meta.json');await surah(M.s)}catch(e){$('mv').innerHTML='<p class="sub">Couldn\'t load this surah. Check your connection.</p>';return}
@@ -1797,8 +1819,8 @@ $('mv').addEventListener('change',e=>{const M=st.mp||{s:1,a:1};let to=null;
   if(!to)return;navDrop('mpick');mGo(to)});
 let mCurA=[0,0];
 // meaning of one tapped word, with an "add to my recaps" button
-function wordPop(w,ref,el){document.querySelectorAll('#mv .mw.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');const key='w|'+w[0]+'|'+w[1],have=st.mem&&st.mem[key];
-  showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0005;text-align:center"><div class="qr" style="font-size:46px;line-height:1.9">${esc(w[0])}</div><b style="font-size:20px">${esc(w[1])}</b>${w[2]?`<div class="note">Say it: ${esc(w[2])}</div>`:''}<div class="note">Ayah ${ref}</div><button class="btn ghost full" data-say="${esc(w[0])}" style="margin-top:10px"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button>
+function wordPop(w,ref,el){document.querySelectorAll('#mv .mw.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');const key='w|'+w[0]+'|'+w[1],have=st.mem&&st.mem[key],sv=el.closest('.mdg')&&el.querySelector('svg'),big=sv?`<div class="mdg" role="img" aria-label="${esc(w[0])}" style="font-size:46px;padding:.85em 0 .8em;line-height:1"><span style="display:inline-block;width:${el.style.width}">${sv.outerHTML}</span></div>`:`<div class="qr" style="font-size:46px;line-height:2.5">${esc(w[0])}</div>`;
+  showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0005;text-align:center">${big}<b style="font-size:20px">${esc(w[1])}</b>${w[2]?`<div class="note">Say it: ${esc(w[2])}</div>`:''}<div class="note">Ayah ${ref}</div><button class="btn ghost full" data-say="${esc(w[0])}" style="margin-top:10px"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button>
     <button class="btn ${have?'ghost':'g'} full" id="wpAdd" style="margin-top:12px" ${have?'disabled':''}>${have?'✓ Already in your recaps':'+ Add to my recaps'}</button><button class="btn ghost full" id="wpX" style="margin-top:8px">Close</button></div>`);
   say(w[0]);
   $('wpX').onclick=()=>{hidePop();el.classList.remove('on')};
@@ -1832,7 +1854,7 @@ $('mv').addEventListener('click',e=>{const M=st.mp||{s:1,a:1};const id=(e.target
   if(id==='mPlay'){folStop();if(MST==='play'&&AU){AU.pause();mpState('pause');return}if(MST==='pause'&&AU){AU.play().catch(()=>{});mpState('play');return}
     const sel=document.querySelector('#mv .ayah.sel');const from=sel?+sel.dataset.i:Math.max(0,(M.a||1)-1);playAyat(M.s,from,true);return}
   const pa=e.target.closest('[data-mpa]');if(pa){const i=+pa.dataset.mpa;document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));const pe=pa.closest('.ayah');pe.classList.add('sel');playAyat(+pe.dataset.su,i,false);return}
-  const mw=e.target.closest('#mv .mw');if(mw){const ayEl=mw.closest('.ayah');if(!ayEl){say(mw.textContent);return}const ai=+ayEl.dataset.i,wi=+mw.dataset.w,ms=+ayEl.dataset.su,w=(cache[ms]&&cache[ms].ayat[ai][0][wi]);if(w)return wordPop(w,ms+':'+(ai+1),mw)}
+  const mw=e.target.closest('#mv .mw');if(mw){const ayEl=mw.closest('.ayah');if(!ayEl){say(mw.dataset.say||mw.textContent);return}const ai=+ayEl.dataset.i,wi=+mw.dataset.w,ms=+ayEl.dataset.su,w=(cache[ms]&&cache[ms].ayat[ai][0][wi]);if(w)return wordPop(w,ms+':'+(ai+1),mw)}
   const ay=e.target.closest('#mv .ayah');if(ay){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));ay.classList.add('sel');st.mp={s:+ay.dataset.su,a:+ay.dataset.i+1};save();mTitle();return}
 });
 
@@ -2783,7 +2805,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v122'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v123'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
