@@ -866,7 +866,7 @@ const hud=(w,cls='')=>`<svg width="${w}" height="${w}" class="hud ${cls}" aria-l
 
 // ---------- HEARTS ----------
 // HMAX at most. Every quiz question uses one, a free 1 to 4 come back for every HEVERY right in a row, one more every hour, HEND[0] to HEND[1] for finishing any quiz, and revising old words is free. Nothing is ever staked
-const HMAX=23,HEVERY=5,HOUR=36e5,HEND=[3,8];
+const HMAX=23,HEVERY=5,HOUR=36e5,HEND=[1,4];
 function hTick(){const n=Date.now();if(st.hv!==HMAX){st.hearts=HMAX;st.hT=n;st.hq=0;st.hv=HMAX;delete st.xh;delete st.heartT}
   if(st.hearts>=HMAX){st.hearts=HMAX;st.hT=n;return}if(!(st.hT<=n))st.hT=n;const k=Math.floor((n-st.hT)/HOUR);if(k>0){st.hearts=Math.min(HMAX,st.hearts+k);st.hT=st.hearts>=HMAX?n:st.hT+k*HOUR}}
 const hNext=()=>{const s=Math.max(0,Math.ceil((st.hT+HOUR-Date.now())/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -1263,7 +1263,7 @@ function renderMe(){
   <h3>Achievements</h3><div class="badges">${B.map(b=>`<div class="badge ${b[2]?'got':''}"><b>${b[2]?'★ ':''}${b[0]}</b><span class="note">${b[1]}</span></div>`).join('')}</div>
   <h3>Daily reminder</h3><p class="sub">Get a reminder on your phone every day so you keep your streak. It's added to your phone's calendar with an alert.</p>
   <div class="row" style="align-items:center"><input id="remT" type="time" value="${st.remT||'18:00'}" style="font:800 18px Readex Pro,system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)"><button class="btn g" id="remB">⏰ Add daily reminder</button></div>
-  <h3>Hearts and gems</h3><p class="sub">You can hold up to 23 hearts. Each quiz question uses 1. Get 5 right in a row and a random 1 to 4 come back. You also get 1 back every hour, and 3 to 8 when you finish a quiz. Revising old words is free. With none left, new questions wait, but your place is saved. You can also fill up with gems in the shop. Reading, listening and reciting never use hearts. You earn gems from lessons and chests, and spend them on power-ups in the shop. You also get a free power-up as a gift every few lessons.</p>
+  <h3>Hearts and gems</h3><p class="sub">You can hold up to 23 hearts. Each quiz question uses 1. Get 5 right in a row and a random 1 to 4 come back. You also get 1 back every hour, and another 1 to 4 when you finish a quiz. Revising old words is free. With none left, new questions wait, but your place is saved. You can also fill up with gems in the shop. Reading, listening and reciting never use hearts. You earn gems from lessons and chests, and spend them on power-ups in the shop. You also get a free power-up as a gift every few lessons.</p>
   <h3>Starting level</h3>${levelPicker(0)}
   <h3>Guide</h3><button class="recCard" id="gdB"><span class="mc">🧭</span><span><b>How Iqra works</b><small>Goes through every button and what it does. About a minute</small></span></button>
   <h3>Settings</h3><div class="row"><button class="btn ghost" id="sfxB">Sound effects: ${st.sfx?'on':'off'}</button><button class="btn ghost" id="birdB">Hudhud in quizzes: ${st.bird!==0?'on':'off'}</button><button class="btn ghost" id="rst">Reset progress</button></div>
@@ -2783,7 +2783,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v120'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v121'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
