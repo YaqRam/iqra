@@ -414,6 +414,9 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 #memL{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#memL button{padding:4px 2px;font-size:clamp(11.5px,3.4vw,14px)}#rec{position:fixed;inset:0;z-index:39;background:#0d1f2f;color:#f4f4f6;overflow-y:auto;--line:#4b6f8d}#rec .msh .mic{border-color:#4b6f8d}#rec .srow{background:#14293c;border:1.5px solid #4b6f8d;min-height:58px;color:#f4f4f6}#rec .srow .no{background:#1c3f6e;color:#8fb8ff}#rec .srow small{display:block;color:#a9bccb;font-size:13px}#rec .inp{background:#14293c;color:#f4f4f6;border:1.5px solid #4b6f8d;margin:10px 0}
 .recBig{text-align:center;border:1.5px solid #4b6f8d;border-radius:20px;padding:20px 16px;margin:12px 0 18px;background:#14293c}.recBig h2{margin:12px 0 4px;font-size:21px}.recBig p{margin:0;color:#a9bccb;font-size:15px}.recMic.on~.hd{min-height:2.1em}.recBig .hd span{display:inline-block;margin:0 .14em}.recBig .hd span.wr{animation:mwIn .32s linear backwards}.recBig .hd{font-family:IqraQuran,serif;font-size:30px;line-height:2;direction:rtl;color:#fff;margin-top:8px;min-height:0}
 .recMic{width:92px;height:92px;border-radius:50%;background:var(--lap2);border:2px solid #ffffff59;font-size:40px;display:inline-grid;place-items:center;position:relative}.recMic.on{background:var(--coral)}.recMic.on::after,.recMic.on::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--coral);animation:recR 1.8s ease-out infinite}.recMic.on::before{animation-delay:.9s}@keyframes recR{to{transform:scale(1.55);opacity:0}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}.duo .recCard{gap:10px;padding:10px}.duo .mc{width:40px;height:40px;font-size:21px}.duo b{line-height:1.25;display:block;font-size:15px}.duo small{font-size:13px;line-height:1.3;margin-top:2px}
+#sheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 12px) max(4vw,16px) calc(env(safe-area-inset-bottom) + 28px)}#sheet[hidden],#qbG[hidden]{display:none}#sheet>div{max-width:620px;margin:0 auto}.shH{display:flex;align-items:center;gap:12px;margin-bottom:12px}.shH h2{margin:0;flex:1}.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.intro .srcs{justify-content:center}.srcs a{display:inline-flex;align-items:center;min-height:40px;border:1.5px solid var(--gold);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}.slR{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:12px;align-items:center;width:100%;background:none;color:var(--ink);text-align:start;border-inline:0;border-bottom:0;font:inherit}.slR .qr{flex:1;text-align:right;font-size:25px;line-height:1.9}.slR small{flex:1;font-size:15px}
+.qbW{position:relative;width:min(80vw,330px);aspect-ratio:1;margin:26px auto 10px}.qbW svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#qbD{will-change:transform}.qbW .rim{fill:var(--panel);stroke:var(--line);stroke-width:3;transition:stroke .3s}.qbW.on .rim{stroke:var(--ok);stroke-width:6}.qbW .hand{fill:var(--gold);transition:fill .3s}.qbW.on .hand{fill:var(--ok)}#qbT{text-align:center;font-size:24px;font-weight:700;margin:12px 0 2px;min-height:34px}#qbT.on{color:var(--ok)}.qbN{text-align:center}
 .recCard{display:flex;align-items:center;gap:14px;width:100%;text-align:start;border:1.5px solid var(--gold);border-radius:14px;background:var(--panel);padding:12px 14px;margin-bottom:12px;color:var(--ink)}.recCard small{display:block;color:var(--mute);font-size:14px}.recCard .mc{font-size:24px;width:46px;height:46px;border-radius:50%;background:var(--lap2);display:grid;place-items:center;flex:none}
 #folB{position:fixed;z-index:29;left:50%;transform:translateX(-50%);bottom:calc(var(--navb,70px) + 63px);display:flex;align-items:center;gap:10px;background:#0a1a28;color:#fff;border:1.5px solid var(--coral);border-radius:26px;padding:6px 6px 6px 16px;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px #0007}#folB[hidden]{display:none}body.fol .mpg{visibility:hidden}.topnav #folB{bottom:calc(env(safe-area-inset-bottom) + 63px)}#folB em{font-style:normal;color:#ff8d76}#mv .mw.xc{box-shadow:0 2px 0 var(--gold)}#mv .mw.sd{background:linear-gradient(#f2b63266,#f2b63266) right center/100% 100% no-repeat;animation:mwSay var(--d,.3s) linear}@keyframes mwSay{from{background-size:0 100%}}
 /* page hidden: words are written on, right to left, as you say them */
@@ -555,6 +558,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 
 <main class="wrap">
  <section class="tab on" id="tLearn">
+  <div id="duo" class="duo"></div>
   <div id="tdTop"></div>
   <div class="stk" id="stk"></div>
   <div id="aotd"></div>
@@ -568,6 +572,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
  <section class="tab" id="tMe"><div id="me"></div></section>
 </main>
 
+<div id="sheet" role="dialog" aria-modal="true" hidden></div>
 <nav id="nav"><i id="navP"></i><i id="navB"></i><button data-t="tLearn" class="on"><span class="ar">القرآن</span>Learn Quran</button><button data-t="tFusha"><span class="ar">الفُصحى</span>Learn Arabic</button><button data-t="tQuran"><span class="ar">سور</span>Surahs</button><button data-t="tMushaf"><span class="ar">مصحف</span>Mushaf</button><button data-t="tMe"><span class="ar">أنا</span>Me</button></nav>
 
 <div id="pop"></div>
@@ -811,7 +816,9 @@ async function fsSay(t,alt){const k=alt?t:fsStop(t);stopPlay();const tok=playTok
   if(!c)return fsSpeak(alt||k);try{await playRange(['fv'+c[0]+'.mp4',1,[c[1],c[2]]],1,1,tok,()=>{})}catch(e){if(tok===playTok)fsSpeak(alt||k)}}
 function warmFv(items){fvLoad().then(F=>{const n=new Set();for(const w of items){const c=F.w[fsStop(w)];if(c)n.add(c[0])}n.forEach(i=>audioUrl('audio/fv'+i+'.mp4').catch(()=>{}))}).catch(()=>{})}
 // ref = the ayah it comes from: joined Quran words are only ever recited by a real qari, never the AI voice
-async function say(t,ref){t=String(t||'').trim();if(!t)return;if(fsOn())return fsSay(t);const ws=t.split(/\s+/);
+async function say(t,ref){t=String(t||'').trim();if(!t)return;if(fsOn())return fsSay(t);
+  // words of the salah: a teacher's recording if the Quran has the same word, otherwise a ready-made clip
+  if(SLD&&!ref){if(SLD.V[t])t=SLD.V[t];else{let F=null,M=null;try{F=await fvLoad();if(!t.includes(' '))M=await wbwLoad()}catch(e){}if(F&&F.w['~'+t]&&!(M&&M.w[t]))return fsSay('~'+t,t)}}const ws=t.split(/\s+/);
   // more than one word: words join with tajweed (idgham, wasl...), so use the qari reading them together, never stitched single words
   if(ws.length>1){const P=PH.find(p=>p[0]===t);if(P){const[n,a]=P[3].split(':').map(Number);return playClip(n,a,P[4]+'-'+(P[4]+P[5]-1))}const q=/^(\d+):(\d+)$/.exec(ref||'');if(q)return playAyah(+q[1],+q[2]);return fsSpeak(t)}
   if(ws.length===1&&isLetterBit(t)&&!/[\u064B-\u0652]/.test(t)){return sayLetter(t)}
@@ -1009,6 +1016,7 @@ function certCheck(m,b){
   if(m.kind==='a'){const u=UNITS.find(u=>st.a===u.from+u.n&&b.a<st.a);if(u)return{id:'u'+UNITS.indexOf(u),title:u.title,sub:'Unit '+(UNITS.indexOf(u)+1)+' of the Arabic path'}}
   if(m.kind==='t'&&(st.tj||0)>=TJL.length&&b.tj<TJL.length)return{id:'tj',title:'Tajweed basics',sub:'All '+TJL.length+' tajweed lessons'};
   if(m.kind==='ph'){const np=Math.ceil(PH.length/6);if((st.ph||0)>=np&&b.ph<np)return{id:'ph',title:'Common Quran phrases',sub:'All '+PH.length+' phrases'}}
+  if(m.kind==='sl'&&SLD&&(st.sl||0)>=SLD.L.length&&b.sl<SLD.L.length)return{id:'sl',title:'Understand your salah',sub:'The meaning of everything you say in prayer'};
   if(m.kind==='fs'){const L=FSL(),k=L.findIndex((x,j)=>x.dlg&&j===(st.fs||0)-1);if(k>=0&&b.fs<=k){const U=FS[L[k].ui];return{id:'fs'+L[k].ui,title:'Fusha: '+U.t,sub:'Speak & read Fusha, unit '+(L[k].ui+1)}}}
   if(m.kind==='qv'){const bc=qvCov(b.qv||0),ac=qvCov(st.qv||0);for(const t of [85,80,70,60,50,40,30])if(bc<t&&ac>=t)return{id:'qv'+t,title:t+'% of the Quran',sub:'You know the words that make up '+t+'% of the Quran'}}
   if(m.kind==='q'){const N=chunks(m.n).length;if((st.q[m.n]||0)>=N&&b.q<N)return{id:'s'+m.n,title:'Surah '+(SUR[m.n-1]?SUR[m.n-1][2]:m.n),sub:'Every lesson in Surah '+(SUR[m.n-1]?SUR[m.n-1][2]:m.n)}}
@@ -1100,7 +1108,7 @@ function levelPicker(first){return `<div class="card" id="onb" style="margin-bot
   <p class="note" style="margin-top:12px">Not sure? Pick the lower one. You can also tap <b>Skip to here</b> on any unit to take a quick test and skip ahead.</p></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const v=+b.dataset.lv;const nw=!st.onb;st.a=Math.max(st.a,v);st.onb=1;if(nw){st.gd=0;st.hdD=today()}save();renderPath();if($('tMe').classList.contains('on'))renderMe();renderPath.done=0;renderPath();if(nw){scrollTo(0,0);return tourGo()}toast(v?'Path updated. Good luck!':'Bismillah, let\'s start!')});
 function renderPath(){
-  let h=pickBanner()+devBanner()+'',td=tdHtml('q')||(st.onb||st.dev||PICK?'':levelPicker(1));
+  let h=pickBanner()+devBanner(),td=tdHtml('q')||(st.onb||st.dev||PICK?'':levelPicker(1));
   UNITS.forEach((u,ui)=>{
     h+=`<div class="unit" style="background:${u.c}">${u.from>st.a&&!(st.dev||PICK)?`<button class="jump" data-jump="${u.from}">Skip to here</button>`:''}<small>Unit ${ui+1}</small><b>${esc(u.title)}</b><small>${esc(u.sub)}</small></div><div class="nodes">`;
     for(let i=u.from;i<u.from+u.n;i++){const L=LESS[i];
@@ -1108,6 +1116,7 @@ function renderPath(){
       h+=nodeHtml(i,i<st.a,i===st.a,i>st.a&&!(st.dev||PICK),u.c,lab);
       if((i-u.from)%4===3&&i<u.from+u.n-1){const k='a'+i,got=st.ch&&st.ch[k],ok=st.a>i;h+=`<button class="pchest ${got?'got':ok?'ready':'lock'}" data-chest="${k}" data-need="${i}" aria-label="Treasure chest">🎁</button>`}}
     h+='</div>';
+    if(ui===0)h+=slUnit();
     if(ui===1){const tc='#7a3e9d',un=st.a<9&&!(st.dev||PICK);
       h+=`<div class="unit" style="background:${tc}"><small>Tajweed</small><b>Tajweed basics</b><small>${un?'Unlocks after the vowel marks':'The core rules of reciting, with real ayat'}</small></div><div class="nodes">`;
       TJL.forEach((t,ti)=>{const tj=st.tj||0,lock=un||(ti>tj&&!(st.dev||PICK)),cur=!un&&ti===tj;
@@ -1129,6 +1138,7 @@ function renderPath(){
   const due=0;if(due)h=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:var(--ok)"><span><b>${due} ayah${due>1?'s':''} to practise reciting</b><div class="note">Recite, then compare with the qari.</div></span><button class="btn g" data-recdue style="min-height:44px;padding:6px 14px">Practise</button></div>`+h;
   renderAotd();
   memBackfill();{const n=recapDue(),tot=Object.keys(st.mem||{}).filter(k=>inArea(k,'')).length;if(tot>=3)h=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:var(--gold)"><span><b>Recap quiz</b><div class="note">${n?`${n} thing${n>1?'s':''} due to review so you don't forget`:'Quick revision of what you\'ve learnt'}</div></span><button class="btn gold" data-recap style="min-height:44px;padding:6px 14px">${n?'Review':'Practise'}</button></div>`+h}
+  setH($('duo'),PICK?'':`<button class="recCard" data-slgo><span class="mc">🤲</span><span><b>Understand your salah</b><small>${SLD&&(st.sl||0)?`${Math.min(st.sl,SLD.L.length)} of ${SLD.L.length} lessons done`:'What you say, word by word'}</small></span></button><button class="recCard" data-qibla><span class="mc">🕋</span><span><b>Qibla</b><small>Point me to the Kaaba</small></span></button>`);
   setH($('tdTop'),td);setH($('path'),h);
   const cur=$('path').querySelector('.cur');if(cur&&st.onb&&!td&&!renderPath.done){renderPath.done=1;setTimeout(()=>cur.scrollIntoView({block:'center'}),100)}
 }
@@ -1159,7 +1169,7 @@ $('path').onclick=e=>{const c=e.target.closest('[data-chest]');if(c){if(st.a<=+c
 };
 function showPop(h){$('pop').innerHTML=h;if(!$('pop').classList.contains('on'))navPush('pop',()=>$('pop').classList.remove('on'));$('pop').classList.add('on')}
 function hidePop(){if($('pop').classList.contains('on'))navDrop('pop');$('pop').classList.remove('on')}
-document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#heartB,#frS,#frA,[data-plan],[data-td],#spB,#syM,[data-ainote],#mQari,#rpB,#rec,#memM,#mHid,#mRec,#folB,[data-qpick],[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],.w,#gC,#shopB,#gemB,[data-chest],.mw,[data-cert]'))hidePop()});
+document.addEventListener('click',e=>{if($('pop').classList.contains('on')&&e.target.isConnected&&!e.target.closest('#pop,#heartB,#frS,#frA,[data-plan],[data-td],#spB,#syM,[data-ainote],#mQari,#rpB,#rec,#memM,#mHid,#mRec,#folB,[data-qpick],[data-l],[data-ql],[data-jump],[data-tj],[data-ph],[data-qv],[data-fs],[data-sl],.w,#gC,#shopB,#gemB,[data-chest],.mw,[data-cert]'))hidePop()});
 
 // ---------- QURAN TAB ----------
 let qOpen=0,qMode='learn';
@@ -1254,8 +1264,8 @@ function endPick(msg){PICK=0;save();renderPath();if(qOpen)renderSurah();bar();if
 function askStreak(){showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0003;text-align:center"><svg style="width:64px;height:64px"><use href="#ifire"/></svg><b style="font-size:20px;display:block">What was your day streak?</b><div class="note">So you don't lose it. Put 0 if you didn't have one.</div><input id="skN" type="number" min="0" max="3650" inputmode="numeric" value="0" style="width:100%;font:800 22px Readex Pro,system-ui,sans-serif;text-align:center;padding:10px;margin-top:10px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink)"><button class="btn g full" id="skOk" style="margin-top:12px">Keep my streak</button></div>`);
   $('skOk').onclick=()=>{const n=Math.max(0,Math.min(3650,parseInt($('skN').value)||0));if(n>0){st.streak=n;st.best=Math.max(st.best||0,n);st.last=yest();const d=[];for(let i=1;i<=Math.min(n,7);i++){const x=new Date();x.setDate(x.getDate()-i);d.push(dstr(x))}st.days=[...new Set([...(st.days||[]),...d])].slice(-120)}save();hidePop();bar();if(n>0){toast(`Your ${n} day streak is back. Do a lesson today to keep it!`);fx([['crackle',0,1],['cheer',.3]])}else toast('All set. Carry on from here!')}}
 document.addEventListener('click',e=>{if(!PICK)return;if(e.target.closest('#pkX')){e.stopPropagation();return endPick()}
-  const b=e.target.closest('[data-l],[data-tj],[data-ph],[data-ql],[data-qv],[data-fs]');if(!b)return;e.stopPropagation();e.preventDefault();
-  if(b.dataset.l!==undefined){st.a=+b.dataset.l}else if(b.dataset.tj!==undefined){st.a=Math.max(st.a,9);st.tj=+b.dataset.tj}else if(b.dataset.ph!==undefined){st.a=Math.max(st.a,9);st.ph=+b.dataset.ph}else if(b.dataset.qv!==undefined){st.a=Math.max(st.a,9);st.qv=+b.dataset.qv}else if(b.dataset.fs!==undefined){st.a=Math.max(st.a,9);st.fs=+b.dataset.fs}else{st.q[qOpen]=+b.dataset.ql}
+  const b=e.target.closest('[data-l],[data-tj],[data-ph],[data-ql],[data-qv],[data-fs],[data-sl]');if(!b)return;e.stopPropagation();e.preventDefault();
+  if(b.dataset.l!==undefined){st.a=+b.dataset.l}else if(b.dataset.tj!==undefined){st.a=Math.max(st.a,9);st.tj=+b.dataset.tj}else if(b.dataset.ph!==undefined){st.a=Math.max(st.a,9);st.ph=+b.dataset.ph}else if(b.dataset.qv!==undefined){st.a=Math.max(st.a,9);st.qv=+b.dataset.qv}else if(b.dataset.sl!==undefined){st.sl=+b.dataset.sl}else if(b.dataset.fs!==undefined){st.a=Math.max(st.a,9);st.fs=+b.dataset.fs}else{st.q[qOpen]=+b.dataset.ql}
   delete st.mem;endPick('All set! Carry on from here.')},true);
 const pickBanner=()=>PICK?`<div class="card" style="margin-bottom:12px;border-color:var(--gold);background:#f2b63222"><b style="font-size:20px">Please click where you left off</b><div class="note">Iqra will carry on from there. Everything before it counts as done. Doing a surah? Go to Surahs, open it and tap the lesson there.</div><button class="btn ghost" id="pkX" style="margin-top:8px;min-height:40px">Cancel</button></div>`:'';
 async function openWhere(first){const w=$('where');w.hidden=false;document.body.style.overflow='hidden';
@@ -1554,8 +1564,75 @@ async function startTajweed(i){
 }
 
 
+// ---------- UNDERSTAND YOUR SALAH: what is said in prayer, word by word. Every wording and its source is in data/salah.json, checked against sunnah.com ----------
+const SLC='#0e6f86',slPill=k=>{const x=SLD.S[k];return`<a href="${x[2]}" target="_blank" rel="noopener">${esc(x[0])}${x[1]==='Quran'?'':' · '+esc(x[1])}</a>`},slSrc=ks=>`<div class="srcs">${ks.map(slPill).join('')}</div>`;
+const slW=a=>a.split(' ').map(w=>[w,SLD.W[w]||'']);
+function slUnit(){if(!SLD)return'';const n=st.sl||0;let h=`<div class="unit" id="slU" style="background:${SLC}"><small>Your prayer</small><b>Understand your salah</b><small>What you say from the first takbir to the salam, with sources</small><button class="btn ghost" data-slsrc style="display:flex;width:max-content;margin-top:12px;min-height:42px;padding:6px 14px;color:#fff;border-color:#ffffffaa">Whole prayer and sources</button></div><div class="nodes">`;
+  SLD.L.forEach((L,i)=>{const cur=i===n,lock=i>n&&!(st.dev||PICK),off=[0,48,72,48,0,-48,-72,-48][i%8],lab=L.it.length&&!L.q?L.it[0][0].split(' ')[0]:'ٱلۡحَمۡدُ';
+    h+=`<div style="position:relative;transform:translateX(${off}px)"><button class="node ${i<n?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="--c:${SLC}" data-sl="${i}" aria-label="Salah lesson ${i+1}: ${esc(L.t)}"><span class="qr" style="font-size:15px;line-height:1.2">${lab}</span>${cur?'<span class="bub">SALAH</span>'+ptDots('sl',i):''}</button></div>`});return h+'</div>'}
+document.addEventListener('click',e=>{if(e.target.closest('[data-qibla]'))return qbOpen();if(e.target.closest('[data-slsrc]'))return slSheet();
+  if(e.target.closest('[data-slgo]')){const u=$('slU');if(u){const go=b=>scrollTo({top:u.getBoundingClientRect().top+scrollY-(document.querySelector('.top')||u).offsetHeight-14,behavior:b});go('auto');requestAnimationFrame(()=>{go('auto');setTimeout(()=>go('auto'),120)})}return}
+  const b=e.target.closest('#path [data-sl]');if(!b||!SLD||PICK)return;const i=+b.dataset.sl,n=st.sl||0,L=SLD.L[i];
+  if(i>n&&!st.dev)return jumpOffer(L.t,SLC,()=>jumpSL(i));
+  showPop(`<div class="card" style="background:${SLC};color:#fff;border:0;box-shadow:0 8px 30px #0003"><b style="font-size:18px">${esc(L.t)}</b><div>${esc(L.s)}</div><button class="btn ghost full" style="margin-top:12px;color:${SLC}" id="goSL">${i<n?'Practise +5 XP':ptBtn('sl',i)}</button></div>`);$('goSL').onclick=()=>{hidePop();startSL(i)}});
+const slKeys=to=>SLD.L.slice(0,to).flatMap(L=>L.it.map(w=>'w|'+w[0]+'|'+w[1]));
+function jumpSL(to){const ks=SLD.L.slice(0,to).flatMap(L=>L.it),o=(w,j)=>shuf([w[j],...shuf([...new Set(ks.filter(x=>x[0]!==w[0]&&x[1]!==w[1]).map(x=>x[j]))]).slice(0,3)]);
+  jumpRun([()=>{const w=pick(ks);return{t:'mcq',q:'What does this mean?',show:w[0],showQr:1,speak:w[0],ans:w[1],opts:o(w,1)}},()=>{const w=pick(ks);return{t:'mcq',q:`Which one means "${w[1]}"?`,ans:w[0],optQr:1,opts:o(w,0)}}],{area:'sl',to,i:to,learn:slKeys(to)})}
+async function startSL(i){const L=SLD.L[i];if(!L)return;showLesson('<div class="load">Getting your lesson ready…</div>');fvLoad().then(()=>audioUrl('audio/fv10.mp4')).catch(()=>{});
+  const ex=[],learn=[],all=SLD.L.flatMap(x=>x.it),pool=[...L.it,...shuf(all)];
+  ex.push({t:'intro',html:`<div class="pill">Salah · ${i+1} of ${SLD.L.length}</div><h2 style="margin-top:10px">${esc(L.t)}</h2><p class="sub">${esc(L.s)}</p><div class="card" style="text-align:start"><b>When you say it</b><div class="note" style="font-size:16px">${esc(L.w)}</div></div><p class="note" style="margin:14px 0 0">Where it comes from</p>${slSrc(L.src)}`});
+  const opts=(w,j)=>{const o=[];for(const x of pool)if(x[0]!==w[0]&&nm(x[1])!==nm(w[1])&&x[0].includes(' ')===w[0].includes(' ')&&!o.includes(x[j]))o.push(x[j]);return shuf([w[j],...shuf(o.slice(0,6)).slice(0,3)])};
+  const card=(w,src)=>({t:'intro',k:[w[0],w[1],'w'],speak:w[0],html:`<div class="pill">${w[0].includes(' ')?'New phrase':'New word'}</div><p class="big qr" style="font-size:clamp(${w[0].length>40?'28px,8vw,44px':'40px,12vw,68px'});line-height:1.9;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2>${w[2]?`<p class="sub">Say it: ${esc(w[2])}</p>`:''}${w[0].includes(' ')?`<p class="note" style="margin:14px 0 0">Word by word (tap to hear)</p>${wbw(slW(w[0]))}`:''}${src?slSrc([src]):''}`});
+  const ask=w=>({t:'mcq',q:`What does this ${w[0].includes(' ')?'phrase':'word'} mean?`,show:w[0],showQr:1,speak:w[0],ans:w[1],opts:opts(w,1)});
+  const teach=(w,src)=>{ex.push(card(w,src));learn.push('w|'+w[0]+'|'+w[1]);const ws=w[0].split(' ');if(ws.length>1&&ws.length<8){const ex2=[...new Set(pool.flatMap(x=>x[0].split(' ')))].filter(x=>!ws.some(z=>bareW(z)===bareW(x)));ex.push({t:'arr',q:'Build this in Arabic',say:w[0],hint:w[1],ref:'',ans:ws,tiles:shuf([...ws,...shuf(ex2).slice(0,2)]),ar:1})}else ex.push(ask(w))};
+  // Al-Fatihah: the words come from the Quran itself and are only ever read by a teacher or a qari
+  if(L.q){let S1;try{S1=(await surah(1)).ayat}catch(e){closeLesson();return toast('Couldn\'t load Al-Fatihah. Check your internet.')}const seen=new Set();
+    for(let a=L.q[0];a<=L.q[1];a++){const ws=S1[a-1][0].map((w,j)=>[w[0],SLD.F[a-1][j],w[2]]);
+      for(const w of ws){const b=bareW(w[0]);if(seen.has(b))continue;seen.add(b);ex.push(card(w,''));learn.push('w|'+w[0]+'|'+w[1]);ex.push({t:'mcq',q:'What does this word mean?',show:w[0],showQr:1,speak:w[0],ans:w[1],opts:shuf([w[1],...shuf([...new Set(SLD.F.flat().filter(m=>nm(m)!==nm(w[1])))]).slice(0,3)])})}
+      const ar=ws.map(w=>w[0]).join(' ');
+      ex.push({t:'intro',html:`<div class="pill">Al-Fatihah · 1:${a}</div><p class="big qr" style="font-size:clamp(28px,8vw,44px);line-height:2;margin-bottom:4px">${esc(ar)}</p><h2 style="font-size:21px">${esc(SLD.M[a-1])}</h2><button class="btn ghost" data-ay="1:${a}" data-txt="${esc(ar)}" style="margin-top:10px">▶ Hear the qari</button>${wbw(ws)}<div class="srcs"><a href="https://quran.com/1/${a}" target="_blank" rel="noopener">Quran 1:${a}</a></div>`});
+      ex.push({t:'mcq',q:'What does this ayah mean?',show:ar,showQr:1,ans:SLD.M[a-1],opts:shuf([SLD.M[a-1],...shuf(SLD.M.filter((_,j)=>j!==a-1&&!(a%2&&[1,3].includes(a)&&j+1===4-a))).slice(0,2)]),long:1})}}
+  L.it.forEach(w=>teach(w,w[3]));
+  const f=L.it.find(w=>w[0].includes(' '));if(f)ex.push({t:'mcq',q:'When do you say this?',show:f[0],showQr:1,speak:f[0],ans:L.k,opts:shuf([L.k,...shuf([...new Set(SLD.L.map(x=>x.k))].filter(k=>k!==L.k)).slice(0,2)]),long:1});
+  const it=shuf(L.it).slice(0,5);if(it.length>2)ex.push({t:'match',qr:1,pairs:it.map(w=>[w[0],w[1]])});
+  run(ex,{kind:'sl',i,learn})}
+// a full page over everything, closed with the X or by going back
+let shOff=null;
+function shDone(){const s=$('sheet');s.hidden=true;s.innerHTML='';document.body.style.overflow='';stopPlay();if(shOff){shOff();shOff=null}}
+function shOpen(t,h,off){const s=$('sheet');if(s.hidden)navPush('sheet',shDone);shOff=off||null;s.innerHTML=`<div><div class="shH"><h2>${esc(t)}</h2><button class="x" id="shX" aria-label="Close">✕</button></div>${h}</div>`;s.hidden=false;s.scrollTop=0;document.body.style.overflow='hidden';$('shX').onclick=()=>{navDrop('sheet');shDone()}}
+function slSheet(){if(!SLD)return;const row=(a,e)=>`<button class="slR" data-say="${esc(a)}"><small>${esc(e)}</small><span class="qr">${esc(a)}</span></button>`;
+  shOpen('Your salah and its sources',`<p class="sub" style="text-align:start">Everything from the first takbir to the salam. Tap a line to hear it. Tap a source to read it.</p>${SLD.L.map(L=>`<div class="card" style="margin-bottom:12px"><b style="font-size:19px">${esc(L.t)}</b><div class="note">${esc(L.w)}</div>${L.q?SLD.M.slice(L.q[0]-1,L.q[1]).map((m,j)=>`<div class="slR"><small>${esc(m)}</small><button class="pill" data-ay="1:${L.q[0]+j}" data-txt="" style="min-height:40px">▶ 1:${L.q[0]+j}</button></div>`).join(''):''}${L.it.filter(w=>w[0].includes(' ')||L.q).map(w=>row(w[0],w[1])).join('')}${slSrc(L.src)}</div>`).join('')}
+  <div class="card"><b>Good to know</b><p class="note" style="font-size:15px">The Arabic is as reported in each source. The English is our own simple wording of the meaning. Every hadith here is graded sahih. Everything in Sahih al-Bukhari and Sahih Muslim counts as sahih. For Abu Dawud, the grade is al-Albani's.</p><p class="note" style="font-size:15px">Abu Dawud mentions a question about the chain of the opening dua (775). Al-Albani graded it sahih.</p><p class="note" style="font-size:15px">The Prophet ﷺ taught more than one wording for some parts, so yours may differ a little. <a href="https://sunnah.com/muslim:403a" target="_blank" rel="noopener">Sahih Muslim 403</a> has another tashahhud, for example. If yours is different, ask your imam before changing it.</p></div>`)}
+// ---------- QIBLA: the shortest way over the earth to the Kaaba, turned with the phone's compass. Your place stays on this phone ----------
+const KAABA=[21.4225,39.8262],MAGV=[[49,47,46,44,42,41,39,36,33,28,22,16,9,4,-1,-5,-10,-14,-20,-27,-35,-43,-51,-58,-64,-69,-73,-76,-77,-74,-62,-17,31,45,49,50,49],[32,32,32,31,31,30,30,29,27,23,17,10,2,-4,-9,-12,-14,-17,-21,-27,-35,-42,-49,-54,-57,-58,-57,-52,-43,-29,-13,3,15,23,28,31,32],[23,24,24,23,23,23,23,22,21,18,12,4,-5,-12,-17,-19,-20,-20,-22,-26,-32,-39,-43,-46,-46,-44,-38,-30,-20,-11,-2,4,10,15,19,22,23],[17,18,18,18,17,17,17,16,15,12,6,-3,-12,-18,-22,-24,-24,-22,-20,-20,-23,-28,-31,-33,-32,-28,-22,-15,-8,-3,1,4,7,11,14,16,17],[14,14,14,14,14,13,12,12,11,8,1,-7,-16,-21,-24,-24,-23,-19,-14,-11,-10,-12,-16,-18,-18,-15,-11,-7,-3,0,1,3,5,8,11,13,14],[11,11,11,11,11,10,10,9,8,4,-2,-10,-17,-21,-22,-20,-17,-13,-8,-4,-2,-2,-5,-8,-9,-8,-6,-3,0,1,1,2,4,6,9,11,11],[10,10,9,9,9,9,8,8,6,2,-4,-11,-17,-20,-19,-16,-12,-7,-4,-1,1,2,0,-2,-4,-4,-3,-2,0,0,0,0,2,5,7,9,10],[9,9,9,9,9,9,8,7,5,0,-6,-12,-16,-18,-16,-12,-8,-4,-1,1,3,3,2,0,-1,-1,-1,-1,0,-1,-2,-2,0,3,6,8,9],[8,9,9,10,10,10,9,7,4,-1,-7,-12,-15,-16,-13,-10,-6,-2,0,2,3,4,3,2,1,0,0,-1,-1,-2,-4,-4,-3,0,3,6,8],[6,8,10,11,12,12,11,8,4,-2,-8,-13,-15,-14,-12,-8,-5,-1,1,3,4,5,5,4,3,2,1,0,-2,-4,-6,-7,-6,-4,0,3,6],[4,7,10,12,14,14,13,10,5,-2,-9,-14,-15,-14,-12,-8,-5,-1,2,4,5,6,6,6,6,5,4,1,-2,-6,-9,-10,-9,-7,-4,0,4],[2,6,10,13,15,16,15,11,5,-3,-11,-16,-18,-16,-14,-10,-6,-2,1,4,6,8,10,11,11,10,7,3,-2,-8,-11,-13,-12,-10,-6,-2,2],[0,5,10,14,17,18,17,13,4,-6,-15,-21,-22,-21,-17,-13,-8,-4,1,5,9,12,15,17,18,17,13,6,-2,-9,-14,-16,-15,-12,-9,-4,0],[-2,3,8,13,17,18,17,11,0,-14,-24,-29,-29,-27,-22,-17,-12,-6,0,6,12,18,22,26,29,29,25,16,3,-9,-17,-19,-18,-16,-12,-7,-2]];
+const QBC='Portsmouth,50.80,-1.09|London,51.51,-.13|Birmingham,52.48,-1.90|Manchester,53.48,-2.24|Leeds,53.80,-1.55|Bradford,53.79,-1.75|Leicester,52.64,-1.13|Luton,51.88,-.42|Southampton,50.91,-1.40|Bristol,51.45,-2.59|Sheffield,53.38,-1.47|Nottingham,52.95,-1.15|Newcastle,54.98,-1.61|Liverpool,53.41,-2.98|Cardiff,51.48,-3.18|Glasgow,55.86,-4.25|Edinburgh,55.95,-3.19|Belfast,54.60,-5.93|Dublin,53.35,-6.26|Paris,48.86,2.35|Amsterdam,52.37,4.90|Berlin,52.52,13.40|Istanbul,41.01,28.98|Cairo,30.04,31.24|Madinah,24.47,39.61|Riyadh,24.71,46.68|Dubai,25.20,55.27|Lahore,31.55,74.34|Islamabad,33.68,73.05|Karachi,24.86,67.00|Delhi,28.61,77.21|Dhaka,23.81,90.41|Kuala Lumpur,3.14,101.69|Jakarta,-6.21,106.85|Ho Chi Minh City,10.82,106.63|Lagos,6.52,3.38|Nairobi,-1.29,36.82|New York,40.71,-74.01|Toronto,43.65,-79.38|Chicago,41.88,-87.63|Los Angeles,34.05,-118.24|Sydney,-33.87,151.21'.split('|').map(x=>x.split(','));
+const rad=x=>x*Math.PI/180;
+function qbAng(la,lo){const a=rad(la),b=rad(KAABA[0]),d=rad(KAABA[1]-lo);return(Math.atan2(Math.sin(d),Math.cos(a)*Math.tan(b)-Math.sin(a)*Math.cos(d))*180/Math.PI+360)%360}
+function qbKm(la,lo){const a=rad(la),b=rad(KAABA[0]),h=Math.sin((b-a)/2)**2+Math.cos(a)*Math.cos(b)*Math.sin(rad(KAABA[1]-lo)/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))}
+// how far a compass needle sits from true north at this place (World Magnetic Model, 2027)
+function qbVar(la,lo){const y=Math.max(0,Math.min(12.999,(la+60)/10)),x=Math.max(0,Math.min(35.999,(lo+180)/10)),i=Math.floor(y),j=Math.floor(x),f=y-i,g=x-j,M=MAGV;return M[i][j]*(1-f)*(1-g)+M[i][j+1]*(1-f)*g+M[i+1][j]*f*(1-g)+M[i+1][j+1]*f*g}
+const qbOff=(q,h)=>((q-h+540)%360)-180;
+let QB=null;
+function qbOpen(){const T=Array.from({length:72},(_,i)=>`<path d="M0 -${i%18?i%6?138:134:130}V-144" transform="rotate(${i*5})" stroke="currentColor" stroke-width="${i%6?1.5:3}" opacity="${i%6?.35:.8}"/>`).join('');
+  let sv=null;try{sv=JSON.parse(localStorage.getItem('iqraQb')||'null')}catch(e){}
+  const me=QB={h:null,cur:0,seen:0};
+  shOpen('Qibla',`<div class="qbW" id="qbW"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle class="rim" r="147"/><g id="qbD" style="color:var(--ink)">${T}<g font-size="19" font-weight="700" text-anchor="middle" fill="currentColor"><text y="-108" fill="#ee5a3e" style="fill:var(--coral)">N</text><text x="112" y="7">E</text><text y="122">S</text><text x="-112" y="7">W</text></g><g id="qbK" style="display:none"><path class="hand" d="M0 -84L13 -52H5V0H-5V-52H-13Z"/><g transform="translate(0 -110)"><g id="qbB"><rect x="-17" y="-17" width="34" height="34" rx="2" fill="#14181d" stroke="#efb02e" stroke-width="1.5"/><path d="M-17 -8H17V-2H-17Z" fill="#efb02e"/><rect x="4" y="3" width="8" height="14" fill="#efb02e"/></g></g></g></g><circle r="7" fill="currentColor" style="color:var(--ink)"/><path d="M0 -168L11 -150H-11Z" class="hand"/></svg></div><p id="qbT" role="status">Finding you…</p><p class="note qbN" id="qbS"></p><div style="text-align:center;margin-top:14px;display:grid;gap:10px;justify-items:center"><button class="btn" id="qbG" hidden>Use my location and compass</button><label class="note">Or choose a city: <select id="qbC" class="btn ghost" style="min-height:44px;padding:4px 10px"><option value="">City</option>${QBC.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select></label></div><p class="note qbN" style="margin-top:16px">Hold your phone flat, away from metal, magnets and cars. A phone compass can be a few degrees out, so if there's a masjid or a mihrab nearby, go by that.</p><p class="note qbN">Your location is only used on this phone. We never send it anywhere.</p>`,()=>{me.dead=1;removeEventListener('deviceorientation',me.on);removeEventListener('deviceorientationabsolute',me.on);cancelAnimationFrame(me.raf);QB=null});
+  const say2=()=>{if(me.dead)return;const t=$('qbT'),x=$('qbS'),w=$('qbW');if(me.q==null){t.textContent=me.no?'Tell me where you are':'Finding you…';return}$('qbK').style.display='';$('qbB').setAttribute('transform',`rotate(${-me.q-me.cur})`);$('qbK').setAttribute('transform',`rotate(${me.q})`);
+    const far=`${Math.round(me.q)}° from north · ${Math.round(me.km).toLocaleString('en-GB')} km to the Kaaba${me.nm?' · from '+me.nm:''}`;
+    if(me.km<2){t.textContent='You\'re at the Haram';x.textContent='Face the Kaaba itself.';return}
+    if(me.h==null){t.textContent=`Face ${Math.round(me.q)}° from north`;x.textContent=far+(me.wait?'':'. No compass on this device, so use the dial with north at the top.');w.classList.remove('on');t.classList.remove('on');return}
+    const d=qbOff(me.q,me.h),on=Math.abs(d)<(me.ok?6:4);if(on&&!me.ok){try{st.sfx&&navigator.vibrate&&navigator.vibrate([60,40,90])}catch(e){}}me.ok=on;w.classList.toggle('on',on);t.classList.toggle('on',on);t.textContent=on?'You\'re facing the qibla':`Turn ${d>0?'right':'left'} ${Math.round(Math.abs(d))}°`;x.textContent=me.acc>25||me.acc<0?'The compass is unsure. Move your phone in a figure of 8.':far};
+  const at=(la,lo,nmv)=>{me.q=qbAng(la,lo);me.km=qbKm(la,lo);me.v=qbVar(la,lo);me.nm=nmv||'';try{localStorage.setItem('iqraQb',JSON.stringify([+la.toFixed(2),+lo.toFixed(2),me.nm]))}catch(e){}say2()};
+  me.on=e=>{let h=null;if(e.webkitCompassHeading!=null&&e.webkitCompassHeading>=0){h=e.webkitCompassHeading;me.acc=e.webkitCompassAccuracy}else if(e.absolute&&e.alpha!=null)h=360-e.alpha+((screen.orientation&&screen.orientation.angle)||0);if(h==null)return;h=(h+(me.v||0)+360)%360;me.t=h;if(me.h==null){me.h=h;me.cur=-h}};
+  const spin=()=>{if(me.dead)return;if(me.t!=null){const d=qbOff(me.t,me.h);me.h=(me.h+d*.18+360)%360;me.cur-=d*.18;const g=$('qbD');if(g)g.setAttribute('transform',`rotate(${me.cur})`);if(me.q!=null&&$('qbB'))$('qbB').setAttribute('transform',`rotate(${-me.q-me.cur})`);const n=performance.now();if(n-me.seen>120){me.seen=n;say2()}}me.raf=requestAnimationFrame(spin)};
+  const compass=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){if(!me.dead)$('qbG').hidden=false;return}}}catch(e){if(!me.dead)$('qbG').hidden=false;return}if(me.dead)return;removeEventListener('deviceorientation',me.on);removeEventListener('deviceorientationabsolute',me.on);if('ondeviceorientationabsolute' in window)addEventListener('deviceorientationabsolute',me.on);else addEventListener('deviceorientation',me.on)};
+  const locate=()=>{const no=()=>{if(me.dead)return;if(me.q==null)me.no=1;$('qbG').hidden=false;say2()};if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{if(!me.dead&&!me.pickd)at(p.coords.latitude,p.coords.longitude)},no,{enableHighAccuracy:false,timeout:12000,maximumAge:6e5})};
+  if(sv)at(sv[0],sv[1],sv[2]);me.wait=1;setTimeout(()=>{me.wait=0;if(me.h==null)say2()},2500);
+  compass();locate();me.raf=requestAnimationFrame(spin);
+  $('qbG').onclick=()=>{$('qbG').hidden=true;me.no=0;me.pickd=0;compass();locate();say2()};$('qbC').onchange=e=>{const c=QBC[+e.target.value];if(e.target.value===''||!c)return;me.pickd=1;at(+c[1],+c[2],c[0])}}
+
 // ---------- COMMON PHRASES ----------
-let PH=[],QV=[],FS=[];
+let PH=[],QV=[],FS=[],SLD=null;
 async function startPhrase(i){
   showLesson('<div class="load">Getting your lesson ready…</div>');
   const it=PH.slice(i*6,i*6+6),idx=it.map((_,j)=>i*6+j);const ay={};
@@ -2214,7 +2291,7 @@ function remAsk(){const now=Date.now();if(st.remT||st.lessons<2||(st.remA||0)>=2
   $('rmY').onclick=()=>{const t=$('rmT').value||h;hidePop();addReminder(t)};$('rmN').onclick=hidePop;return true}
 
 // ---------- WELCOME BACK: once a day when Iqra is opened, after the hadith. What's new comes first if something was added, and an evening nudge if the streak is about to run out ----------
-const NEWS={v:126,L:[['📖','The real Madinah page','Same words on every line as the printed Mushaf, with every mark clear of the letters.'],['🧩','Hear it, build it in English','A new kind of question in every Learn Arabic quiz.'],['💥','More life in the quizzes','New animations, new endings and a kinder screen for your mistakes.'],['🔼','More room to read','Tap the arrow in the Mushaf to tuck the top bar away.']]};
+const NEWS={v:131,L:[['🤲','Understand your salah','Learn what you say in prayer, word by word, with the hadith for each part.'],['🕋','Qibla pointer','Turn until the arrow goes green. It works without internet once it knows where you are.'],['✨','Fresh look for "On fire!"','New bursts of light in the quizzes.']]};
 const dayGap=()=>{if(!st.last)return 0;const[a,b]=[st.last,today()].map(d=>{const[y,m,q]=d.split('-').map(Number);return new Date(y,m-1,q,12)});return Math.round((b-a)/864e5)};
 function newsPop(auto){st.nwV=NEWS.v;save();showPop(`<div class="card wb"><div class="wbH">${hud(74,'happy')}<h2>New in Iqra</h2></div><ul class="wbL">${NEWS.L.map(x=>`<li><span aria-hidden="true">${x[0]}</span><div><b>${x[1]}</b><small>${x[2]}</small></div></li>`).join('')}</ul><button class="btn g full" id="wbN">Nice one</button></div>`);$('wbN').onclick=()=>{hidePop();if(auto)setTimeout(welcome,300)}}
 function welcome(){if(!freeNow()||st.gd!==1)return;if(!st.lessons){st.nwV=NEWS.v;return}
@@ -2408,7 +2485,7 @@ const picOf=(m,kd)=>{const k=picKey(m);return kd==='f'?PICS[k]||'':kd==='w'&&WPI
 const picClash=(a,b)=>a===b||PLIKE.some(g=>g.includes(a)&&g.includes(b));
 const picHtml=p=>/^\d+$/.test(p)?`<span class="picn">${p}</span>`:p;
 let WBWR=null,FVR=null;
-const canHear=(a,kd)=>kd==='x'?false:kd==='w'?!!(WBWR&&wbwKey(WBWR,a)):kd==='p'?PH.some(p=>p[0]===a):!!(FVR&&(FVR.w[kd==='l'?'#'+a:fsStop(a)])||(FSVO.length&&kd==='f'));
+const canHear=(a,kd)=>kd==='x'?false:kd==='w'?!!(WBWR&&wbwKey(WBWR,a)||SLD&&FVR&&FVR.w['~'+a]):kd==='p'?PH.some(p=>p[0]===a):!!(FVR&&(FVR.w[kd==='l'?'#'+a:fsStop(a)])||(FSVO.length&&kd==='f'));
 // letters that sound close, so a listening question never asks you to split hairs
 const LLIKE=['تطد','سصث','حهخ','ذزظضد','كق','اعء','غخر'];
 const mParts=m=>nm(m).split(/\s*[\/,]\s*/).filter(Boolean);
@@ -2636,8 +2713,8 @@ const recapDue=area=>{fsMemFix();const m=st.mem||{},now=Date.now();return Object
 function fsMemFix(){if(!FS.length||!st.mem||st.fsmem===2)return;const F=new Set(FS.flatMap(u=>[...u.L.flat(),...(u.nw||[])]).map(x=>x[0]+'|'+x[1]));for(const k of Object.keys(st.mem)){if(k.startsWith('w|')&&F.has(k.slice(2))){st.mem['f|'+k.slice(2)]=st.mem[k];delete st.mem[k]}}st.fsmem=2;save()}
 // every 4 quizzes in a course, offer a knowledge check on everything so far
 const KCN=4;
-function kcCount(m){if(!['a','q','t','ph','qv','fs'].includes(m.kind))return;const a=m.kind==='fs'?'fs':'q';st.kc=st.kc||{};st.kc[a]=(st.kc[a]||0)+1}
-function kcAsk(m){if(!m||!['a','q','t','ph','qv','fs'].includes(m.kind))return;const a=m.kind==='fs'?'fs':'q',ar=a==='fs'?'fs':'';if(!m||!st.kc||(st.kc[a]||0)<KCN||Object.keys(st.mem||{}).filter(k=>inArea(k,ar)).length<8)return;
+function kcCount(m){if(!['a','q','t','ph','qv','sl','fs'].includes(m.kind))return;const a=m.kind==='fs'?'fs':'q';st.kc=st.kc||{};st.kc[a]=(st.kc[a]||0)+1}
+function kcAsk(m){if(!m||!['a','q','t','ph','qv','sl','fs'].includes(m.kind))return;const a=m.kind==='fs'?'fs':'q',ar=a==='fs'?'fs':'';if(!m||!st.kc||(st.kc[a]||0)<KCN||Object.keys(st.mem||{}).filter(k=>inArea(k,ar)).length<8)return;
   showPop(`<div class="card" style="border:0;box-shadow:0 8px 30px #0003;text-align:center">${hud(96,'happy')}<b style="font-size:22px;display:block;margin-top:6px">Knowledge check!</b><div class="note" style="margin-top:4px">10 questions from your past quizzes. See how much you still remember.</div><button class="btn g full" id="kcY" style="margin-top:14px">Test me</button><button class="btn ghost full" id="kcN" style="margin-top:8px">Not now</button></div>`);
   $('kcY').onclick=()=>{st.kc[a]=0;save();hidePop();startRecap(ar)};$('kcN').onclick=()=>{st.kc[a]=KCN-2;save();hidePop()}}
 function startRecap(area){memBackfill();const q=recapPick(10,[],area);if(q.length<3)return toast('Finish a few lessons first, then come back to recap');showLesson('');run(q,{kind:'rev',i:0,area:area||''})}
@@ -2645,7 +2722,7 @@ function startRecap(area){memBackfill();const q=recapPick(10,[],area);if(q.lengt
 const arIn=t=>esc(t).replace(/[\u0600-\u06FF][\u0600-\u06FF\s]*[\u0600-\u06FF]|[\u0600-\u06FF]/g,m=>`<span class="qr arin">${m}</span>`);
 function recapSay(){const n=(R.rkn||new Set()).size,m=[...(R.miss||new Map()).values()];return !n?'Practice makes perfect.':!m.length?`You remembered all ${n}!`:`You remembered ${n-m.length} of ${n}. The rest will come back soon.${m.filter(Boolean).slice(0,4).map(t=>`<br><bdi dir="ltr">${arIn(t)}</bdi>`).join('')}`}
 // ---------- SHORT QUIZZES: a lesson is split into quizzes of 7 to 10 questions. A few new words at a time first, then a mastery quiz that mixes the whole lesson and asks harder ----------
-const CORE=['a','q','t','ph','qv','fs'],QLO=9,QHI=10;
+const CORE=['a','q','t','ph','qv','sl','fs'],QLO=9,QHI=10;
 const qN=ex=>ex.filter(x=>!isCard(x)).length;
 function partsOf(ex,kind){const ks=ex.filter(x=>x.k&&x.t==='intro').map(x=>x.k),same=(x,k)=>x.t==='arr'&&x.ar&&bareW(x.ans.join(' '))===bareW(k[0].replace(/[،؟.!:]/g,' ').split(/\s+/).filter(Boolean).join(' '));
   const isK=x=>x.t==='mcq'&&!x.rk&&!x.showHtml&&!x.long&&ks.some(k=>(x.show===k[0]&&x.ans===k[1])||(x.ans===k[0]&&(x.optQr||x.optAr)));
@@ -2673,17 +2750,17 @@ function partPick(ex,meta,rep){const k=ptKey(meta)+(rep?'r':'');st.pt=st.pt||{};
   st.pt[k]=rec;save();const q=c[rec.d]||c[0];meta.p=rec.d;meta.P=rec.P;meta.pk=k;meta.m=q.m?1:0;meta.w=q.w.map(w=>w[0]);ex.length=0;ex.push(...q.x);drill(ex,meta.kind);topUp(ex,q.w,q.m);enAdd(ex,meta,q)}
 function partDone(m){if(!m.pk)return true;const p=st.pt[m.pk];if(m.p<m.P-1){if(p&&p.i===m.i)p.d=m.p+1;return false}delete st.pt[m.pk];return true}
 const learnt=m=>{const w=new Set(m.w||[]);return(m.learn||[]).filter(k=>{const x=k.startsWith('v:')?VOC[+k.slice(2)]:k.startsWith('l:')?LET[+k.slice(2)]:k.startsWith('p:')?PH[+k.slice(2)]:/^[fw]\|/.test(k)?[k.split('|')[1]]:null;return x&&w.has(x[0])})};
-function goLesson(m){if(m.kind==='a')startArabic(m.i);else if(m.kind==='q')startQuran(m.n,m.i);else if(m.kind==='t')startTajweed(m.i);else if(m.kind==='ph')startPhrase(m.i);else if(m.kind==='qv')startQV(m.i);else if(m.kind==='fs')startFS(m.i)}
+function goLesson(m){if(m.kind==='a')startArabic(m.i);else if(m.kind==='q')startQuran(m.n,m.i);else if(m.kind==='t')startTajweed(m.i);else if(m.kind==='ph')startPhrase(m.i);else if(m.kind==='qv')startQV(m.i);else if(m.kind==='sl')startSL(m.i);else if(m.kind==='fs')startFS(m.i)}
 function nextQuiz(m){const f=m.p+2===m.P;showPop(`<div class="card" style="text-align:center">${hud(84,'happy')}<b style="font-size:20px;display:block;margin-top:6px">${f?'One quiz left in this lesson':'Quiz '+(m.p+2)+' of '+m.P}</b><div class="note" style="margin-top:4px">${f?'It mixes everything from this lesson to make it stick.':'A few more new words, 7 to 10 questions.'}</div><button class="btn g full" id="nqY" style="margin-top:14px">Carry on</button><button class="btn ghost full" id="nqN" style="margin-top:8px">Later</button></div>`);
   $('nqY').onclick=()=>{hidePop();goLesson(m)};$('nqN').onclick=hidePop}
-const isRep=m=>m.kind==='a'?m.i<st.a:m.kind==='t'?m.i<(st.tj||0):m.kind==='ph'?m.i<(st.ph||0):m.kind==='qv'?m.i<(st.qv||0):m.kind==='fs'?m.i<(st.fs||0):m.kind==='q'?m.i<(st.q[m.n]||0):false;
+const isRep=m=>m.kind==='a'?m.i<st.a:m.kind==='t'?m.i<(st.tj||0):m.kind==='ph'?m.i<(st.ph||0):m.kind==='qv'?m.i<(st.qv||0):m.kind==='sl'?m.i<(st.sl||0):m.kind==='fs'?m.i<(st.fs||0):m.kind==='q'?m.i<(st.q[m.n]||0):false;
 function run(ex,meta){
   memBackfill();
   if(CORE.includes(meta.kind))partPick(ex,meta,isRep(meta));
   // mix questions from past quizzes into every normal lesson: one to warm up, the rest spread through to the end
-  if(['a','q','t','ph','qv','fs'].includes(meta.kind)){const ar=meta.kind==='fs'?'fs':'',have=Object.keys(st.mem||{}).filter(k=>inArea(k,ar)).length,rq=recapPick(have<5?0:qN(ex)<=7&&have>=12?2:1,meta.learn,ar);if(rq.length){const endAt=ex.findIndex(x=>x.end);const L=endAt<0?ex.length:endAt;
+  if(['a','q','t','ph','qv','sl','fs'].includes(meta.kind)){const ar=meta.kind==='fs'?'fs':'',have=Object.keys(st.mem||{}).filter(k=>inArea(k,ar)).length,rq=recapPick(have<5?0:qN(ex)<=7&&have>=12?2:1,meta.learn,ar);if(rq.length){const endAt=ex.findIndex(x=>x.end);const L=endAt<0?ex.length:endAt;
     const spots=[[],[.7],[.4,1],[0,.5,1],[0,.35,.7,1],[0,.3,.55,.8,1]][rq.length].map(f=>Math.floor(L*f));rq.map((q,j)=>[q,spots[j]]).reverse().forEach(([q,at])=>{while(ex[at-1]&&ex[at-1].k&&ex[at-1].t==='intro'&&at<ex.length)at++;ex.splice(at,0,q)})}}
-  if(['a','q','t','ph','qv','fs'].includes(meta.kind))pace(ex);
+  if(['a','q','t','ph','qv','sl','fs'].includes(meta.kind))pace(ex);
   if(meta.kind==='fs'&&qN(ex)<QHI)sayMix(ex,learnt(meta));
   hTick();
   {const seen=new Set();for(const x of ex){const r=x.listenAy||x.ref||(x.n&&x.a?x.n+':'+x.a:'');if(r&&/^\d+:\d+$/.test(r)&&!seen.has(r)){seen.add(r);const[s1,a1]=r.split(':').map(Number);prefetch(s1,a1)}}}
@@ -2857,7 +2934,7 @@ function finish(){
   $('lPrev').hidden=true;rvClose();
   R.state='ended';R.ended=true;const m=R.meta;
   if(R.jump){const tot=R.total||10,right=tot-R.wrong,pc=Math.round(Math.max(0,right)/tot*100),pass=pc>=75;$('lBar').style.width='100%';$('lf').className='lf';
-    if(pass){if(m.area==='t')st.tj=Math.max(st.tj||0,m.to);else if(m.area==='ph')st.ph=Math.max(st.ph||0,m.to);else if(m.area==='qv')st.qv=Math.max(st.qv||0,m.to);else if(m.area==='fs')st.fs=Math.max(st.fs||0,m.to);else if(m.area==='q')st.q[m.n]=Math.max(st.q[m.n]||0,m.to);else st.a=Math.max(st.a,m.to);
+    if(pass){if(m.area==='t')st.tj=Math.max(st.tj||0,m.to);else if(m.area==='ph')st.ph=Math.max(st.ph||0,m.to);else if(m.area==='qv')st.qv=Math.max(st.qv||0,m.to);else if(m.area==='fs')st.fs=Math.max(st.fs||0,m.to);else if(m.area==='sl')st.sl=Math.max(st.sl||0,m.to);else if(m.area==='q')st.q[m.n]=Math.max(st.q[m.n]||0,m.to);else st.a=Math.max(st.a,m.to);
       st.onb=1;addXp(20);st.gems+=10;memAdd(m.learn);bar()}else fxFail();
     $('ex').innerHTML=`<div class="${pass?'fin':'end ex'}">${pass?finStage('var(--gold)'):hud(150)}<h2>${pass?'Test passed!':'Not this time'}</h2><p class="sub">You got <b>${pc}%</b>. ${pass?'You\'ve jumped ahead and this stage is unlocked. +20 XP, +10 gems.':'You need 75% to jump. Do the lessons before this one and try again.'}</p></div>`;
     $('chk').textContent='Continue';$('chk').className='btn '+(pass?'g':'r');$('chk').disabled=false;R.state='fin';if(pass){finShow(1);if(!st.dev)R.endSpin=1}return}
@@ -2865,16 +2942,17 @@ function finish(){
   addXp(xp);st.gems+=gems;st.lessons++;if(!st.dev&&m.kind!=='rec')R.endSpin=1;if(perfect)st.perfect++;
   if(st.last!==today()){st.streak=st.last===yest()?st.streak+1:1;st.last=today();st.best=Math.max(st.best||0,st.streak);st.days=[...(st.days||[]).filter(x=>x!==today()),today()].slice(-120);R.streakNew=1}
   const whole=partDone(m);memAdd(whole?m.learn:learnt(m));
-  const before={a:st.a,tj:st.tj||0,ph:st.ph||0,qv:st.qv||0,fs:st.fs||0,q:m.n?(st.q[m.n]||0):0};
+  const before={a:st.a,tj:st.tj||0,ph:st.ph||0,qv:st.qv||0,fs:st.fs||0,sl:st.sl||0,q:m.n?(st.q[m.n]||0):0};
   if(whole){
   if(m.kind==='a'&&m.i===st.a)st.a++;
   if(m.kind==='t'&&m.i===(st.tj||0))st.tj=m.i+1;
   if(m.kind==='ph'&&m.i===(st.ph||0))st.ph=m.i+1;
   if(m.kind==='fs'&&m.i===(st.fs||0))st.fs=m.i+1;
+  if(m.kind==='sl'&&m.i===(st.sl||0))st.sl=m.i+1;
   if(m.kind==='qv'&&m.i===(st.qv||0)){st.qv=m.i+1;const cv=qvCov(st.qv);if(cv)setTimeout(()=>toast(`You now know the words that make up ${Math.round(cv)}% of the Quran!`),900)}
   if(m.kind==='q'&&m.i===(st.q[m.n]||0))st.q[m.n]=m.i+1;
   }
-  if(['a','q','t','ph','qv','fs'].includes(m.kind))tdMark('les');if(m.kind==='rev')tdMark('rv');
+  if(['a','q','t','ph','qv','sl','fs'].includes(m.kind))tdMark('les');if(m.kind==='rev')tdMark('rv');
   R.gift=giftDue();if(whole)kcCount(m);
   {const c=certCheck(m,before);if(c){st.certs=st.certs||[];if(!st.certs.some(x=>x.id===c.id)){c.date=today();st.certs.push(c);R.certNew=c}}}
   bar();
@@ -2888,7 +2966,7 @@ function finish(){
   R.state='fin';
 }
 
-if(/selftest/.test(location.search)){window.__fs=folSum;window.__iq={hTick,heartSpin,get RCO(){return RCO},t3Say,HAD,hdShow,tdSteps,tdG,planNow,planGo,wkGo,wkAdd,sayPractice,sayRec,get T3(){return T3},erAdd,erOk,erDue,ersOpen,frAdd,frCode,addXp,wkKey,remAsk,tcOpen,folSum,get ME(){return ME},startArabic,startQV,startFS,startPhrase,startTajweed,startQuran,startRecap,get MST(){return MST_X},get TL(){return TL},surah,tlLoad,get FOL(){return FOL},streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
+if(/selftest/.test(location.search)){window.__fs=folSum;window.__iq={hTick,heartSpin,get RCO(){return RCO},t3Say,HAD,hdShow,tdSteps,tdG,planNow,planGo,wkGo,wkAdd,sayPractice,sayRec,get T3(){return T3},erAdd,erOk,erDue,ersOpen,frAdd,frCode,addXp,wkKey,remAsk,tcOpen,folSum,get ME(){return ME},startArabic,startQV,startFS,startPhrase,startTajweed,startQuran,startRecap,startSL,qbAng,qbVar,qbKm,qbOpen,slSheet,get SLD(){return SLD},get MST(){return MST_X},get TL(){return TL},surah,tlLoad,get FOL(){return FOL},streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
 
 // things ease into place as you scroll to them. They only move, never fade out, and what's already on screen is left alone
 {const what='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .kp>div,.tab.on .shopi';let io=null,seen=new WeakSet(),shown=new WeakMap(),lastY=scrollY,dir=1,W=innerWidth,wt;const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -2902,7 +2980,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // ---------- BOOT ----------
 (async()=>{
   bar();
-  try{[SUR,VOC,PH,QV]=await Promise.all([getJ('data/surahs.json'),getJ('data/words.json'),getJ('data/phrases.json').catch(()=>[]),getJ('data/qv.json').catch(()=>[]),getJ('data/fusha.json').catch(()=>[])]).then(r=>{FS=r[4];return r.slice(0,4)})}
+  try{[SUR,VOC,PH,QV]=await Promise.all([getJ('data/surahs.json'),getJ('data/words.json'),getJ('data/phrases.json').catch(()=>[]),getJ('data/qv.json').catch(()=>[]),getJ('data/fusha.json').catch(()=>[]),getJ('data/salah.json').catch(()=>null)]).then(r=>{FS=r[4];SLD=r[5];return r.slice(0,4)})}
   catch(e){$('path').innerHTML='<p class="sub">Couldn\'t load the lessons. Check your connection and reload.</p>';return}
   buildLessons();renderPath();
   surah(1).catch(()=>{});
@@ -2913,7 +2991,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v130'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v131'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
