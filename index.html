@@ -475,7 +475,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 #hsp h2{font-size:32px;margin:0}.hbig{position:relative;width:250px;height:250px;margin:10px 0;animation:hbeat .5s ease-in-out infinite alternate}.hbig>svg{width:100%;height:100%;filter:drop-shadow(0 10px 18px #ff5a3c55)}@keyframes hbeat{to{transform:scale(1.06)}}
 .hwin{position:absolute;left:50%;top:50%;scale:.86;width:110px;height:110px;margin:-55px 0 0 -55px;overflow:hidden;border:4px solid #fff;border-radius:24px;background:#c93a20}#hreel b{display:block;height:110px;font:800 78px/110px Readex Pro,system-ui,sans-serif;color:#fff}#hsp:not(.hit) #hreel{will-change:transform}
 #hsp.hit .hbig{animation:smHit .5s cubic-bezier(.2,1.5,.4,1)}#hsp.hit h2{color:var(--coral);animation:smHit .5s}.hfly{position:absolute;left:0;top:0;width:56px;height:56px;pointer-events:none;z-index:3}.hfly svg{width:100%;height:100%}#ls .lh{z-index:21}
-#hdots{position:absolute;right:0;top:100%;margin-top:3px;display:flex;gap:3px}#hdots[hidden]{display:none}#hdots u{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}#hdots u.on{background:var(--gold);transform:scale(1.15)}#ls .hearts{position:relative}#ls .hearts.bump{animation:hbmp .35s}@keyframes hbmp{40%{transform:scale(1.35)}}.hminus{position:absolute;left:2px;top:24px;font-style:normal;font-weight:800;font-size:20px;color:var(--coral);pointer-events:none;animation:hmin .9s ease-out both}@keyframes hmin{to{transform:translateY(34px);opacity:0}}
+#hdots{position:absolute;left:0;right:0;top:100%;margin-top:4px;height:6px;border-radius:4px;background:var(--line);overflow:hidden}#hdots[hidden]{display:none}#hdots u{display:block;height:100%;border-radius:4px;background:var(--gold);transition:width .35s}#ls .hearts{position:relative}#ls .hearts.bump{animation:hbmp .35s}@keyframes hbmp{40%{transform:scale(1.35)}}.hminus{position:absolute;left:2px;top:24px;font-style:normal;font-weight:800;font-size:20px;color:var(--coral);pointer-events:none;animation:hmin .9s ease-out both}@keyframes hmin{to{transform:translateY(34px);opacity:0}}
 .hwait{display:flex;align-items:center;justify-content:center;gap:14px;border:2px solid var(--line);border-radius:20px;background:var(--panel);padding:14px;margin:6px 0 14px}.hwait svg{width:52px;height:52px}.hwait span{text-align:start}.hwait small{display:block;color:var(--mute)}.hwait b{font-size:34px;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){#hsp,#hsp *{animation:none!important}}
 /* fast double taps must not zoom the page; the mushaf handles its own pinch */
@@ -865,19 +865,19 @@ function confetti(){const c=['#f2b632','#22a06b','#1f3c99','#ff5a3c','#2fb3e8'];
 const hud=(w,cls='')=>`<svg width="${w}" height="${w}" class="hud ${cls}" aria-label="Hudhud the hoopoe"><use href="#hud"/></svg>`;
 
 // ---------- HEARTS ----------
-// HMAX at most. Every quiz question uses one, a free 1 to 4 come back for every HEVERY right in a row, one more every hour, HEND[0] to HEND[1] for finishing any quiz, and revising old words is free. Nothing is ever staked
-const HMAX=23,HEVERY=5,HOUR=36e5,HEND=[1,4];
+// HMAX at most. Every quiz question uses one, a free HEND[0] to HEND[1] come back for every HEVERY right in a row and for finishing any quiz, one more every hour, and revising old words is free. Nothing is ever staked
+const HMAX=23,HEVERY=10,HOUR=36e5,HEND=[1,3];
 function hTick(){const n=Date.now();if(st.hv!==HMAX){st.hearts=HMAX;st.hT=n;st.hq=0;st.hv=HMAX;delete st.xh;delete st.heartT}
   if(st.hearts>=HMAX){st.hearts=HMAX;st.hT=n;return}if(!(st.hT<=n))st.hT=n;const k=Math.floor((n-st.hT)/HOUR);if(k>0){st.hearts=Math.min(HMAX,st.hearts+k);st.hT=st.hearts>=HMAX?n:st.hT+k*HOUR}}
 const hNext=()=>{const s=Math.max(0,Math.ceil((st.hT+HOUR-Date.now())/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const hShow=()=>{if(!$('hsp'))$('lHt').textContent=st.dev?'∞':st.hearts};
 const hBump=()=>{const h=document.querySelector('#ls .hearts');h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump')};
 const hFree=m=>!!(st.dev||m&&(m.kind==='rev'||m.kind==='rec'));
-function hDots(){const h=document.querySelector('#ls .hearts');let d=$('hdots');if(!d){d=document.createElement('i');d.id='hdots';d.setAttribute('aria-hidden','true');h.appendChild(d)}d.hidden=hFree(R&&R.meta);d.innerHTML=Array.from({length:HEVERY},(_,i)=>`<u class="${i<(st.hq||0)?'on':''}"></u>`).join('')}
+function hDots(){const h=document.querySelector('#ls .hearts');let d=$('hdots');if(!d){d=document.createElement('i');d.id='hdots';d.setAttribute('aria-hidden','true');h.appendChild(d)}d.hidden=hFree(R&&R.meta);d.innerHTML=`<u style="width:${Math.min(100,(st.hq||0)/HEVERY*100)}%"></u>`}
 function hSpend(ok){if(hFree(R&&R.meta))return;hTick();st.hearts=Math.max(0,st.hearts-1);st.hq=ok?(st.hq||0)+1:0;hDots();bar();if(calmMotion())return;hBump();const m=document.createElement('i');m.className='hminus';m.textContent='-1';document.querySelector('#ls .hearts').appendChild(m);setTimeout(()=>m.remove(),900)}
 // the numbers roll inside a big heart, slow down and land, then that many hearts fly up to the counter
 function heartSpin(then,end){hTick();if(!end)st.hq=0;const room=HMAX-st.hearts;if(room<1){save();hDots();return then()}
-  const[lo,hi]=end?HEND:[1,4],K=hi-lo+1,from=st.hearts,n=Math.min(room,lo+Math.floor(Math.random()*K)),N=26,H=110,seq=[];for(let i=0;i<N-1;i++){let v;do v=lo+Math.floor(Math.random()*K);while(v===seq[i-1]||i===N-2&&v===n);seq.push(v)}seq.push(n);
+  const[lo,hi]=HEND,K=hi-lo+1,from=st.hearts,n=Math.min(room,lo+Math.floor(Math.random()*K)),N=26,H=110,seq=[];for(let i=0;i<N-1;i++){let v;do v=lo+Math.floor(Math.random()*K);while(v===seq[i-1]||i===N-2&&v===n);seq.push(v)}seq.push(n);
   stopPlay();bdStop();const o=document.createElement('div');o.id='hsp';o.style.top=document.querySelector('#ls .lh').offsetHeight+'px';
   o.innerHTML=`<div><h2 id="hspT" role="status">${end?'Quiz finished!':HEVERY+' right in a row!'}</h2><div class="hbig"><svg aria-hidden="true"><use href="#iheart"/></svg><div class="hwin" aria-hidden="true"><div id="hreel">${seq.map(k=>`<b>${k}</b>`).join('')}</div></div></div><p class="sub" id="hspS">How many hearts will you get?</p></div><button class="btn g full" id="hspC" disabled>Continue</button>`;
   $('ls').appendChild(o);st.hearts+=n;bar();$('lHt').textContent=from;
@@ -900,7 +900,7 @@ function holdPut(){try{const{q,fix,run,off,pos,total,meta,wrong,answered,practic
 const holdDrop=()=>{try{localStorage.removeItem('iqraHold')}catch(e){}};
 function holdGet(m){try{const h=JSON.parse(localStorage.getItem('iqraHold')||'null');if(!h)return null;if(Date.now()-h.at>2592e5){holdDrop();return null}return['kind','i','n','to','area','p','pk'].every(k=>h.meta[k]===m[k])&&h.q.length+h.fix.length?h:null}catch(e){return null}}
 // what the heart at the top opens
-function heartInfo(){hTick();showPop(`<div class="card" style="text-align:center"><svg width="84" height="84" aria-hidden="true"><use href="#iheart"/></svg><h2 style="margin:4px 0">${st.dev?'∞':st.hearts} of ${HMAX} hearts</h2><p class="sub" style="margin:0 0 6px" id="hiN"></p><p class="note">Each quiz question uses 1 heart. Get ${HEVERY} right in a row and a random 1 to 4 come back. You also get 1 back every hour, and ${HEND[0]} to ${HEND[1]} when you finish a quiz. Revising old words is free. Reading, listening and reciting never use hearts.</p>${st.hearts<HMAX&&revOk('')?`<button class="btn g full" id="hiR" style="margin-top:12px">Revise for ${HEND[0]} to ${HEND[1]} hearts</button>`:''}<button class="btn ghost full" id="hiX" style="margin-top:8px">Close</button></div>`);$('hiX').onclick=hidePop;if($('hiR'))$('hiR').onclick=()=>{hidePop();startRecap('')};
+function heartInfo(){hTick();showPop(`<div class="card" style="text-align:center"><svg width="84" height="84" aria-hidden="true"><use href="#iheart"/></svg><h2 style="margin:4px 0">${st.dev?'∞':st.hearts} of ${HMAX} hearts</h2><p class="sub" style="margin:0 0 6px" id="hiN"></p><p class="note">Each quiz question uses 1 heart. Get ${HEVERY} right in a row and a random ${HEND[0]} to ${HEND[1]} come back. You also get 1 back every hour, and ${HEND[0]} to ${HEND[1]} when you finish a quiz. Revising old words is free. Reading, listening and reciting never use hearts.</p>${st.hearts<HMAX&&revOk('')?`<button class="btn g full" id="hiR" style="margin-top:12px">Revise for ${HEND[0]} to ${HEND[1]} hearts</button>`:''}<button class="btn ghost full" id="hiX" style="margin-top:8px">Close</button></div>`);$('hiX').onclick=hidePop;if($('hiR'))$('hiR').onclick=()=>{hidePop();startRecap('')};
   const f=()=>{const e=$('hiN');if(!e||!$('pop').classList.contains('on'))return clearInterval(iv);const b=st.hearts;hTick();if(b!==st.hearts){clearInterval(iv);bar();return heartInfo()}e.textContent=st.hearts>=HMAX?'You\'re full.':'Next heart in '+hNext()},iv=setInterval(f,1000);f()}
 document.addEventListener('click',e=>{if(e.target.closest('#heartB'))heartInfo()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bar()});
@@ -1263,7 +1263,7 @@ function renderMe(){
   <h3>Achievements</h3><div class="badges">${B.map(b=>`<div class="badge ${b[2]?'got':''}"><b>${b[2]?'★ ':''}${b[0]}</b><span class="note">${b[1]}</span></div>`).join('')}</div>
   <h3>Daily reminder</h3><p class="sub">Get a reminder on your phone every day so you keep your streak. It's added to your phone's calendar with an alert.</p>
   <div class="row" style="align-items:center"><input id="remT" type="time" value="${st.remT||'18:00'}" style="font:800 18px Readex Pro,system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)"><button class="btn g" id="remB">⏰ Add daily reminder</button></div>
-  <h3>Hearts and gems</h3><p class="sub">You can hold up to 23 hearts. Each quiz question uses 1. Get 5 right in a row and a random 1 to 4 come back. You also get 1 back every hour, and another 1 to 4 when you finish a quiz. Revising old words is free. With none left, new questions wait, but your place is saved. You can also fill up with gems in the shop. Reading, listening and reciting never use hearts. You earn gems from lessons and chests, and spend them on power-ups in the shop. You also get a free power-up as a gift every few lessons.</p>
+  <h3>Hearts and gems</h3><p class="sub">You can hold up to 23 hearts. Each quiz question uses 1. Get 10 right in a row and a random 1 to 3 come back. You also get 1 back every hour, and 1 to 3 when you finish a quiz. Revising old words is free. With none left, new questions wait, but your place is saved. You can also fill up with gems in the shop. Reading, listening and reciting never use hearts. You earn gems from lessons and chests, and spend them on power-ups in the shop. You also get a free power-up as a gift every few lessons.</p>
   <h3>Starting level</h3>${levelPicker(0)}
   <h3>Guide</h3><button class="recCard" id="gdB"><span class="mc">🧭</span><span><b>How Iqra works</b><small>Goes through every button and what it does. About a minute</small></span></button>
   <h3>Settings</h3><div class="row"><button class="btn ghost" id="sfxB">Sound effects: ${st.sfx?'on':'off'}</button><button class="btn ghost" id="birdB">Hudhud in quizzes: ${st.bird!==0?'on':'off'}</button><button class="btn ghost" id="rst">Reset progress</button></div>
@@ -2189,7 +2189,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout
 // ---------- FIRST-TIME GUIDE: lights up each button in turn. Only for new people, can be skipped on any step, and can be replayed from Me ----------
 const TOUR=[
  [0,0,'Welcome to Iqra!','I\'ll show you what each button does. It takes about a minute, and you can skip it whenever you like.'],
- ['tLearn','.top .st','Streak, gems and hearts','The flame counts your days in a row. Gems buy power-ups: tap them to open the shop. Each quiz question uses 1 of your 23 hearts. You win some back for 5 right in a row and for finishing a quiz, plus 1 every hour.'],
+ ['tLearn','.top .st','Streak, gems and hearts','The flame counts your days in a row. Gems buy power-ups: tap them to open the shop. Each quiz question uses 1 of your 23 hearts. You win some back for 10 right in a row and for finishing a quiz, plus 1 every hour.'],
  ['tLearn','#tdTop .tdC','Today','Not sure what to do? Tap Start here. It shows what to do today and ticks things off as you go.'],
  ['tLearn','.goal','Daily chest','Lessons give you XP. Get 30 in a day and the chest opens with a prize.'],
  ['tLearn','#path .node.cur','Your lessons','Tap the glowing one to start. Finish it and the next one opens.'],
@@ -2529,7 +2529,7 @@ function startRecap(area){memBackfill();const q=recapPick(10,[],area);if(q.lengt
 const arIn=t=>esc(t).replace(/[\u0600-\u06FF][\u0600-\u06FF\s]*[\u0600-\u06FF]|[\u0600-\u06FF]/g,m=>`<span class="qr arin">${m}</span>`);
 function recapSay(){const n=(R.rkn||new Set()).size,m=[...(R.miss||new Map()).values()];return !n?'Practice makes perfect.':!m.length?`You remembered all ${n}!`:`You remembered ${n-m.length} of ${n}. The rest will come back soon.${m.filter(Boolean).slice(0,4).map(t=>`<br><bdi dir="ltr">${arIn(t)}</bdi>`).join('')}`}
 // ---------- SHORT QUIZZES: a lesson is split into quizzes of 7 to 10 questions. A few new words at a time first, then a mastery quiz that mixes the whole lesson and asks harder ----------
-const CORE=['a','q','t','ph','qv','fs'],QLO=7,QHI=10;
+const CORE=['a','q','t','ph','qv','fs'],QLO=9,QHI=10;
 const qN=ex=>ex.filter(x=>!isCard(x)).length;
 function partsOf(ex,kind){const ks=ex.filter(x=>x.k&&x.t==='intro').map(x=>x.k),same=(x,k)=>x.t==='arr'&&x.ar&&bareW(x.ans.join(' '))===bareW(k[0].replace(/[،؟.!:]/g,' ').split(/\s+/).filter(Boolean).join(' '));
   const isK=x=>x.t==='mcq'&&!x.rk&&!x.showHtml&&!x.long&&ks.some(k=>(x.show===k[0]&&x.ans===k[1])||(x.ans===k[0]&&(x.optQr||x.optAr)));
@@ -2783,7 +2783,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v121'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v122'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
