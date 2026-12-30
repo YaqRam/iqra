@@ -211,7 +211,8 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .tj-g{color:#119447}.tj-m{color:#d4372c}.tj-q{color:#1a9fd6}.tj-s{color:#9a9cab}.tj-h{color:#2f5fb3}.tj-a{color:#d9731f}
 .mwrap{position:fixed;inset:0 0 var(--navb,150px) 0;z-index:4;display:flex;flex-direction:column;background:#0d1f2f;color:#f4f4f6;overflow:hidden}
 html.topnav .mwrap{top:var(--navh,58px);padding-bottom:env(safe-area-inset-bottom)}html.tall .mwrap{bottom:auto;height:calc(var(--sh,800px) - var(--navh,58px) - 130px)}
-.mhd{position:relative;flex:none;z-index:4}
+.mhd{position:relative;flex:none;z-index:4;background:#14293c}
+.mfold{display:grid;place-items:center;width:100%;height:22px;background:#14293c;color:#cfe0ee;position:relative;border-radius:0;padding:0}.mfold::before{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;width:120px;transform:translateX(-50%)}.mfold span{display:grid;place-items:center;width:64px;height:18px;border:1px solid #4a6b88;border-radius:10px;background:#1c364d;transition:transform .15s}.mfold:active span{transform:scale(.92)}.mfold svg{transition:transform .25s}.mhd .mbar{transition:margin-top .24s ease,opacity .2s}.mhd.up .mbar{opacity:0;visibility:hidden;pointer-events:none;transition:margin-top .24s ease,opacity .2s,visibility 0s .24s}.mhd.up .mfold svg{transform:rotate(180deg)}.mhd.up .mfold{height:calc(22px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}html.topnav .mhd.up .mfold{height:22px;padding-top:0}.mhd.pk{padding-bottom:22px}.mhd.pk .mfold{position:absolute;left:0;right:0;top:calc(100% + var(--ph,0px) - 22px);z-index:1;box-shadow:0 14px 24px #000a}@media(prefers-reduced-motion:reduce){.mhd .mbar,.mfold svg{transition:none!important}}
 .mbar{display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#14293c;color:#fff}html.topnav .mbar{padding-top:8px}
 .mtitle{flex:1;text-align:start;background:#1c364d;border:1px solid #2a435a;border-radius:12px;padding:6px 12px;min-height:50px;color:#fff}
 .mtitle b{display:block;font-size:17px}.mtitle small{color:#c7c7cc;font-size:13px}
@@ -1752,8 +1753,8 @@ async function renderMushaf(jump){
   try{if(!META)META=await getJ('data/meta.json');await surah(M.s)}catch(e){$('mv').innerHTML='<p class="sub">Couldn\'t load this surah. Check your connection.</p>';return}
   if(M.a>META[M.s][0].length)M.a=1;
   $('mv').innerHTML=`<div class="mwrap">
-   <div class="mhd"><div class="mbar"><button class="mic" id="mBackT" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="mtitle" id="mPick">${mHead(M.s,M.a)}</button><button class="mic" id="mSet" aria-label="Settings"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></div>
-   <div class="mpanel" id="mPanel" hidden></div></div>
+   <div class="mhd ${st.mup?'up':''}" id="mHd"><div class="mbar"><button class="mic" id="mBackT" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="mtitle" id="mPick">${mHead(M.s,M.a)}</button><button class="mic" id="mSet" aria-label="Settings"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></div>
+   <div class="mpanel" id="mPanel" hidden></div><button class="mfold" id="mFold" type="button"></button></div>
    <div class="mpage" id="mPg"></div>
    <div class="mpg"><button class="mbtn" data-mpg="-1">‹ Previous page</button><b id="mNo"></b><button class="mbtn" data-mpg="1">Next page ›</button></div>
    <div class="mtools"><button class="mic r ${bmHas(st.mp||{s:1,a:1})?'on':''}" id="mBm" aria-label="Bookmark this ayah"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6 3h12v18l-6-4.2L6 21z"/></svg></button><button class="mic r" id="mZm" aria-label="Zoom the page"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21M7.5 10.500h6M10.500 7.500v6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button><button class="mic r" id="mTr" aria-label="Translation on or off"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6 3h9l4 4v14H6zM9 10h7v1.6H9zm0 3.5h7v1.6H9zm0 3.5h5v1.6H9z"/></svg></button><button class="mic r ${st.mtj?'on':''}" id="mTj" aria-label="Tajweed colours on or off"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="7" cy="12" r="3.2" fill="#4db86a"/><circle cx="12" cy="7" r="3.2" fill="#e14b3c"/><circle cx="17" cy="12" r="3.2" fill="#5ec8f2"/><circle cx="12" cy="17" r="3.2" fill="#e8823a"/></svg></button>
@@ -1767,6 +1768,11 @@ V.addEventListener('touchstart',e=>{if(!e.target.closest('#mPg'))return;if(e.tou
 V.addEventListener('touchmove',e=>{if(d0&&e.touches.length===2){e.preventDefault();sw=Date.now();mZoom(z0*dist(e.touches)/d0)}},{passive:false});
 V.addEventListener('touchend',e=>{if(d0){sw=Date.now();if(e.touches.length<2)d0=0;return}if(!one)return;one=0;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy)&&Date.now()-t0<700){sw=Date.now();mTurn(dx>0?1:-1)}});
 V.addEventListener('click',e=>{if(Date.now()-sw<350&&e.target.closest('#mPg')){e.stopImmediatePropagation();e.preventDefault()}},true)}
+// the arrow under the top bar: tucks the whole bar away for more room to read, and brings it back
+function mFoldSet(){const h=$('mHd'),b=$('mFold'),p=$('mPanel');if(!h||!b)return;const up=!!st.mup;h.classList.toggle('up',up);h.querySelector('.mbar').style.marginTop=up?-h.querySelector('.mbar').offsetHeight+'px':'';h.classList.toggle('pk',!p.hidden);h.style.setProperty('--ph',p.hidden?'0px':p.offsetHeight+'px');
+  b.setAttribute('aria-expanded',String(!up));b.setAttribute('aria-label',up?'Show the top bar':'Hide the top bar');if(!b.firstChild)b.innerHTML='<span><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M3 9.5l7-6.5 7 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'}
+function mFold(up){const p=$('mPanel');if(p&&!p.hidden){p.hidden=true;navDrop('mpick')}st.mup=up?1:0;save();mFoldSet()}
+new MutationObserver(()=>{const p=$('mPanel');if(p&&p!==mFoldSet.p){mFoldSet.p=p;new MutationObserver(mFoldSet).observe(p,{attributes:true,attributeFilter:['hidden'],childList:true});mFoldSet()}}).observe($('mv')||document.body,{childList:true,subtree:!$('mv')});
 function mPick(){const p=$('mPanel'),M=st.mp||{s:1,a:1};if(!p.hidden){p.hidden=true;navDrop('mpick');return}p.hidden=false;navPush('mpick',()=>{const q=$('mPanel');if(q)q.hidden=true});scrollTo(0,0);setTimeout(()=>scrollTo(0,0),60);const n=SUR[M.s-1][5];
   p.innerHTML=`<div class="mctl"><label>Surah<select id="mS">${SUR.map(x=>`<option value="${x[0]}" ${x[0]===M.s?'selected':''}>${x[0]}. ${esc(x[2])} · ${esc(x[1])}</option>`).join('')}</select></label>
   <label>Ayah<select id="mA">${Array.from({length:n},(_,i)=>`<option value="${i+1}" ${i+1===M.a?'selected':''}>${i+1}</option>`).join('')}</select></label>
@@ -1844,7 +1850,7 @@ $('mv').addEventListener('pointermove',e=>{if(holdT&&holdXY&&Math.hypot(e.client
 $('mv').addEventListener('contextmenu',e=>{if(e.target.closest('#mv .ayah'))e.preventDefault()});
 $('mv').addEventListener('click',e=>{if(holdDone){holdDone=0;e.stopImmediatePropagation();e.preventDefault()}},true);
 $('mv').addEventListener('click',e=>{const M=st.mp||{s:1,a:1};const id=(e.target.closest('button')||{}).id;
-  if(id==='mPick')return mPick();if(id==='mSet')return mSettings();if(id==='mBackT')return navBack();if(id==='mBm')return bmToggle();
+  if(id==='mFold')return mFold(!st.mup);if(id==='mPick')return mPick();if(id==='mSet')return mSettings();if(id==='mBackT')return navBack();if(id==='mBm')return bmToggle();
   const bg=e.target.closest('[data-bmgo]');if(bg){const b=st.bm[+bg.dataset.bmgo];navDrop('mpick');return mGo({s:b.s,a:b.a})}
   const pg=e.target.closest('[data-mpg]');if(pg&&META)return mTurn(+pg.dataset.mpg);
   if(id==='mTj'){st.mtj=st.mtj?0:1;save();return renderMushaf(1)}
@@ -2230,7 +2236,7 @@ const TOUR=[
  ['tMe','nav [data-t=tMe]','Me','Your progress, friends\' scores, daily reminder and settings. This guide is in here too if you want it again.'],
  ['tLearn',0,'That\'s everything!','You can go through it again any time: Me, then Guide. Ready for a lesson?']];
 let GTR=null;
-function tourGo(replay){if(GTR)return;hidePop();stopPlay();const el=document.createElement('div');el.id='tour';el.innerHTML='<div id="trH"></div><div id="trB" role="dialog" aria-modal="true" aria-labelledby="trT"></div>';document.body.appendChild(el);if(!replay)st.gd=0;GTR={i:0,el,replay,n:0};navPush('tour',()=>tourEnd());tourStep(0);GTR.iv=setInterval(tourPos,200);addEventListener('resize',tourPos)}
+function tourGo(replay){if(GTR)return;if(st.mup)mFold(0);hidePop();stopPlay();const el=document.createElement('div');el.id='tour';el.innerHTML='<div id="trH"></div><div id="trB" role="dialog" aria-modal="true" aria-labelledby="trT"></div>';document.body.appendChild(el);if(!replay)st.gd=0;GTR={i:0,el,replay,n:0};navPush('tour',()=>tourEnd());tourStep(0);GTR.iv=setInterval(tourPos,200);addEventListener('resize',tourPos)}
 function tourEnd(start){if(!GTR)return;const t=GTR;GTR=null;clearInterval(t.iv);removeEventListener('resize',tourPos);navDrop('tour');t.el.remove();st.gd=1;save();goTab(t.replay&&!start?'tMe':'tLearn');if(start)startArabic(Math.min(st.a,LESS.length-1))}
 function tourStep(i){const t=GTR;if(!t)return;t.i=i;const[tab,,h,p]=TOUR[i],last=i===TOUR.length-1,B=$('trB');t.seen=0;t.at=Date.now();
   if(tab&&curTab()!==tab)goTab(tab);
@@ -2805,7 +2811,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v123'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v124'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
