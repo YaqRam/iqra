@@ -100,7 +100,7 @@ nav button{line-height:1.15;text-align:center;min-height:62px;display:flex;flex-
 nav button .ar{font-size:22px;line-height:1.1}
 nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 /* lesson */
-#ls{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#ls{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #ls.on{display:flex}
 .prevb{font-size:34px!important;color:var(--ink)!important;line-height:1}
 #rv{position:absolute;left:0;right:0;top:calc(68px + env(safe-area-inset-top));bottom:0;background:var(--bg);z-index:3;display:flex;flex-direction:column}
@@ -173,11 +173,12 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .ans{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;align-content:flex-start}
 .ans.rtl,.bank.rtl{direction:rtl}
 #smw{position:fixed;inset:0;z-index:400;pointer-events:none;display:grid;place-items:center;padding-bottom:24vh;overflow:hidden}#smw>*{grid-area:1/1}
-#smw b{font-weight:900;line-height:1.05;letter-spacing:-.02em;white-space:nowrap;color:var(--c1);-webkit-text-stroke:.2em #0b1d2c;paint-order:stroke fill;filter:drop-shadow(0 .09em 0 var(--c2));font-size:var(--fz)}#smw b.a{font-family:IqraAr,serif;letter-spacing:0;line-height:1.7}#smw b i{display:inline-block;font-style:normal}
+#smw b{font-weight:900;line-height:1.05;letter-spacing:-.02em;white-space:nowrap;color:var(--c1);-webkit-text-stroke:.2em #0b1d2c;paint-order:stroke fill;filter:drop-shadow(0 .09em 0 var(--c2));font-size:var(--fz);padding:.25em}#smw b.a{font-family:IqraAr,serif;letter-spacing:0;line-height:1.7}#smw b i{display:inline-block;font-style:normal;padding:.25em;margin:-.25em}
 #smw svg{width:min(86vw,420px);aspect-ratio:1;color:var(--c1);animation:smStar .85s cubic-bezier(.1,.7,.3,1) .13s both}
 #smw em{font-style:normal;font-weight:800;font-size:17px;color:#fff;background:#0b1d2c;border:2px solid var(--c1);border-radius:20px;padding:4px 14px;margin-top:calc(var(--fz)*1.5 + 14px);animation:smEm .95s both}
 .sm0 b{animation:smSlam 1.05s both}.sm1 b{animation:smSpin 1.05s both}.sm2 b{animation:smDrop 1.05s both}.sm3 b{animation:smOut 1.05s linear both}.sm3 b i{animation:smLet .34s cubic-bezier(.5,0,.8,.6) calc(var(--i)*38ms) both}.sm4 b{animation:smSide 1.05s both}
-@keyframes smStar{0%{transform:scale(.1) rotate(0);opacity:0}25%{opacity:.75}100%{transform:scale(1.5) rotate(50deg);opacity:0}}
+#smw path{animation:smRay .5s cubic-bezier(.2,1.4,.4,1) calc(.13s + var(--i)*14ms) both}@keyframes smRay{from{transform:translateY(22px) scaleY(.05);opacity:0}}
+@keyframes smStar{0%{transform:scale(.2) rotate(-40deg);opacity:0}22%{opacity:.8}60%{opacity:.6}100%{transform:scale(1.45) rotate(75deg);opacity:0}}
 @keyframes smEm{0%,28%{transform:translateY(14px);opacity:0}42%,86%{transform:none;opacity:1}100%{opacity:0}}
 @keyframes smSlam{0%{transform:scale(4.6) rotate(9deg);opacity:0;animation-timing-function:cubic-bezier(.6,0,1,.6)}15%{transform:scale(1) rotate(-4deg);opacity:1}21%{transform:scale(1.13,.78) rotate(-4deg)}28%{transform:scale(.95,1.07) rotate(-4deg)}35%,84%{transform:scale(1) rotate(-4deg);opacity:1}100%{transform:scale(1.2) rotate(-4deg);opacity:0}}
 @keyframes smSpin{0%{transform:scale(.1) rotate(-300deg);opacity:0;animation-timing-function:cubic-bezier(.3,0,.6,1)}20%{transform:scale(1.25) rotate(8deg);opacity:1}30%{transform:scale(.94) rotate(-3deg)}38%,84%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(.4) rotate(16deg);opacity:0}}
@@ -336,7 +337,7 @@ body.mus .top{display:none}body.mus .wrap{padding:0;z-index:auto}
    Gold is only ever for things you've earned. No gloss, no fake 3D. ===== */
 :root{--bg:light-dark(#f6f8fa,#0e2233);--panel:light-dark(#ffffff,#163047);--line:light-dark(#d9e1e8,#264560);--ink:light-dark(#10243a,#eef4f8);--mute:light-dark(#566a7d,#9db3c5);
   --lap:#1f4fb5;--lap2:light-dark(#1f4fb5,#4a88f2);--gold:#efb02e;--coral:#ee5a3e;--ok:light-dark(#148568,#27b18c);--okbg:light-dark(#dcf3ec,#123f3c);--badbg:light-dark(#fde5df,#472a2c);
-  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Cpath d='M36 0v10.500M36 61.500V72M0 36h10.500M61.500 36H72'/%3E%3C/g%3E%3C/svg%3E")}
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'%3E%3Cpath d='M0 24C0 12 8 8 12 1C16 8 24 12 24 24C24 12 32 8 36 1C40 8 48 12 48 24M-12 48C-12 36 -4 32 0 25C4 32 12 36 12 48C12 36 20 32 24 25C28 32 36 36 36 48C36 36 44 32 48 25C52 32 60 36 60 48'/%3E%3C/g%3E%3C/svg%3E")}
 body{font-weight:400;font-size:16px}
 b,strong{font-weight:600}
 h2{font-weight:700;font-size:25px;line-height:1.2;letter-spacing:-.02em}
@@ -442,8 +443,8 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 .fin .stage{position:relative;height:250px;display:grid;place-items:center}
 .fin .stage>*{grid-area:1/1}
 .fin .rays{width:560px;height:560px;margin:-160px;border-radius:50%;background:repeating-conic-gradient(var(--fc) 0 7deg,transparent 7deg 22.500deg);-webkit-mask-image:radial-gradient(circle,#000 18%,transparent 62%);mask-image:radial-gradient(circle,#000 18%,transparent 62%);opacity:.32;animation:turn 26s linear infinite,finFade .5s .3s both;pointer-events:none}
-.fin .sq{width:136px;height:136px;border-radius:18px;background:var(--lap);animation:finSq .7s .12s cubic-bezier(.2,1.500,.4,1) both}
-.fin .sq.b{--r:45deg}
+.fin .sq{width:164px;height:164px;border-radius:50%;background:var(--lap);animation:finSq .7s .12s cubic-bezier(.2,1.500,.4,1) both}
+.fin .sq.b{box-sizing:border-box;width:200px;height:200px;background:none;border:9px dotted var(--fc);animation:finSq .7s .12s cubic-bezier(.2,1.500,.4,1) both,finRing 14s .82s linear infinite}@keyframes finRing{to{rotate:360deg}}
 .fin .wave{width:150px;height:150px;border-radius:50%;border:6px solid var(--fc);animation:finWave .8s .52s ease-out both}.fin .wave.w2{animation-delay:2.450s;border-color:var(--lap2)}
 .fin .hud{animation:finBird .75s .1s cubic-bezier(.3,.9,.4,1) both,finDance .46s 2.450s ease-in-out 6 alternate}
 .fin h2{font-size:34px;margin-top:2px;animation:finStamp .4s .75s cubic-bezier(.2,1.600,.4,1) both}
@@ -888,7 +889,7 @@ function cannons(shots){const old=$('fxc');if(old)old.remove();const c=document.
     if(q.length||P.length)requestAnimationFrame(f);else c.remove()})(t0)}
 // the little scene on the end screen depends on how the quiz went. All drawn here for Iqra
 const FSC={rocket:['<g stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"><path class="ln" d="M190 70h46"/><path class="ln" d="M170 130h64"/><path class="ln" d="M200 172h40"/></g>','<path class="fl" d="M52 196 L6 206 L52 217 Z" fill="#ffb02e"/><path class="fl" d="M52 201 L26 206 L52 212 Z" fill="#fff"/><path d="M66 188 L48 170 L46 206 L48 238 L66 224 Z" fill="#1f3c99"/><path d="M50 190 H184 Q220 194 236 206 Q220 219 184 223 H50 Z" fill="#ee5a3e"/><path d="M184 190 Q220 194 236 206 Q220 219 184 223 Z" fill="#f4f4f6"/><circle cx="160" cy="206" r="8" fill="#6cc8ff" stroke="#fff" stroke-width="3"/><path d="M74 206H138" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/>'],
- medal:['','<g class="md"><path d="M112 126 L134 166 L156 128" fill="none" stroke="#1f3c99" stroke-width="9" stroke-linejoin="round"/><circle cx="134" cy="178" r="21" fill="#ffd34d" stroke="#a86a00" stroke-width="4"/><g fill="#a86a00"><rect x="126" y="170" width="16" height="16"/><rect x="126" y="170" width="16" height="16" transform="rotate(45 134 178)"/></g></g><g fill="#fff"><path class="tw" d="M40 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path class="tw" d="M214 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path class="tw" d="M216 176l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path class="tw" d="M34 178l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>'],
+ medal:['','<g class="md"><path d="M112 126 L134 166 L156 128" fill="none" stroke="#1f3c99" stroke-width="9" stroke-linejoin="round"/><circle cx="134" cy="178" r="21" fill="#ffd34d" stroke="#a86a00" stroke-width="4"/><path d="M125 179l6.500 6.500L144 172" fill="none" stroke="#a86a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="#fff"><path class="tw" d="M40 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path class="tw" d="M214 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path class="tw" d="M216 176l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path class="tw" d="M34 178l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>'],
  peak:['','<path d="M10 250 L92 190 L120 204 L150 184 L240 250 Z" fill="#3f6b8f"/><path d="M92 190 L120 204 L150 184 L170 199 L148 210 L122 218 L98 208 L74 204 Z" fill="#f4f4f6"/><path d="M196 218V58" stroke="#c98b45" stroke-width="6" stroke-linecap="round"/><g class="wv"><path d="M196 60 L244 74 L196 94 Z" fill="#27b18c"/></g>'],
  balloon:['<g class="bl"><path d="M150 190 L176 92 M150 190 L206 116 M150 190 L214 66" stroke="#fff" stroke-width="2.5" fill="none"/><ellipse cx="214" cy="42" rx="22" ry="27" fill="#6cc8ff"/><ellipse cx="180" cy="66" rx="23" ry="28" fill="#ff8a5c"/><ellipse cx="212" cy="94" rx="21" ry="26" fill="#ffd34d"/><path d="M204 30q-7 7-5 16M170 54q-7 7-5 16" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/></g>','']};
 const FQ={rocket:[['Quick as the wind!','Done in TIME. Hudhud nearly got left behind.'],['Swift work!','TIME from start to finish, and hardly a slip.']],medal:[['Flawless!','Every answer right first time. Mashallah!'],['Not one slip!','A clean sheet. Hudhud thinks you\'ve earned this.']],peak:[['You didn\'t give up!','You went back and put every slip right.'],['What a climb!','Tricky in places, but you got to the top.']],balloon:[['Lovely work!','Another step closer to understanding.'],['That went well!','Little and often is how it stays with you.'],['Nicely done!','More Arabic in your head than ten minutes ago.']]};
@@ -2796,7 +2797,7 @@ const PCOL=[['#ffd34d','#a86a00'],['#ff8a5c','#9c2f12'],['#5fe0b0','#0b6b4a'],['
 let prQ=[],prS=-1,prH=0;function smash(run,again){const o=$('smw');if(o)o.remove();let t;if(again)t=pick(['Fixed it!','Got it now!','That\'s better!']);else if(PRUN[run])t=PRUN[run];else{if(!prQ.length)prQ=shuf([...PRAISE]);t=prQ.pop()}
   const a=hasAr(t),big=!again&&run>=3&&PRUN[run],d=document.createElement('div');let k;do k=Math.floor(Math.random()*5);while(k===prS||a&&k===3);prS=k;const c=PCOL[(k+run)%5];d.id='smw';d.className='sm'+k;d.setAttribute('aria-hidden','true');
   d.style.cssText=`--c1:${c[0]};--c2:${c[1]};--fz:${Math.min(innerWidth*.86/(t.length*(a?.36:.56)),big?92:78,a?96:92).toFixed(1)}px`;
-  d.innerHTML=`<svg viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/></g></svg><b class="${a?'a':''}" dir="${a?'rtl':'ltr'}">${k===3?[...t].map((z,i)=>`<i style="--i:${i}">${z===' '?'&nbsp;':esc(z)}</i>`).join(''):esc(t)}</b>${big?`<em>${run} right in a row</em>`:''}`;
+  d.innerHTML=`<svg viewBox="-50 -50 100 100"><g fill="currentColor">${Array.from({length:18},(_,i)=>`<g transform="rotate(${i*20})"><path style="--i:${i}" d="M-1 -${i%2?20:24}L-${i%2?1.8:2.8} -${i%2?36:46}Q0 -${i%2?39:50} ${i%2?1.8:2.8} -${i%2?36:46}L1 -${i%2?20:24}Z"/></g>`).join('')}</g></svg><b class="${a?'a':''}" dir="${a?'rtl':'ltr'}">${k===3?[...t].map((z,i)=>`<i style="--i:${i}">${z===' '?'&nbsp;':esc(z)}</i>`).join(''):esc(t)}</b>${big?`<em>${run} right in a row</em>`:''}`;
   document.body.appendChild(d);clearTimeout(prH);prH=setTimeout(()=>d.remove(),calmMotion()?800:1080);fx([['slam',.15]]);if(big){confetti();if(run>=5)fx([['cheer',.2]])}try{navigator.vibrate&&navigator.vibrate(big?[40,40,60]:35)}catch(e){}
   const x=$('ex');x.classList.remove('hit');void x.offsetWidth;x.classList.add('hit');setTimeout(()=>x.classList.remove('hit'),520)}
 function feedback(ok,ansText){
@@ -2912,7 +2913,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v129'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v130'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
