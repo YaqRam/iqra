@@ -818,8 +818,8 @@ async function fsSay(t,alt){const k=alt?t:fsStop(t);stopPlay();const tok=playTok
 function warmFv(items){fvLoad().then(F=>{const n=new Set();for(const w of items){const c=F.w[fsStop(w)];if(c)n.add(c[0])}n.forEach(i=>audioUrl('audio/fv'+i+'.mp4').catch(()=>{}))}).catch(()=>{})}
 // ref = the ayah it comes from: joined Quran words are only ever recited by a real qari, never the AI voice
 async function say(t,ref){t=String(t||'').trim();if(!t)return;if(fsOn())return fsSay(t);
-  // words of the duas: a teacher's recording if the Quran has the same word, otherwise a ready-made clip
-  if(DUA&&!ref){if(t==='مِنْ')t='مِنۡ';else{let F=null,M=null;try{F=await fvLoad();if(!t.includes(' '))M=await wbwLoad()}catch(e){}if(F&&F.w['~'+t]&&!(M&&M.w[t]))return fsSay('~'+t,t)}}const ws=t.split(/\s+/);
+  if(!ref&&duMute(t)){let M=null;try{M=await wbwLoad()}catch(e){}if(!M||!M.w[t])return} // duas from hadith have no real recording, so they stay silent
+  const ws=t.split(/\s+/);
   // more than one word: words join with tajweed (idgham, wasl...), so use the qari reading them together, never stitched single words
   if(ws.length>1){const P=PH.find(p=>p[0]===t);if(P){const[n,a]=P[3].split(':').map(Number);return playClip(n,a,P[4]+'-'+(P[4]+P[5]-1))}const q=/^(\d+):(\d+)$/.exec(ref||'');if(q)return playAyah(+q[1],+q[2]);return fsSpeak(t)}
   if(ws.length===1&&isLetterBit(t)&&!/[\u064B-\u0652]/.test(t)){return sayLetter(t)}
@@ -1566,9 +1566,10 @@ async function startTajweed(i){
 let duT=null;const DUC='#0e6f86',duBy=id=>DUA.L.findIndex(d=>d.id===id),slPill=k=>{const x=DUA.S[k];return`<a href="${x[2]}" target="_blank" rel="noopener">${esc(x[0])}${x[1]==='Quran'?'':' · '+esc(x[1])}</a>`},slSrc=ks=>`<div class="srcs">${ks.map(slPill).join('')}</div>`;
 // the lines of a dua: [arabic, meaning, how to say it, words, ayah]. Quran duas are cut straight from the Quran text
 async function duP(d){if(d.P)return d.P;if(d.p)return d.P=d.p;const o=[];for(const[s,a,f,t,en,m]of d.q){const W=(await surah(s)).ayat[a-1][0].slice(f,t+1);o.push([W.map(w=>w[0]).join(' '),en,'',W.map((w,j)=>[w[0],m[j]]),s+':'+a])}return d.P=o}
+let DUM=null;const duMute=t=>{if(!DUA)return false;if(!DUM){DUM=new Set();for(const d of DUA.L)for(const p of d.p||[]){DUM.add(p[0]);p[3].forEach(w=>DUM.add(w[0]))}}return DUM.has(t)&&!(typeof fsOn==='function'&&fsOn())};
 const duWords=()=>{const o=[],n=new Set();for(const d of DUA.L)for(const p of d.P||d.p||[])for(const w of p[3])if(!n.has(w[0])&&!DUA.K.includes(w[0])){n.add(w[0]);o.push(w)}return o};
-const slLines=(P,hide)=>P.map(x=>`<button class="slR" ${x[4]?'':`data-say="${esc(x[0])}"`} ${hide?'data-rv':''}><small>${esc(x[1])}${x[2]&&!hide?`<i>${esc(x[2])}</i>`:''}</small><span class="qr ${hide?'hid':''}">${esc(x[0])}</span></button>`).join('');
-const duHear=(d,t)=>d.q?[...new Set(d.q.map(q=>q[0]+':'+q[1]))].map(r=>`<button class="btn ghost" data-ay="${r}" data-txt="" style="margin-top:10px">▶ Hear the qari read ${r}</button>`).join(' '):`<button class="btn ghost" data-say="${d.k}" style="margin-top:10px"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>${t||'Hear it all'}</button>`;
+const slLines=(P,hide)=>P.map(x=>`<button class="slR" ${hide?'data-rv':''}><small>${esc(x[1])}${x[2]&&!hide?`<i>${esc(x[2])}</i>`:''}</small><span class="qr ${hide?'hid':''}">${esc(x[0])}</span></button>`).join('');
+const duHear=d=>d.q?[...new Set(d.q.map(q=>q[0]+':'+q[1]))].map(r=>`<button class="btn ghost" data-ay="${r}" data-txt="" style="margin-top:10px">▶ Hear the qari read ${r}</button>`).join(' '):'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(b){const h=b.querySelector('.hid');if(h)h.classList.remove('hid')}},true);
 async function renderDua(keep){const el=$('dua');if(!DUA){el.innerHTML='<div class="load">Couldn\'t load the duas. Check your internet.</div>';return}
   try{await Promise.all(DUA.L.map(duP))}catch(e){}
@@ -1582,36 +1583,36 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-qibla]'))return
   if(b=q('[data-dt]')){const y=scrollY;duT=+b.dataset.dt;navPush('dua',()=>{duT=null;renderDua(1).then(()=>scrollTo(0,y))});renderDua(1).then(()=>scrollTo(0,0));return}
   if(q('[data-dback]')){history.back();return}if(q('[data-dmix]'))return duMix();if(b=q('[data-du]'))return startDU(+b.dataset.du)});
 const duTile=(P,o)=>({fp:1,t:'arr',q:'Put it in the order you say it',ref:'',ans:P.map(x=>x[0]),tiles:shuf(P.map(x=>x[0])),ar:1,...o});
-async function startDU(i){const d=DUA.L[i];if(!d)return;showLesson('<div class="load">Getting your lesson ready…</div>');fvLoad().then(()=>audioUrl('audio/fv12.mp4')).catch(()=>{});
+async function startDU(i){const d=DUA.L[i];if(!d)return;showLesson('<div class="load">Getting your lesson ready…</div>');
   let P;try{P=await duP(d);await Promise.all(DUA.L.map(duP))}catch(e){if(!P){closeLesson();return toast('Couldn\'t load this dua. Check your internet.')}}
   const ex=[],learn=[],Q=!!d.q,AW=duWords(),all=DUA.L.flatMap(x=>x.P||[]),kn=new Set(Object.keys(st.mem||{}).filter(k=>k.startsWith('d|')&&!(st.du||{})[d.id]).map(k=>k.split('|')[1])),seen=new Set();
   const four=(a,L)=>{const o=[];for(const m of L)if(nm(m)!==nm(a)&&!o.some(z=>nm(z)===nm(m)))o.push(m);return shuf([a,...shuf(o).slice(0,3)])};
   ex.push({t:'intro',html:`<div class="pill">Dua</div><h2 style="margin-top:10px">${esc(d.t)}</h2><div class="card" style="text-align:start;margin-top:12px"><b>When to say it</b><div class="note" style="font-size:16px">${esc(d.w)}</div></div><p class="note" style="margin:14px 0 0">Where it comes from</p>${slSrc(d.src)}`});
   for(const p of P){const ws=p[0].split(' ');
     for(const w of p[3]){if(ws.length<2||DUA.K.includes(w[0])||kn.has(w[0])||seen.has(w[0]))continue;seen.add(w[0]);learn.push('d|'+w[0]+'|'+w[1]);
-      ex.push({t:'intro',k:[w[0],w[1],'d'],speak:w[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(40px,12vw,68px);line-height:1.9;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2>`});
-      ex.push({t:'mcq',q:'What does this word mean?',show:w[0],showQr:1,speak:w[0],ans:w[1],opts:four(w[1],AW.map(x=>x[1]))})}
-    const html=`<div class="pill">${ws.length>1?'New phrase':'New word'}</div><p class="big qr" style="font-size:clamp(${p[0].length>40?'28px,8vw,44px':'36px,11vw,60px'});line-height:1.9;margin-bottom:4px">${esc(p[0])}</p><h2>${esc(p[1])}</h2>${p[2]?`<p class="sub">Say it: ${esc(p[2])}</p>`:''}${ws.length>1?`<p class="note" style="margin:14px 0 0">Word by word (tap to hear)</p>${wbw(p[3])}`:''}${slSrc([d.src[0]])}`;
-    if(Q)ex.push({t:'intro',html});else{ex.push({t:'intro',k:[p[0],p[1],'d'],speak:p[0],html});learn.push('d|'+p[0]+'|'+p[1])}
-    if(ws.length>1&&ws.length<9){const ot=[...new Set(all.flatMap(x=>x[0].split(' ')))].filter(x=>!ws.some(z=>bareW(z)===bareW(x)));ex.push({t:'arr',q:'Build this in Arabic',say:Q?' ':p[0],mute:Q?1:0,hint:p[1],ref:'',ans:ws,tiles:shuf([...ws,...shuf(ot).slice(0,2)]),ar:1})}
-    ex.push({t:'mcq',q:`What does this mean?`,show:p[0],showQr:1,speak:Q?'':p[0],ans:p[1],opts:four(p[1],all.map(x=>x[1])),long:1})}
+      ex.push({t:'intro',k:[w[0],w[1],'d'],speak:Q?w[0]:'',html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(40px,12vw,68px);line-height:1.9;margin-bottom:4px">${esc(w[0])}</p><h2>${esc(w[1])}</h2>`});
+      ex.push({t:'mcq',q:'What does this word mean?',show:w[0],showQr:1,speak:Q?w[0]:'',ans:w[1],opts:four(w[1],AW.map(x=>x[1]))})}
+    const wb=Q?wbw(p[3]):wbw(p[3]).replace(/ data-say="[^"]*"/g,''),html=`<div class="pill">${ws.length>1?'New phrase':'New word'}</div><p class="big qr" style="font-size:clamp(${p[0].length>40?'28px,8vw,44px':'36px,11vw,60px'});line-height:1.9;margin-bottom:4px">${esc(p[0])}</p><h2>${esc(p[1])}</h2>${p[2]?`<p class="sub">Say it: ${esc(p[2])}</p>`:''}${ws.length>1?`<p class="note" style="margin:14px 0 0">Word by word${Q?' (tap to hear)':''}</p>${wb}`:''}${slSrc([d.src[0]])}`;
+    if(Q)ex.push({t:'intro',html});else{ex.push({t:'intro',k:[p[0],p[1],'d'],html});learn.push('d|'+p[0]+'|'+p[1])}
+    if(ws.length>1&&ws.length<9){const ot=[...new Set(all.flatMap(x=>x[0].split(' ')))].filter(x=>!ws.some(z=>bareW(z)===bareW(x)));ex.push({t:'arr',q:'Build this in Arabic',say:' ',mute:1,hint:p[1],ref:'',ans:ws,tiles:shuf([...ws,...shuf(ot).slice(0,2)]),ar:1})}
+    ex.push({t:'mcq',q:`What does this mean?`,show:p[0],showQr:1,ans:p[1],opts:four(p[1],all.map(x=>x[1])),long:1})}
   // the whole dua, start to finish
   const F=[{fp:1,t:'intro',html:`<div class="pill">The whole dua</div><h2 style="margin-top:10px">${esc(d.t)}</h2><p class="sub">Now say it all together.</p>${duHear(d)}<div class="card" style="text-align:start;margin-top:14px">${slLines(P)}</div>`}];
-  const v=Q?{say:' ',mute:1}:{say:d.k};if(P.length>5)F.push(duTile(P.slice(0,4),{hint:d.t+', the start',...v,say:' '}),duTile(P.slice(3),{hint:d.t+', the end',...v,say:' '}));else if(P.length>1)F.push(duTile(P,{hint:d.t,...v}));
-  shuf(P.slice(0,-1).map((x,j)=>[x,P[j+1]])).slice(0,3).forEach(([x,y])=>F.push({fp:1,t:'mcq',q:'What comes next?',show:x[0],showQr:1,speak:Q?'':x[0],ans:y[0],optQr:1,opts:shuf([y[0],...shuf([...new Set([...P,...shuf(all).slice(0,6)].map(z=>z[0]))].filter(z=>z!==y[0]&&z!==x[0])).slice(0,2)]),long:1}));
+  const v={say:' ',mute:1};if(P.length>5)F.push(duTile(P.slice(0,4),{hint:d.t+', the start',...v,say:' '}),duTile(P.slice(3),{hint:d.t+', the end',...v,say:' '}));else if(P.length>1)F.push(duTile(P,{hint:d.t,...v}));
+  shuf(P.slice(0,-1).map((x,j)=>[x,P[j+1]])).slice(0,3).forEach(([x,y])=>F.push({fp:1,t:'mcq',q:'What comes next?',show:x[0],showQr:1,mute:1,ans:y[0],optQr:1,opts:shuf([y[0],...shuf([...new Set([...P,...shuf(all).slice(0,6)].map(z=>z[0]))].filter(z=>z!==y[0]&&z!==x[0])).slice(0,2)]),long:1}));
   F.push(...duAsk(d).map(x=>({...x,fp:1})));
-  F.push({fp:1,t:'intro',end:1,html:`<div class="pill">Last step</div><h2 style="margin-top:10px">Now from memory</h2><p class="sub">Say it out loud. Stuck? Tap a line to see it.</p><div class="card" style="text-align:start">${slLines(P,1)}</div>${duHear(d,'Check: hear it all')}`});
+  F.push({fp:1,t:'intro',end:1,html:`<div class="pill">Last step</div><h2 style="margin-top:10px">Now from memory</h2><p class="sub">Say it out loud. Stuck? Tap a line to see it.</p><div class="card" style="text-align:start">${slLines(P,1)}</div>${duHear(d)}`});
   ex.push(...F);run(ex,{kind:'du',i,n:d.id,learn})}
 // which dua is it, and when do you say it. Duas that share the same opening line are never offered against each other
 const duAlt=d=>shuf(DUA.L.filter(x=>x!==d&&x.P&&x.P[0][0]!==d.P[0][0]&&x.w!==d.w)),duShow=d=>d.P.slice(0,d.P[0][0].split(' ').length>3?1:2).map(p=>p[0]).join(' ');
-const duAsk=d=>{const s=duShow(d),A=duAlt(d).filter(x=>duShow(x)!==s),clash=DUA.L.some(x=>x!==d&&x.P&&x.P.map(p=>p[0]).join(' ').startsWith(s)),show=clash?d.P.map(p=>p[0]).join(' '):s,sp=d.q||clash?'':d.P.length===1?d.P[0][0]:'';return[
-  {t:'mcq',q:'Which dua is this?',show,showQr:1,speak:sp,ans:d.t,opts:shuf([d.t,...A.slice(0,2).map(x=>x.t)]),long:1},
-  {t:'mcq',q:`${d.t}: which dua is it?`,ans:show,optQr:1,opts:shuf([show,...A.slice(2,4).map(duShow)]),long:1}]};
+const duAsk=d=>{const s=duShow(d),A=duAlt(d).filter(x=>duShow(x)!==s),clash=DUA.L.some(x=>x!==d&&x.P&&x.P.map(p=>p[0]).join(' ').startsWith(s)),show=clash?d.P.map(p=>p[0]).join(' '):s;return[
+  {t:'mcq',q:'Which dua is this?',show,showQr:1,ans:d.t,opts:shuf([d.t,...A.slice(0,2).map(x=>x.t)]),long:1},
+  {t:'mcq',q:`${d.t}: which dua is it?`,mute:1,ans:show,optQr:1,opts:shuf([show,...A.slice(2,4).map(duShow)]),long:1}]};
 async function duMix(){showLesson('<div class="load">Getting your quiz ready…</div>');try{await Promise.all(DUA.L.map(duP))}catch(e){closeLesson();return toast('Couldn\'t load the duas. Check your internet.')}
-  const g=DUA.L.filter(d=>(st.du||{})[d.id]),L=shuf(g.length>3?g:DUA.L),ex=[];for(let r=0;ex.length<10&&r<3;r++)for(const d of L){if(ex.length>=10)break;const p=pick(d.P),A=duAsk(d);ex.push([A[0],A[1],{t:'mcq',q:'What does this mean?',show:p[0],showQr:1,speak:d.q?'':p[0],ans:p[1],opts:shuf([p[1],...shuf([...new Set(DUA.L.flatMap(x=>x.P.map(z=>z[1])))].filter(m=>nm(m)!==nm(p[1]))).slice(0,2)]),long:1}][(ex.length+r)%3])}
+  const g=DUA.L.filter(d=>(st.du||{})[d.id]),L=shuf(g.length>3?g:DUA.L),ex=[];for(let r=0;ex.length<10&&r<3;r++)for(const d of L){if(ex.length>=10)break;const p=pick(d.P),A=duAsk(d);ex.push([A[0],A[1],{t:'mcq',q:'What does this mean?',show:p[0],showQr:1,ans:p[1],opts:shuf([p[1],...shuf([...new Set(DUA.L.flatMap(x=>x.P.map(z=>z[1])))].filter(m=>nm(m)!==nm(p[1]))).slice(0,2)]),long:1}][(ex.length+r)%3])}
   run(ex,{kind:'dm',i:0})}
 // the salah lessons were taken out: tidy away anything saved from them
-if(st.sl!==undefined||st.slv||st.pt&&st.pt.sl){fvLoad().then(F=>{for(const k of Object.keys(st.mem||{}))if(k.startsWith('w|')&&F.w['~'+k.split('|')[1]])delete st.mem[k];delete st.sl;delete st.slv;if(st.pt){delete st.pt.sl;delete st.pt.slr}save()}).catch(()=>{})}
+if(st.sl!==undefined||st.slv||st.pt&&st.pt.sl){getJ('data/duas.json').then(D=>{const X=new Set(D.X);for(const k of Object.keys(st.mem||{}))if(k.startsWith('w|')&&X.has(k.split('|')[1]))delete st.mem[k];delete st.sl;delete st.slv;if(st.pt){delete st.pt.sl;delete st.pt.slr}save()}).catch(()=>{})}
 // a full page over everything, closed with the X or by going back
 let shOff=null;
 function shDone(){const s=$('sheet');s.hidden=true;s.innerHTML='';document.body.style.overflow='';stopPlay();if(shOff){shOff();shOff=null}}
@@ -2377,7 +2378,7 @@ const TOUR=[
  ['tLearn','#path .node.cur','Your lessons','Tap the glowing one to start. Finish it and the next one opens.'],
  ['tFusha','nav [data-t=tFusha]','Learn Arabic','Arabic for talking to people and reading books. It opens once you know the letters and vowel marks.'],
  ['tFusha','#spB','Speaking practice','Say words you\'ve learnt and Iqra listens to check you said the right one.'],
- ['tDua','nav [data-t=tDua]','Duas','Pick a topic, like sleep, travel or worry, then read, hear and learn its duas. The qibla pointer is here too.'],
+ ['tDua','nav [data-t=tDua]','Duas','Pick a topic, like sleep, travel or worry, then read and learn its duas. The qibla pointer is here too.'],
  ['tQuran','nav [data-t=tQuran]','Surahs','All 114 surahs. Pick one to learn it in short lessons or read it word by word.'],
  ['tQuran','#recC','Recite','Recite any ayah and Iqra finds the surah, follows along and shows your mistakes.'],
  ['tQuran','#qv [data-ers]','My mistakes','Words you got wrong when reciting are kept here so you can practise them.'],
@@ -2499,7 +2500,7 @@ const picOf=(m,kd)=>{const k=picKey(m);return kd==='f'?PICS[k]||'':kd==='w'&&WPI
 const picClash=(a,b)=>a===b||PLIKE.some(g=>g.includes(a)&&g.includes(b));
 const picHtml=p=>/^\d+$/.test(p)?`<span class="picn">${p}</span>`:p;
 let WBWR=null,FVR=null;
-const canHear=(a,kd)=>kd==='x'?false:kd==='w'?!!(WBWR&&wbwKey(WBWR,a)):kd==='d'?!!(FVR&&FVR.w['~'+a]||!a.includes(' ')&&WBWR&&wbwKey(WBWR,a)):kd==='p'?PH.some(p=>p[0]===a):!!(FVR&&(FVR.w[kd==='l'?'#'+a:fsStop(a)])||(FSVO.length&&kd==='f'));
+const canHear=(a,kd)=>kd==='x'?false:kd==='w'?!!(WBWR&&wbwKey(WBWR,a)):kd==='d'?!a.includes(' ')&&!!(WBWR&&(WBWR.w[a]||!duMute(a)&&wbwKey(WBWR,a))):kd==='p'?PH.some(p=>p[0]===a):!!(FVR&&(FVR.w[kd==='l'?'#'+a:fsStop(a)])||(FSVO.length&&kd==='f'));
 // letters that sound close, so a listening question never asks you to split hairs
 const LLIKE=['تطد','سصث','حهخ','ذزظضد','كق','اعء','غخر'];
 const mParts=m=>nm(m).split(/\s*[\/,]\s*/).filter(Boolean);
@@ -2520,7 +2521,7 @@ function drillQ(D){const[a,m,kd]=D.k,sp=a.includes(' '),far=D.far||dPool(kd),nea
     arEn:()=>({q:kd==='l'?'What is this letter called?':kd==='h'?'How do you say this?':`What does this ${wd} mean?`,show:a,...qr,speak:sk,ans:m,opts:ens()}),
     enAr:()=>({q:kd==='l'?`Tap the letter ${m}`:kd==='h'?`Which one says "${m}"?`:kd==='f'?`How do you say "${m}"?`:`Which ${kd==='x'?'letter':wd} means "${m}"?`,ans:a,...oq,opts:ars()}),
     tf:()=>{const y=Math.random()<.5,o=oth(1)[0];if(!o)return null;const s=y?m:o[1];return{q:kd==='l'?`Is this letter called ${s}?`:kd==='h'?`Do you say this "${s}"?`:`Does this mean "${s}"?`,show:a,...qr,speak:sk,ans:y?'Yes':'No',opts:['Yes','No']}}};
-  if(kd!=='l'&&kd!=='h')G.sayEn=()=>({q:'Listen to the English, tap the Arabic',en:m,ans:a,...oq,opts:ars()});
+  if(kd!=='l'&&kd!=='h'&&kd!=='d')G.sayEn=()=>({q:'Listen to the English, tap the Arabic',en:m,ans:a,...oq,opts:ars()});
   if(hear){G.hearAr=()=>({q:`Tap the ${kd==='h'?'sound':wd} you hear`,listen:a,cant:m,mute:1,ans:a,...oq,opts:ars(far2)});
     if(kd!=='l'&&kd!=='h')G.hearEn=()=>({q:'Listen. What does it mean?',listen:a,cant:a,ans:m,opts:ens()});
     const ws=a.replace(/[،؟.!:]/g,' ').split(/\s+/).filter(Boolean);if(sp&&ws.length>1&&ws.length<6&&!/[\/]|\.\./.test(a))G.hearB=()=>{const ex=[...new Set(oth(3).flatMap(x=>x[0].replace(/[،؟.!:]/g,' ').split(/\s+/)))].filter(w=>w&&!/[\/.]/.test(w)&&!ws.some(z=>bareW(z)===bareW(w)));return{t:'arr',q:'Tap the words you hear, in order',say:a,listen:a,cant:m,mute:1,ref:'',ans:ws,tiles:shuf([...ws,...shuf(ex).slice(0,2)]),ar:1}}}
@@ -3007,7 +3008,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v133'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v134'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
