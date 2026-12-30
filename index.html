@@ -233,7 +233,7 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .spark{position:fixed;pointer-events:none;z-index:50;width:10px;height:10px;border-radius:3px;animation:burst .9s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 .note{font-size:13px;color:var(--mute)}
-.tj-g{color:#119447}.tj-m{color:#d4372c}.tj-q{color:#1a9fd6}.tj-s{color:#9a9cab}.tj-h{color:#2f5fb3}.tj-a{color:#d9731f}
+.tj-n{color:#a87b00}.tj-l{color:#a3123f}.tj-g{color:#119447}.tj-m{color:#d4372c}.tj-q{color:#1a9fd6}.tj-s{color:#9a9cab}.tj-h{color:#2f5fb3}.tj-a{color:#d9731f}
 .mwrap{position:fixed;inset:0 0 var(--navb,150px) 0;z-index:4;display:flex;flex-direction:column;background:#0d1f2f;color:#f4f4f6;overflow:hidden}
 html.topnav .mwrap{top:var(--navh,58px);padding-bottom:env(safe-area-inset-bottom)}html.tall .mwrap{bottom:auto;height:calc(var(--sh,800px) - var(--navh,58px) - 130px)}
 .mhd{position:relative;flex:none;z-index:4;background:#14293c}
@@ -252,7 +252,7 @@ html.topnav .mwrap{top:var(--navh,58px);padding-bottom:env(safe-area-inset-botto
 .msheet.nx{animation:pgN .22s ease-out}.msheet.pv{animation:pgP .22s ease-out}@keyframes pgN{from{transform:translateX(-40px);opacity:.2}}@keyframes pgP{from{transform:translateX(40px);opacity:.2}}@media(prefers-reduced-motion:reduce){.msheet{animation:none!important}}
 .msheet .shead{font-size:.95em;line-height:1.5;padding:.05em 1em;margin:.25em auto .1em;width:72%}.msheet .mbis{font-size:1em;line-height:1.8;margin:0}
 .mpg{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 12px;background:#14293c}.mpg b{font-size:14px;color:#e9cf86}.mpg button{min-height:36px;padding:4px 14px;font-size:14px;border-radius:20px}
-.mpage .tj-g{color:#4db86a}.mpage .tj-m{color:#e5483a}.mpage .tj-q{color:#5ec8f2}.mpage .tj-s{color:#8e8e93}.mpage .tj-h{color:#4a8fd9}.mpage .tj-a{color:#e8823a}
+.mpage .tj-n,.mkey .tj-n{color:#d9ad3c}.mpage .tj-l,.mkey .tj-l{color:#ff5fa2}.mpage .tj-g{color:#4db86a}.mpage .tj-m{color:#e5483a}.mpage .tj-q{color:#5ec8f2}.mpage .tj-s{color:#8e8e93}.mpage .tj-h{color:#4a8fd9}.mpage .tj-a{color:#e8823a}
 .mpanel .tj-g{color:#4db86a}.mpanel .tj-m{color:#e5483a}.mpanel .tj-q{color:#5ec8f2}.mpanel .tj-s{color:#8e8e93}.mpanel .tj-h{color:#4a8fd9}.mpanel .tj-a{color:#e8823a}
 .shead{margin:0 auto 6px;max-width:420px;border:2px solid #d8b45a;border-radius:40px;padding:6px 18px;text-align:center;font:30px IqraAr,serif;color:#e9cf86;position:relative}
 .shead::before,.shead::after{content:"";position:absolute;top:50%;width:14px;height:14px;border:2px solid #d8b45a;transform:translateY(-50%) rotate(45deg);background:#0d1f2f}
@@ -1746,10 +1746,10 @@ function mFit(){const A=$('mPg'),S=$('mSheet');if(!A||!S||!A.clientHeight)return
 function mSel(m){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));const el=mEl(m.s,m.a);if(el){el.classList.add('sel');if((st.mz||1)>1||st.mtr)el.scrollIntoView({block:'center'})}}
 function mTitle(){const M=st.mp,t=$('mPick');if(t)t.innerHTML=mHead(M.s,M.a);const n=$('mNo');if(n)n.textContent=mPageOf(M);const b=$('mBm');if(b)b.classList.toggle('on',bmHas(M));mCurA=[M.s,M.a]}
 // ---------- THE MADINAH PAGE: 15 lines, the same words on every line as the printed mushaf. ----------
-// Every letter, harakah and sign was placed beforehand (DigitalKhatt Madinah font, SIL Open Font License; see data/m1/OFL.txt), so all phones draw the same page
+// Every letter, harakah and sign was placed beforehand (DigitalKhatt Madinah font, SIL Open Font License; see data/m2/OFL.txt), so all phones draw the same page
 let MG=null;const MC={};
-function mData(P){const k=Math.floor((P-1)/20);return Promise.all([MG||getJ('data/m1/shapes.json').then(g=>MG=g),MC[k]||getJ('data/m1/'+k+'.json').then(d=>MC[k]=d)])}
-const TJK={h:1,q:1,g:1,m:1,a:1,s:1};
+function mData(P){const k=Math.floor((P-1)/20);return Promise.all([MG||getJ('data/m2/shapes.json').then(g=>MG=g),MC[k]||getJ('data/m2/'+k+'.json').then(d=>MC[k]=d)])}
+const TJK={h:1,q:1,g:1,m:1,a:1,s:1,n:1,l:1};
 function mWord(w,x,gap,at,cls){const a=w[1],c=w[2],on=st.mtj;let d='';for(let i=0,n=0;i<a.length;i+=3,n++){const g=MG.g[a[i]];if(!g)continue;const k=on&&c&&TJK[c[n]]?` class="tj-${c[n]}"`:'';d+=`<path${k} transform="translate(${a[i+1]} ${a[i+2]})" d="${g}"/>`}
   return `<span class="${cls}" ${at} style="width:${(w[0]*x/1000).toFixed(3)}em;margin-left:${(gap*x/1000).toFixed(3)}em"><svg viewBox="0 -1000 ${w[0]} 1000" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)">${d}</g></svg></span>`}
 const mBisP=()=>`<p class="mbis mdg">${MG.b.map((w,i)=>mWord(w,1,i<3?300:0,`data-w="${i}" data-say="${['بِسۡمِ','ٱللَّهِ','ٱلرَّحۡمَٰنِ','ٱلرَّحِيمِ'][i]}"`,'mw')).join('')}</p>`;
@@ -1829,12 +1829,14 @@ function mSettings(){const o=$('mset');const fz=Math.round((st.mz||1)*100);
    <div class="msrow col"><span>Page zoom<small>${fz}%</small></span><input type="range" id="msFs" min="100" max="300" step="10" value="${fz}" aria-label="Page zoom"></div>
    <p class="mprev" id="msPrev" style="font-size:${.18*fz}px">${st.mtj?tjColour('ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ'.split(' ')):'ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ'}</p>
    <h3>Tajweed colour key</h3>
-   <div class="mkey"><span class="tj-m">Red</span><p>Madd 4 to 6 counts, where you see the wavy line ٓ</p></div>
-   <div class="mkey"><span class="tj-a">Orange</span><p>Madd when stopping at the end of an ayah: 2, 4 or 6 counts</p></div>
-   <div class="mkey"><span class="tj-g">Green</span><p>Ghunnah, ikhfa, idgham and iqlab: the nasal sound</p></div>
-   <div class="mkey"><span class="tj-h">Blue</span><p>Tafkhīm: heavy letters</p></div>
+   <div class="mkey"><span class="tj-n">Gold</span><p>Small alif, waw or ya: hold it for 2 counts</p></div>
+   <div class="mkey"><span class="tj-m">Red</span><p>Madd of 4 or 5 counts, where you see the wavy line ٓ</p></div>
+   <div class="mkey"><span class="tj-l">Pink</span><p>Madd of 6 counts, like ٱلضَّآلِّينَ and الٓمٓ</p></div>
+   <div class="mkey"><span class="tj-a">Orange</span><p>Madd if you stop there: 2, 4 or 6 counts</p></div>
+   <div class="mkey"><span class="tj-g">Green</span><p>Ghunnah: the nasal sound in ikhfa, idgham, iqlab and doubled ن and م</p></div>
+   <div class="mkey"><span class="tj-h">Blue</span><p>Tafkhim: heavy letters</p></div>
    <div class="mkey"><span class="tj-q">Light blue</span><p>Qalqalah: the bounce on ق ط ب ج د</p></div>
-   <div class="mkey"><span class="tj-s">Grey</span><p>Silent letters, not read</p></div>
+   <div class="mkey"><span class="tj-s">Grey</span><p>Not pronounced, or merged into the next letter</p></div>
    <p class="note" style="color:#8e8e93;margin-top:16px">Tajweed colours are worked out from the Madinah mushaf's own marks. If anything looks wrong, check with your teacher or Quran.com.</p>
   </div>`;
   if(o.hidden)navPush('mset',closeMset);o.hidden=false;document.body.style.overflow='hidden'}
@@ -1998,7 +2000,7 @@ function tlLoad(on){if(on)TLon=on;if(TL)return Promise.resolve(TL);if(!TLP)TLP=n
 // true when it can listen straight away. Otherwise it gets the listener first (the mic has to be started by a fresh tap)
 function tlReady(){if(window.claude||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){memRecHelp('');return false}if(TL&&(st.t3!==undefined||T3))return true;
   const go=async()=>{if(TL){hidePop();t3Load();toast('Getting it now. You can recite while it downloads');return}showPop(`<div class="card" style="text-align:center"><div style="font-size:40px;line-height:1.2">🎤</div><h2 style="font-size:20px;margin:4px 0" id="tlH">Getting ready…</h2><div class="pb" style="height:10px"><i id="tlB" style="width:0"></i></div><p class="note" id="tlN" style="margin:10px 0 0">${st.til?'A few seconds.':'Keep Iqra open.'}</p></div>`);
-    try{await tlLoad((f,c)=>{const b=$('tlB');if(b){b.style.width=Math.round(f*100)+'%';if(!c&&f<1)$('tlH').textContent='Downloading… '+Math.round(f*100)+'%';else $('tlH').textContent='Nearly there…'}});if($('tlB'))hidePop();toast('Ready. Tap the mic and recite.')}catch(e){memRecHelp('load')}};
+    try{await tlLoad((f,c)=>{const b=$('tlB');if(b){b.style.width=Math.round(f*100)+'%';if(!c&&f<1)$('tlH').textContent='Downloading… '+Math.round(f*100)+'%';else $('tlH').textContent='Nearly there…'}});if($('tlB'))hidePop();toast($('tMushaf').classList.contains('on')&&$('rec').hidden&&$('mem').hidden?'Ready. Tap and hold the 🎤 to recite this page':'Ready. Tap the 🎤 and recite')}catch(e){memRecHelp('load')}};
 if(st.til&&st.t3!==undefined)go();else t3Ask(go);return false}
 // follows r word by word. move(word) and mark(word,mistake or null) tell the page. Reciting freely, it starts from the first place found
 function chkRun(r,o,w){r.c2=o;if(w)TL.postMessage({t:'follow',id:r.id,word:w})}
@@ -2910,7 +2912,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v126'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v127'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
