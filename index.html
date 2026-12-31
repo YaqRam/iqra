@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Readex Pro
 .ar{font-family:IqraAr,Amiri,'Noto Naskh Arabic',serif;direction:rtl;font-weight:700}
 .qr{font-family:IqraQuran,IqraQuran,serif;direction:rtl;font-weight:400}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none;padding:0}
+button{cursor:pointer;border:0;background:none;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 a{color:var(--lap2);font-weight:800}
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px;background:var(--bg);border-bottom:2px solid var(--line)}
@@ -2064,7 +2064,7 @@ function memRec(){if(!tlReady())return;stopPlay();const {s,a,b}=ME,els=[],at={};
   r.ear=tlStart({passage:{surah:s,fromAyah:a,toAyah:b},ready:()=>{if(!r.dead&&r.hi<0)$('memP').textContent='Listening… start reciting'},quiet:t=>{if(!r.dead&&r.hi<0)$('memP').textContent=t},heard:()=>{if(!r.dead&&r.hi<0)$('memP').textContent='I can hear you, keep going…'},
     event:()=>{},
     err:k=>{r.err='The microphone didn\'t start.';memRecHelp(k);memRecEnd(r)}});
-  chkRun(r.ear,{move:x=>{const i=at[x.a+':'+x.w];if(!r.dead&&i!==undefined)at2(i)},mark:(x,m)=>{const i=at[x.a+':'+x.w],id='c'+i;if(r.dead||i===undefined)return;if(!m)r.mk.delete(id);else if(m.again){const q=r.mk.get(id);if(!q||q.fx)return;q.fx=1;q.c='ok';if(!r.end)mstPass(s,x.a,x.w)}else{const old=r.mk.has(id)&&!r.mk.get(id).fx;r.mk.set(id,{i,j:i,m,c:m.c==='missed'?'miss':'bad'});r.hi=Math.max(r.hi,i);if(r.lo<0)r.lo=i;if(!old&&!r.end){if(m.c!=='missed'||Date.now()-(r.mt||0)>600)mstTell(CHC[m.c],s,x.a,x.w,{...m,c:CHC[m.c]});if(m.c==='missed')r.mt=Date.now();mstSound(r.ear)}}clearTimeout(r.pt);r.pt=setTimeout(()=>{if(!r.dead)memRecPaint(r)},30)}})}
+  chkRun(r.ear,{move:x=>{const i=at[x.a+':'+x.w];if(!r.dead&&i!==undefined)at2(i)},mark:(x,m)=>{const i=at[x.a+':'+x.w],id='c'+i;if(r.dead||i===undefined)return;if(!m)r.mk.delete(id);else if(m.again){const q=r.mk.get(id);if(!q||q.fx)return;q.fx=1;q.c='ok';if(!r.end)mstPass(s,x.a,x.w)}else{const old=r.mk.has(id)&&!r.mk.get(id).fx;r.mk.set(id,{i,j:i,m,c:m.c==='missed'?'miss':'bad'});r.hi=Math.max(r.hi,i);if(r.lo<0)r.lo=i;if(!old&&!r.end&&!m.late){if(m.c!=='missed'||Date.now()-(r.mt||0)>600)mstTell(CHC[m.c],s,x.a,x.w,{...m,c:CHC[m.c]});if(m.c==='missed')r.mt=Date.now();mstSound(r.ear)}}clearTimeout(r.pt);r.pt=setTimeout(()=>{if(!r.dead)memRecPaint(r)},30)}})}
 function memKnow(good){const {s,a,b}=ME;st.hz=st.hz||{};
   if(good&&ME.lv<3&&!ME.sure){ME.lv=3;ME.sure=1;stopPlay();memHide();memDraw();$('memP').textContent='Say it from memory first, then tap "I know it" again.';return}
   stopPlay();for(let y=a;y<=b;y++){const k=s+':'+y,v=st.hz[k];if(!good)st.hz[k]=[0,Date.now()+864e5];else if(!v)st.hz[k]=[1,Date.now()+864e5];else if(v[1]<=Date.now()){const x=Math.min(v[0]+1,5);st.hz[k]=[x,Date.now()+MINT[x]*864e5]}}
@@ -2082,7 +2082,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mem]');if(
 // ---------- RECITE: pick a surah, or just start and the app works out which one it is ----------
 // The listener is Tilawa (github.com/yazinsai/tilawa, MIT): a small speech model made for the Quran. It runs on the phone itself, so nothing
 // anyone recites is sent anywhere, and it doesn't use the phone's own speech recognition, which goes deaf after one go on some iPhones
-// All of it lives in til/ear-16.js, a thread of its own: the sound goes straight there from the mic, so a busy screen can't slow it down
+// All of it lives in til/ear-17.js, a thread of its own: the sound goes straight there from the mic, so a busy screen can't slow it down
 let TL=null,TLP=null,TLon=null,TLR=null;
 // A third, bigger listener has the last word on every mistake (til/third-4.js, Quran Muaalem, QML 1.0). Its licence, and good manners with the Quran, ask for this notice before first use and in the menu
 const AIN='<p class="note ain">This Quranic Teacher is an artificial-intelligence model that may make mistakes. It is intended for assistance only and must not be relied upon. It is not a replacement for a proficient, authorized teacher, because the Quran is only received through oral transmission (mushafahah).</p><p class="ar ain" dir="rtl" lang="ar">هذا المعلّم القرآني نموذج ذكاء اصطناعي قد يخطئ؛ فهو للإعانة فقط ولا يُعتمد عليه، وليس بديلاً عن معلّمٍ مُتقِنٍ مُجاز؛ لأنّ القرآن لا يُؤخذ إلا بالمشافهة.</p>';
@@ -2096,7 +2096,7 @@ let T3W=null,T3b=null;
 function t3Ask(f){showPop(`<div class="card" style="text-align:center"><div style="font-size:40px;line-height:1.2">🎤</div><h2 style="font-size:20px;margin:4px 0">${st.til?'A better listener is here':'Get the Quran listener'}</h2><p class="note" style="margin:0 0 8px">${st.til?'It spots more real mistakes and tells you off less when you\'re right. It\'s about 75 MB, once.':'It\'s about 120 MB, once. Wifi is best.'} It works without internet after that, and your recitation never leaves your phone.</p>${AIN}<button class="btn g full" id="t3Y">Download</button><button class="btn ghost full" id="t3X" style="margin-top:8px">Not now</button></div>`);$('t3Y').onclick=()=>{st.t3=1;save();f(1)};$('t3X').onclick=()=>{hidePop();if(st.til){st.t3=0;save()}}}
 function aiNote(){showPop(`<div class="card"><h2 style="font-size:20px;margin:0 0 6px">About the recitation checker</h2>${AIN}<p class="note t3N">${t3Say()}</p>${st.til&&!st.t3&&!window.claude?'<button class="btn g full" id="aiG">Get the best listener (75 MB)</button>':''}<button class="btn ghost full" id="aiX" style="margin-top:8px">OK</button></div>`);$('aiX').onclick=hidePop;const g=$('aiG');if(g)g.onclick=()=>{st.t3=1;save();hidePop();tlLoad().then(t3Load).catch(()=>{});toast('Getting it now. You can carry on')}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-ainote]'))aiNote()});
-function tlLoad(on){if(on)TLon=on;if(TL)return Promise.resolve(TL);if(!TLP)TLP=new Promise((ok,no)=>{const w=new Worker('til/ear-16.js',{type:'module'}),b=new URL('til/',location.href.split('#')[0]).href;let up=0;
+function tlLoad(on){if(on)TLon=on;if(TL)return Promise.resolve(TL);if(!TLP)TLP=new Promise((ok,no)=>{const w=new Worker('til/ear-17.js',{type:'module'}),b=new URL('til/',location.href.split('#')[0]).href;let up=0;
     w.onerror=e=>{if(e.preventDefault)e.preventDefault();if(!up)w.terminate(),no(e)};w.onmessage=({data:m})=>{if(m.t==='load'){if(TLon)TLon(m.f,m.c)}else if(m.t==='third'){if(T3b)T3b()}else if(m.t==='ok'){up=1;TL=w;mineSend();st.til=1;save();ok(w);t3Load()}else if(m.t==='fail'){w.terminate();no(new Error(m.m))}else if(TLR&&m.id===TLR.id)TLR.got(m)};
     w.postMessage({t:'load',base:b})}).catch(e=>{TLP=null;throw e});return TLP}
 // true when it can listen straight away. Otherwise it gets the listener first (the mic has to be started by a fresh tap)
@@ -2236,7 +2236,7 @@ function folAt(f,s,a,w){const mv=s!==f.s||a!==f.a,first=!f.lo;f.s=s;f.a=a;f.w=w;
     if(cache[s])folSay(f,s,a,w);else surah(s).then(()=>{if(FOL===f)folSay(f,s,a,w)}).catch(()=>{})}
 function folChk(f,w){chkRun(f.r,{skip:(x,y)=>{const k=wK(x.s,x.a,x.w);if(x.s!==y.s||(f.mk.has('c'+k)&&f.mk.get('c'+k).c==='omitted_word'))return;for(const[i,q]of[...f.mk])if(i[0]==='c'&&wK(q.s,q.a,q.w)>=k&&wK(q.s,q.a,q.w)<=wK(y.s,y.a,y.w))f.mk.delete(i);f.mk.set('s'+k,{s:x.s,a:x.a,w:x.w,b:Math.max(x.a,Math.min(y.a,x.a+9)),e:y.a>x.a+9?wK(x.s,x.a+9,ayN(x.s,x.a+9)-1):wK(y.s,y.a,y.w),c:'skipped_passage'});if(FOL===f){mstSound(f.r);mstTell('skipped_passage',x.s,x.a,x.w);folPaint();folBar()}},move:x=>{const k=wK(x.s,x.a,x.w);for(const q of f.mk.values())if(q.c==='skipped_passage'&&!q.fx&&k>=wK(q.s,q.a,q.w)&&k<=q.e){if(k<=wK(q.s,q.a,q.w+2))q.sn=1;if(q.sn&&k>=q.e-1){q.fx=1;if(FOL===f)mstPass(q.s,q.a,q.w,q);folPaint()}}folAt(f,x.s,x.a,x.w)},mark:(x,m)=>{const id='c'+wK(x.s,x.a,x.w);if(!m){if(!f.mk.delete(id))return}else if(m.again){const q=f.mk.get(id);if(!q||q.fx)return;q.fx=1;/* said right this time: it goes green, and stays on the list as fixed */if(FOL===f)mstPass(x.s,x.a,x.w)}else{const k=wK(x.s,x.a,x.w);for(const q of f.mk.values())if(q.c==='skipped_passage'&&!q.sn&&k>=wK(q.s,q.a,q.w)&&k<wK(q.s,q.b+1,0))return;
       const was=f.mk.get(id),old=was&&!was.fx?was:null,z={...m,s:x.s,a:x.a,w:x.w,b:x.a,c:CHC[m.c]};f.mk.set(id,z);if(FOL===f&&old&&(z.rest||[]).length>(old.rest||[]).length)mstTell(z.c,x.s,x.a,x.w,z);// heard something else wrong in it too
-      if(FOL===f&&!old){if(m.c!=='missed'||Date.now()-(f.mt||0)>600)mstTell(z.c,x.s,x.a,x.w,z);if(m.c==='missed')f.mt=Date.now();mstSound(f.r)}}
+      if(FOL===f&&!old&&!m.late){if(m.c!=='missed'||Date.now()-(f.mt||0)>600)mstTell(z.c,x.s,x.a,x.w,z);if(m.c==='missed')f.mt=Date.now();mstSound(f.r)}}
     if(!f.pt)f.pt=setTimeout(()=>{f.pt=0;if(MST_X===f){folPaint();if(FOL===f)folBar()}},30)}},w)}
 const mwEl=(s,a,w)=>document.querySelector(`#mv .ayah[data-su="${s}"][data-i="${a-1}"] .mw[data-w="${w}"]`);
 function folNow(){if(!FOL)document.querySelectorAll('#mv .mw.xc,#mv .mw.sd').forEach(e=>e.classList.remove('xc','sd'))}
@@ -3024,7 +3024,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v139'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v140'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
