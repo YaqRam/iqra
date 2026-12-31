@@ -101,3 +101,5 @@ These artefacts are **NPL-1.2 Derivatives** of Quran-Lab's Work. NPL-1.2 §7 is 
 NPL-1.2 §§3/5/9: you may not charge for the Work or any feature it powers; hosted use is free or cost recovery only. Every Derivative must be distributed under NPL-1.2 (or a later Quran-Lab version). See [`licenses/NPL-1.2.txt`](licenses/NPL-1.2.txt).
 
 Repository code and non-derived assets remain MIT.
+
+The small judge that weighs up the listeners was partly tuned on the Quranic Audio Dataset by RetaSy (CC BY 4.0, https://huggingface.co/datasets/RetaSy/quranic_audio_dataset) and quran-recitation-errors by sobolev210 (MIT). No recordings from either are in this app.
