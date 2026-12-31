@@ -11,6 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:;worker-src 'self' blob:;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;font-src 'self' data: https://fonts.gstatic.com;img-src 'self' data: blob:;media-src 'self' data: blob: https:;connect-src 'self' data: blob: https://yaqram.github.io https://cdn.mp3quran.net https://everyayah.com https://archive.org https://*.archive.org https://media.way2quran.com https://fonts.googleapis.com https://fonts.gstatic.com;object-src 'none';base-uri 'none';form-action 'none'">
 <title>Iqra: Learn Quranic Arabic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1289,11 +1290,14 @@ async function openWhere(first){const w=$('where');w.hidden=false;document.body.
   <p class="note" style="margin-top:18px">No code? <button class="pill" id="wPk">Tap the lesson you were on instead</button></p></div>`;
   $('wPk').onclick=startPick;
   $('wX').onclick=closeWhere;
-  $('wR').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('wC').value.trim()))));if(typeof o!=='object'||o.a===undefined)throw 0;Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o);save();location.reload()}catch(e){toast('That code didn\'t work. Check you copied all of it.')}}}
+  $('wR').onclick=()=>{try{let o=JSON.parse(decodeURIComponent(escape(atob($('wC').value.trim()))));if(!o||typeof o!=='object'||o.a===undefined)throw 0;o=cleanSt(o);Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o);save();location.reload()}catch(e){toast('That code didn\'t work. Check you copied all of it.')}}}
 function closeWhere(){$('where').hidden=true;$('where').innerHTML='';document.body.style.overflow='';bar()}
+// a progress code can come from anyone, so nothing in it is trusted: only plain numbers and words get through, never anything the page could run
+const cleanSt=o=>{const t=x=>{x=x.slice(0,4000).replace(/[<>`]/g,'');return/[|\u0600-\u06ff]/.test(x)?x:x.replace(/"/g,'')},f=(x,d)=>typeof x==='boolean'?x:typeof x==='number'?(isFinite(x)?x:0):typeof x==='string'?t(x):x&&typeof x==='object'&&d<9?Array.isArray(x)?x.slice(0,2e4).map(y=>f(y,d+1)):Object.fromEntries(Object.entries(x).filter(([k])=>!/^(__proto__|constructor|prototype)$/.test(k)).map(([k,y])=>[t(k),f(y,d+1)])):null,r=f(o,0);
+  for(const k of['xp','gems','hearts','streak','dxp','a','lessons','perfect','ph','qv','fs','tj','mz','hv','fz'])if(k in r)r[k]=Math.max(0,Math.min(1e7,+r[k]||0));for(const k of['q','fr','du','er','sr','pt'])if(k in r&&(!r[k]||typeof r[k]!=='object'))delete r[k];if(r.fr)for(const k in r.fr){const z=r.fr[k];if(!/^[a-z0-9]{4,12}$/.test(k)||!z)delete r.fr[k];else r.fr[k]={n:String(z.n||'').slice(0,16),w:String(z.w||''),x:+z.x||0,s:+z.s||0}}return r};
 const progCode=()=>btoa(unescape(encodeURIComponent(JSON.stringify(st))));
 // a link ending in #restore=CODE brings progress across in one tap
-let hrDone=0;function hashRestore(){const h=RESTORE_H;if(!h||hrDone)return;hrDone=1;let o;try{o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h.slice(9))))));if(typeof o!=='object'||o.a===undefined)throw 0}catch(e){history.replaceState(null,'',location.pathname);return toast('That restore link didn\'t work.')}
+let hrDone=0;function hashRestore(){const h=RESTORE_H;if(!h||hrDone)return;hrDone=1;let o;try{o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h.slice(9))))));if(!o||typeof o!=='object'||o.a===undefined)throw 0;o=cleanSt(o)}catch(e){history.replaceState(null,'',location.pathname);return toast('That restore link didn\'t work.')}
   showPop(`<div class="card" style="border:0"><b>Restore your progress?</b><p class="note">This puts back a ${o.streak||0}-day streak, ${o.xp||0} XP and ${o.gems||0} gems. It replaces what's on this phone now.</p><div class="row"><button class="btn g" id="hrY">Restore</button><button class="btn ghost" id="hrN">Not now</button></div></div>`);
   $('hrY').onclick=()=>{Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o);save();history.replaceState(null,'',location.pathname);location.reload()};
   $('hrN').onclick=()=>{history.replaceState(null,'',location.pathname);hidePop()}}
@@ -3038,7 +3042,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v142'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v143'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
