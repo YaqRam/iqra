@@ -632,7 +632,7 @@ const CLOUD=(async()=>{try{if(!window.claude||!window.claude.use)return;const[db
     CDOC=doc;}catch(e){}finally{CLOUDDONE=true;if(CDOC&&(st.ts||0)===0&&!FRESH){st.ts=Date.now()}if(CDOC)cloudSave()}})();
 addEventListener('pagehide',()=>{if(CDOC&&cT){clearTimeout(cT);try{CDOC.set({s:JSON.stringify(st),ts:st.ts||Date.now()})}catch(e){}}});
 // everything-unlocked mode only exists on the test machine, never on the live app
-const TESTBOX=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);if(!TESTBOX&&st.dev){st.dev=0;save()}
+const TESTBOX=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!window.Capacitor&&location.port!=='';if(!TESTBOX&&st.dev){st.dev=0;save()}
 const devBanner=()=>st.dev?`<div class="card" style="margin-bottom:12px;border-color:var(--gold);display:flex;gap:10px;align-items:center;justify-content:space-between"><span><b>Preview mode</b><div class="note">Everything unlocked, unlimited gems and hearts. Only on this phone.</div></span><button class="btn ghost" data-devoff style="min-height:40px;padding:6px 12px">Turn off</button></div>`:'';
 function setDev(v){st.dev=v?1:0;save();bar();if(typeof renderPath==='function'&&UNITS.length)renderPath();if(qOpen)renderSurah();if($('tMe').classList.contains('on'))renderMe();toast(v?'Preview mode on':'Back to normal')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-devoff]'))setDev(0)});
@@ -1492,7 +1492,7 @@ async function startQuran(n,ci){
     if(ws.length>=3){const len=Math.min(6,ws.length),s0=Math.random()*(ws.length-len+1)|0,seg=ws.slice(s0,s0+len);
       const dis=shuf(apool.filter(p=>!seg.some(w=>w[0]===p[0]))).slice(0,2).map(p=>p[0]);
       ex.push({t:'arr',q:'Build this part of the ayah',hint:seg.map(w=>w[1]).join(' · '),ref,ans:seg.map(w=>w[0]),tiles:shuf([...seg.map(w=>w[0]),...dis]),ar:1,hw:seg.map(w=>[w[1],w[0]])})}});
-  if(d.ayat.length>=3){const ai=pick(ch),others=shuf(d.ayat.map((a,i)=>i).filter(i=>i!==ai&&d.ayat[i][1]!==d.ayat[ai][1])).slice(0,2);
+  if(d.ayat.length>=3){const ai=pick(ch),others=shuf(d.ayat.map((a,i)=>i).filter(i=>i!==ai&&d.ayat[i][1]!==d.ayat[ai][1])).filter((i,k,L)=>L.findIndex(j=>d.ayat[j][1]===d.ayat[i][1])===k).slice(0,2);
     ex.push({t:'mcq',q:'What does this ayah mean?',ayah:d.ayat[ai][0].map(w=>w[0]).join(' '),wm:d.ayat[ai][0].map(w=>w[1]).join(' · '),ref:`${n}:${ai+1}`,ans:d.ayat[ai][1],opts:shuf([d.ayat[ai][1],...others.map(i=>d.ayat[i][1])]),long:1})}
   // 4. qari last: listen and build, then read along
   ch.forEach(ai=>{const ws=d.ayat[ai][0],ref=`${n}:${ai+1}`;
@@ -3013,7 +3013,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v135'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v136'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
