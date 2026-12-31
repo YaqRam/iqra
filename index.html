@@ -1691,6 +1691,7 @@ async function khFetch(){const k=KH,b=$('khG');k.get=1;b.disabled=true;try{await
 async function khLang(){const k=KH;k.has=await khHas(k.l);if(await khFetch()&&KH===k){k.has=true;if(k.on)$('khN').textContent='Listening…'}}
 async function khGo(){const k=KH;if(k.get)return;const had=k.has;
   k.ear=k.ear||khEar({text:t=>khText(k,t),end:()=>khAgain(k),err:c=>khErr(k,c)});if(!k.ear){$('khN').textContent=window.Capacitor?'This version of the app can\'t listen to Arabic yet. Open yaqram.github.io/iqra in Safari for now.':'This browser can\'t listen to Arabic. Use Safari on an iPhone, or Chrome on Android.';return}
+  if(navigator.brave){$('khN').textContent='Brave blocks listening to speech. Open Iqra in Safari on an iPhone, or in Chrome.';return}
   if(!had){if(await khFetch()&&KH===k){await khReady();toast('Downloaded. Tap Start when the khutbah begins')}return}
   // iPhones only let the mic start straight from the tap, so nothing is waited for before it
   khLoad(k.l,()=>{}).catch(()=>{if(KH===k&&k.on){khEnd();$('khN').textContent='The translator couldn\'t open. Close this and try again.'}});
@@ -3106,7 +3107,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v144'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v145'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
