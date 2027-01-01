@@ -408,6 +408,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 @keyframes tring{0%{transform:rotate(0) scale(.3);opacity:.95}100%{transform:rotate(135deg) scale(4);opacity:0}}
 .tdot{width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:2px;animation:tdot .55s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes tdot{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.3);opacity:0}}
+.mpg .mfb{position:relative;touch-action:manipulation}.mpg .mfb::before{content:"";position:absolute;inset:-9px -14px}
 @media(max-width:330px){nav button{font-size:7.6px;white-space:normal;line-height:1.1}nav button .ar{font-size:19px}}
 .tab.on:not(#tMushaf){animation:tabIn .32s ease-out}@keyframes tabIn{from{opacity:0;transform:translateY(16px)}}
 #ex.enter .opts>*,#ex.enter .mgrid>div>*,#ex.enter .bank>*{animation:optIn .42s cubic-bezier(.2,1.3,.4,1) backwards}@keyframes optIn{from{transform:translateY(26px) scale(.92);opacity:0}}
@@ -2004,7 +2005,7 @@ async function mShow(m,sel,dir){const k=++mTok;const need=mAyat(mPageOf(m)).map(
   st.mp={s:m.s,a:m.a};save();mDraw(mPageOf(m),dir);folPaint();if(sel)mSel(m);mTitle();prefetchSoon(m.s,m.a)}
 function mEnsure(s,a){if(!META||!$('mPg'))return;const P=META[s][0][a-1];if(P!==mP)mShow({s,a},0,P-mP);else{st.mp={s,a};mTitle()}}
 // full screen. The same button takes you in and out. Reciting goes in by itself, and comes back out when you stop unless you were already in
-let mfsA=0;function mFull(on,auto){on=!!on;if(on===document.body.classList.contains('mfs'))return;document.body.classList.toggle('mfs',on);mfsA=on&&auto?1:0;if(on&&!auto)navPush('mfs',()=>mFull(0));if(!on)navDrop('mfs');const p=$('mPanel');if(on&&p&&!p.hidden){p.hidden=true;navDrop('mpick');mFoldSet()}requestAnimationFrame(()=>{mFit();const e=document.querySelector('#mv .mw.xc')||document.querySelector('#mv .ayah.sel');if(e&&(st.mz||1)>1)e.scrollIntoView({block:'center'});mstPos()});if(on&&!auto&&!st.fsT){st.fsT=1;save();toast('Tap the same button to come out of full screen')}}
+let mfsA=0;function mFull(on,auto){on=!!on;if(on===document.body.classList.contains('mfs'))return;if(scrollY)scrollTo(0,0);document.body.classList.toggle('mfs',on);mfsA=on&&auto?1:0;if(on&&!auto)navPush('mfs',()=>mFull(0));if(!on)navDrop('mfs');const p=$('mPanel');if(on&&p&&!p.hidden){p.hidden=true;navDrop('mpick');mFoldSet()}requestAnimationFrame(()=>{mFit();const e=document.querySelector('#mv .mw.xc')||document.querySelector('#mv .ayah.sel');if(e&&(st.mz||1)>1)e.scrollIntoView({block:'center'});mstPos()});if(on&&!auto&&!st.fsT){st.fsT=1;save();toast('Tap the same button to come out of full screen')}}
 function mTurn(d){const P=mP+d;if(!mP)return;if(P<1||P>604)return toast(P<1?'This is the first page':'This is the last page');const[s,a]=mAyat(P)[0];stopPlay();mShow({s,a},0,d)}
 function mZoom(z,say1){st.mz=Math.round(Math.max(1,Math.min(3,z))*100)/100;save();const A=$('mPg'),r=A&&A.scrollHeight>A.clientHeight?A.scrollTop/(A.scrollHeight-A.clientHeight):0;const S=$('mSheet');if(S){S.style.setProperty('--f',mBase*st.mz+'px');mFlow()}if(A)A.scrollTop=r*(A.scrollHeight-A.clientHeight);if(say1)toast(st.mz===1?'Whole page':'Zoom '+Math.round(st.mz*100)+'%')}
 async function renderMushaf(jump){
@@ -2109,7 +2110,13 @@ const holdCancel=()=>{if(holdT){clearTimeout(holdT);holdT=null}document.querySel
 $('mv').addEventListener('pointermove',e=>{if(holdT&&holdXY&&Math.hypot(e.clientX-holdXY[0],e.clientY-holdXY[1])>10)holdCancel()});
 ['pointerup','pointercancel','pointerleave'].forEach(k=>$('mv').addEventListener(k,holdCancel));
 $('mv').addEventListener('contextmenu',e=>{if(e.target.closest('#mv .ayah'))e.preventDefault()});
-$('mv').addEventListener('click',e=>{if(holdDone){holdDone=0;e.stopImmediatePropagation();e.preventDefault()}},true);
+// an iPhone often sends no tap after a hold, so the hold is forgotten straight after the finger lifts. It must never eat the next tap
+document.addEventListener('pointerdown',()=>{holdDone=0},true);['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{if(holdDone)setTimeout(()=>{holdDone=0},350)},true));
+$('mv').addEventListener('click',e=>{if(holdDone){holdDone=0;if(!e.target.closest('#mPg'))return;e.stopImmediatePropagation();e.preventDefault()}},true);
+// the full screen button answers to the finger itself, not only to the tap the phone makes out of it
+{let b=null,x=0,y=0;const hit=e=>e.target.closest&&e.target.closest('[data-mfs]');
+document.addEventListener('touchstart',e=>{const t=e.touches[0];b=e.touches.length===1?hit(e):null;x=t.clientX;y=t.clientY},{capture:true,passive:true});
+document.addEventListener('touchend',e=>{const t=e.changedTouches[0],k=b;b=null;if(!k||Math.hypot(t.clientX-x,t.clientY-y)>24)return;if(e.cancelable)e.preventDefault();mFull(!document.body.classList.contains('mfs'))},{capture:true,passive:false})}
 $('mv').addEventListener('click',e=>{const M=st.mp||{s:1,a:1};const id=(e.target.closest('button')||{}).id;
   if(id==='mFold')return mFold(!st.mup);if(id==='mPick')return mPick();if(id==='mSet')return mSettings();if(id==='mBackT')return navBack();if(id==='mBm')return bmToggle();
   const bg=e.target.closest('[data-bmgo]');if(bg){const b=st.bm[+bg.dataset.bmgo];navDrop('mpick');return mGo({s:b.s,a:b.a})}
@@ -3170,7 +3177,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&!(window.iqBusy&&iqBusy());
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1);const t=document.querySelector('nav [data-t].on');if(t)sessionStorage.setItem('iqT',t.dataset.t)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v154'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v155'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
