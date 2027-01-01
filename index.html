@@ -43,20 +43,25 @@ a{color:var(--lap2);font-weight:800}
 h2{font-size:26px;line-height:1.1;margin:0 0 4px;font-weight:900;text-wrap:balance}
 .sub{color:var(--mute);margin:0 0 14px}
 .goal{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:18px;padding:12px 14px;margin-bottom:14px}
-.unit{border-radius:18px;color:#fff;padding:14px 16px;margin:26px 0 52px;box-shadow:0 4px 0 #0003}
+/* lessons: written lines down a page, each with its marker on a thread */
+.nodes{position:relative;display:grid;gap:10px;--tx:27px}
+/**/.nodes::before{content:"";position:absolute;left:calc(var(--tx) + 3px);top:40px;bottom:34px;width:2px;background:var(--line)}
+.node{--c:var(--lap2);position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:66px;padding:9px 14px 9px 11px;text-align:start;color:var(--ink);background:var(--panel);border:1px solid light-dark(#c9d5e0,#33536d);border-radius:12px;transition:transform .12s}
+.node:active{transform:scale(.985)}
+.mk{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid light-dark(#a9b9c8,#4b6f8d);background:var(--panel);font-style:normal;font-weight:700;font-size:13px;color:var(--mute)}.mk svg{width:15px;height:15px}
+.nx b{display:block;font-size:16px;font-weight:600;line-height:1.3}.nx small{display:block;font-size:13px;color:var(--mute);line-height:1.4;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.na{font-family:IqraAr,serif;font-size:25px;line-height:1.5;padding:5px 1px 12px;margin-bottom:-7px;color:var(--c);max-width:136px;white-space:nowrap;overflow:hidden;direction:rtl}@media(prefers-color-scheme:dark){.na{color:#e9cf86}}
+.node.done .mk{background:var(--gold);border-color:#b37f0d;color:#3a2900}.node.done .na{opacity:.75}
+.node.lock{background:transparent;border-style:dashed}.node.lock .nx b,.node.lock .na{color:var(--mute)}.node.lock .na{opacity:.7}
+.node.cur{min-height:92px;color:#fff;background:var(--c);border:2px solid var(--gold)}.node.cur .mk{background:#fff;border-color:var(--gold);color:#14293c}.node.cur .nx b{font-size:18px}.node.cur .nx small,.node.cur .na{color:#fff}.node.cur .na{font-size:30px}
+.bub{display:inline-block;margin-top:7px;padding:3px 12px;border-radius:8px;background:var(--gold);color:#3a2900;font-size:13px;font-weight:700}
+.pdots{display:inline-flex;gap:5px;margin-inline-start:9px;vertical-align:-1px}.pdots i{width:9px;height:9px;border-radius:50%;background:transparent;border:1.5px solid #fff}.pdots i.on{background:var(--gold);border-color:var(--gold)}
+.pchest{position:relative;justify-self:start;display:grid;place-items:center;font-size:25px;width:48px;height:48px;margin-left:4px;border-radius:12px;border:1px solid light-dark(#a9b9c8,#4b6f8d);background:var(--panel)}.pchest.ready{border:2px solid var(--gold);animation:wob 1.2s infinite}.pchest.lock{filter:grayscale(1)}.pchest.got{filter:grayscale(.6)}
+.unit{border-radius:18px;color:#fff;padding:14px 16px;margin:30px 0 14px;box-shadow:0 4px 0 #0003}
 .unit b{display:block;font-size:20px;font-weight:900}
 .unit small{opacity:.9}
-.nodes{display:flex;flex-direction:column;align-items:center;gap:18px}
-.pdots{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);display:flex;gap:4px;z-index:2}.pdots i{width:9px;height:9px;border-radius:50%;background:var(--line);border:1px solid light-dark(#8fa3b5,#5b7c98)}.pdots i.on{background:var(--gold);border-color:var(--gold)}.node{position:relative;width:74px;height:68px;border-radius:50%;display:grid;place-items:center;font:900 22px Readex Pro;color:#fff;background:var(--c,var(--lap2));box-shadow:0 7px 0 #0004;transition:transform .1s}
-.node:active{transform:translateY(5px);box-shadow:0 2px 0 #0004}
-.node.lock{background:var(--line);color:var(--mute);box-shadow:0 7px 0 light-dark(#c3c9df,#1c244f)}
-.node.done{background:var(--gold);color:#4a3300;box-shadow:0 7px 0 #b37f0d}
-.node .ar{font-size:26px}
-.node.cur::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:4px solid var(--c,var(--lap2));opacity:.45;animation:ring 1.6s infinite}
 @keyframes ring{50%{transform:scale(1.08);opacity:.15}}
-.bub{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);background:var(--bg);color:var(--c,var(--lap2));border:2px solid var(--line);border-radius:12px;padding:4px 12px;font:900 14px Readex Pro;white-space:nowrap;animation:bob 1.2s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -5px}}
-.side{position:absolute;width:86px;top:-6px}
 .hud{animation:hb 1.8s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes hb{50%{transform:translateY(-4px) rotate(-3deg)}}
 .hud .eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
@@ -123,8 +128,6 @@ nav button.on{color:var(--lap2)}nav button.on .ar{color:var(--gold)}
 .chest{width:56px;height:56px;flex:0 0 auto;font-size:40px;line-height:56px;text-align:center;border-radius:14px;filter:grayscale(1);opacity:.5}
 .chest.ready{filter:none;opacity:1;animation:wob 1.2s infinite}.chest.got{filter:none;opacity:.35}
 @keyframes wob{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(0)}}
-.pchest{display:block;margin:4px auto 10px;font-size:52px;width:84px;height:84px;border-radius:22px;border:3px solid var(--line);background:var(--panel)}
-.pchest.ready{border-color:var(--gold);animation:wob 1.2s infinite}.pchest.lock{filter:grayscale(1);opacity:.45}.pchest.got{opacity:.35}
 .chestOpen{font-size:110px;animation:sbump .7s ease}
 .shopi{width:100%;display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:10px;text-align:left;color:var(--ink)}
 .giftBox{font-size:130px;line-height:1.2;background:none;border:0;cursor:pointer;animation:giftW 1.3s ease-in-out infinite}.giftIc{font-size:120px;line-height:1.25;animation:picIn .6s cubic-bezier(.3,1.7,.5,1) both}@keyframes giftW{0%,50%,100%{transform:none}10%,30%{transform:rotate(-9deg) scale(1.07)}20%,40%{transform:rotate(9deg) scale(1.07)}}@media (prefers-reduced-motion:reduce){.giftBox,.giftIc{animation:none}}.shopi .ic{font-size:34px;flex:none}.shopi>b{flex:none}.shopi:disabled{opacity:.6}.shopi .poor{color:var(--mute)}.shop{border:0;box-shadow:0 8px 30px #0003;max-height:calc(100dvh - var(--navb,150px) - 32px);overflow:auto;overscroll-behavior:contain}.hintB{display:block;margin:16px auto 0;min-height:44px;padding:8px 18px;border:1.500px solid var(--gold);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}.shopi span{flex:1}.shopi small{display:block;color:var(--mute);font-weight:700}
@@ -364,17 +367,7 @@ nav{background:var(--bg)!important}
 .ensay{display:flex;align-items:center;gap:10px;text-align:start;color:inherit;font:inherit;font-size:20px;cursor:pointer}.ensay svg{flex:none;color:var(--lap2)}
 .cant{background:none;border:0;color:var(--mut,inherit);text-decoration:underline;min-height:44px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;opacity:.8}.cantT{font-size:26px;margin:8px 0 0;line-height:1.7}
 @media (prefers-reduced-motion:reduce){.pic{animation:none}}
-/* khatam: two squares, one turned 45 degrees */
-.nodes{gap:30px}
-.node,.node.done,.node.lock{isolation:isolate;width:58px;height:58px;border-radius:9px;background:var(--nc);box-shadow:none;font-weight:700;transition:transform .15s}
-.node{--nc:var(--c,var(--lap2))}.node.done{--nc:var(--gold);color:#3a2900}.node.lock{--nc:light-dark(#dde5ec,#1d3a53);color:var(--mute)}
-.node::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:9px;background:var(--nc);transform:rotate(45deg)}
-.node:active{transform:scale(.92);box-shadow:none}
-.node.cur{transform:scale(1.16)}.node.cur:active{transform:scale(1.06)}
-.node.cur::after{inset:-7px;border-radius:13px;border:2.500px solid var(--gold);opacity:1;animation:turn 9s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
-.bub{bottom:calc(100% + 24px);border-width:0;background:var(--gold);color:#3a2900;font-weight:600;font-size:13px;border-radius:8px}
-.nodes>div:has(.node.cur){margin-top:44px}
 .btn{text-transform:none;letter-spacing:0;font-weight:600;border-radius:12px;box-shadow:none!important;transition:transform .12s,filter .12s}
 .btn:active{transform:scale(.97);filter:brightness(.92)}
 .btn.g{background:var(--lap2);color:#fff}.btn.r{color:#fff}.lf.ok .btn#chk{background:var(--ok);color:#fff}
@@ -408,6 +401,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 @keyframes tring{0%{transform:rotate(0) scale(.3);opacity:.95}100%{transform:rotate(135deg) scale(4);opacity:0}}
 .tdot{width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:2px;animation:tdot .55s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes tdot{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.3);opacity:0}}
+.gmi{width:1.15em;height:1.15em;vertical-align:-.2em}
 .fn{display:inline-block;position:relative;vertical-align:super;font-size:.68em;line-height:1;font-weight:700;color:var(--gold);background:none;border:0;padding:0 3px;min-height:0}.fn::before{content:"";position:absolute;inset:-12px -8px}
 .mpg .mfb{position:relative;touch-action:manipulation}.mpg .mfb::before{content:"";position:absolute;inset:-9px -14px}
 @media(max-width:330px){nav button{font-size:7.6px;white-space:normal;line-height:1.1}nav button .ar{font-size:19px}}
@@ -454,12 +448,10 @@ body.mfs #nav{visibility:hidden;pointer-events:none}body.mfs .mhd,body.mfs .mtoo
 .memA button{font-family:IqraQuran,serif;font-size:30px;line-height:2;color:#f4f4f6;padding:0 5px;border-radius:8px}.memA button.hid{color:transparent;background:#294a66;box-shadow:inset 0 0 0 1px #4b6f8d;margin:3px 2px;line-height:1.75}.memA .no{font-size:14px;color:var(--gold);padding-inline:6px;font-family:Readex Pro,sans-serif}.memA small{display:block;direction:ltr;color:#a9bccb;font-size:14px;line-height:1.5;padding:4px 0}
 #memF{position:fixed;left:0;right:0;bottom:0;background:#14293c;border-top:1.5px solid #4b6f8d;padding:10px max(16px,calc(50vw - 304px)) calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px}#memF p{margin:0;text-align:center;font-size:14px;color:#dbe6ef;min-height:20px}#memF .row{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin:0}#memF .btn{padding:8px 4px;font-size:clamp(13px,3.7vw,15px);white-space:nowrap;gap:5px}#memM.on{background:var(--coral);animation:memPulse 1.4s ease-in-out infinite}@keyframes memPulse{50%{opacity:.72}}.memA button.ok{color:#5fd99a;animation:memIn .3s linear backwards}.memA button.bad{color:#ff8d76;text-decoration:underline wavy 1.5px;text-underline-offset:6px;background:#ff5a3c22}.memA button.miss{color:#ffc65c;background:#ffb02e22}@keyframes memIn{from{clip-path:inset(-10% -4% -20% 104%)}to{clip-path:inset(-10% -4% -20% -4%)}}.memKey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#a9bccb;margin:6px 0}.memKey b{font-weight:600}#memF .btn.ghost{color:#f4f4f6;border:1.5px solid #4b6f8d}
 .mtools:has(#mStop:not([hidden])) #mZm{display:none}@media(max-width:430px){.mtools{gap:3px;padding-inline:9px}.mtools .mic{width:40px;height:40px}.mplay{width:48px;height:48px}}@media(max-width:370px){.mtools{gap:2px;padding-inline:6px}.mtools .mic{width:34px;height:34px}.mplay{width:44px;height:44px}.mctl3{grid-template-columns:1fr 1fr}.mctl3 label:first-child{grid-column:1/-1}}
-@media(max-width:345px){.bub{translate:-18px 0}}#path,#fpath{overflow-x:clip}
+
 /* borders on anything you can press */
 .btn:not(.ghost),.jump,.mplay,.chest{border:1.5px solid light-dark(#00000038,#ffffff59)}.btn:disabled{border-color:light-dark(#c4d0da,#38597a)}.chest{line-height:52px}
 .mic,.lh .x{border:1.5px solid light-dark(#b9c7d4,#4b6f8d)}.top .mic,.mwrap .mic{border-color:#4b6f8d}.lh .x{border-radius:50%;font-size:20px;display:grid;place-items:center}
-.node{--nb:light-dark(color-mix(in srgb,var(--nc),#000 28%),color-mix(in srgb,var(--nc),#fff 38%))}.node,.node.done,.node.lock,.node::before{box-shadow:0 0 0 2px var(--nb)}.node:active{box-shadow:0 0 0 2px var(--nb)}
-.node.cur,.node.cur::before{box-shadow:none}.node:not(.cur)::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:9px;background:var(--nc)}
 @media(prefers-reduced-motion:reduce){#ex *,.sIn,.sIn>.node,.tab.on,.lf,.tapfx,.tapfx *{animation:none!important}}
 /* finish */
 .fin{position:relative;text-align:center;padding-top:6px}
@@ -548,7 +540,7 @@ body.mfs #nav{visibility:hidden;pointer-events:none}body.mfs .mhd,body.mfs .mtoo
 #tour{position:fixed;inset:0;z-index:58;touch-action:none}#trH{position:fixed;border:3px solid var(--gold);border-radius:18px;box-shadow:0 0 0 9999px #04101ccc;transition:left .3s,top .3s,width .3s,height .3s;pointer-events:none}#trH.no{left:50%!important;top:50%!important;width:0!important;height:0!important;border:0}
 #trB{position:fixed;left:50%;transform:translateX(-50%);width:min(92vw,420px);max-height:calc(100vh - 16px);overflow:auto;background:var(--panel);color:var(--ink);border:1.5px solid var(--gold);border-radius:20px;padding:16px;transition:top .3s}#trB h2{margin:0;font-size:22px}#trB p{margin:8px 0 14px;font-size:16px;line-height:1.5}#trB.in .hud{animation:trHop .5s}.trF{display:flex;gap:8px;margin-top:14px}.trF .btn{min-height:48px;padding:8px 14px}.trF .g{flex:1}@keyframes trHop{40%{transform:translateY(-12px) rotate(-8deg)}}
 @media(prefers-reduced-motion:reduce){#trH,#trB{transition:none}#trB.in .hud{animation:none}}
-#tfx{position:fixed;inset:0;z-index:200;pointer-events:none;contain:strict}.sl .srow{content-visibility:auto;contain-intrinsic-size:auto 68px}.nodes{content-visibility:auto;contain-intrinsic-size:auto 700px;padding-block:44px 14px;margin-block:-44px -14px}nav button:active,.mic:active,.recCard:active,.srow:active,.opt:active,.tile:active{opacity:.75}
+#tfx{position:fixed;inset:0;z-index:200;pointer-events:none;contain:strict}.sl .srow{content-visibility:auto;contain-intrinsic-size:auto 68px}.nodes{content-visibility:auto;contain-intrinsic-size:auto 700px;padding:4px 3px 14px;margin:-4px -3px -14px}nav button:active,.mic:active,.recCard:active,.srow:active,.opt:active,.tile:active{opacity:.75}
 .wb{border:0;box-shadow:0 8px 30px #0005;text-align:center}.wb h2{font-size:22px;margin:4px 0 2px}.wb .sub{margin:0 0 10px}.wbH .hud{animation:agNod 1.5s ease-in-out infinite alternate}.wbH.lt h2{color:#e8551f}.wbL{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px;text-align:start}.wbL li{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;animation:optIn .4s cubic-bezier(.2,1.3,.4,1) backwards}.wbL li:nth-child(2){animation-delay:.07s}.wbL li:nth-child(3){animation-delay:.14s}.wbL li:nth-child(4){animation-delay:.21s}.wbL li>span{font-size:24px;width:30px;text-align:center;flex:none}.wbL small{display:block;color:var(--mute);font-size:14px;line-height:1.4}.ntR{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);min-height:52px}.ntR:first-child{border-top:0}.ntR small{display:block;color:var(--mute)}.ntR .inp{width:auto;font-weight:800}.ntR input[type=checkbox]{width:26px;height:26px;accent-color:var(--ok);flex:none}@media(prefers-reduced-motion:reduce){.wbL li,.wbH .hud{animation:none}}#hdD,.hdx{position:fixed;inset:0;z-index:57;background:#04101ccc;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;cursor:pointer;animation:hdF .25s}.hdc{width:min(100%,420px);background:var(--panel);color:var(--ink);border:1.5px solid var(--gold);border-radius:22px;padding:18px 18px 16px;text-align:center;outline:0;animation:hdI .4s cubic-bezier(.2,1.3,.4,1)}.hdt{display:block;font-size:18px;color:light-dark(#8a5a00,var(--gold))}@media(max-height:640px){.hdc .hud{display:none}.hdc .hda{font-size:20px;line-height:1.8}.hdc .hdm{font-size:15.5px;line-height:1.45}}.hda{font-family:IqraAr,serif;font-weight:700;direction:rtl;font-size:clamp(21px,6.2vw,27px);line-height:1.95;margin:10px 0 8px}.hdm{font-size:17px;line-height:1.55;margin:0 0 14px}.hdr{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;margin:0 0 12px}.hdg{background:#1d8a5c;color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:4px 12px}.hdr a{color:inherit;font-size:15px;text-underline-offset:3px;padding:10px 4px}.hdc small{color:var(--mute);font-size:14px}@keyframes hdF{from{opacity:0}}@keyframes hdI{from{transform:translateY(24px) scale(.94);opacity:0}}@media(prefers-reduced-motion:reduce){#hdD,.hdc{animation:none}}
 #repW{position:fixed;left:0;right:0;z-index:48;pointer-events:none;display:grid;place-items:center;height:0;grid-template-rows:0}#repW>b{align-self:center;margin-block:-.5em}#repW[hidden]{display:none}#repW::before{content:"";position:fixed;inset:0;border:8px solid #ff3d22;animation:repF 1s both}#repW b{font-weight:900;line-height:1;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:.16em #e02a12;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #7d1204);white-space:nowrap;animation:repS 1s both}#mstM.under>*{opacity:.08}#mstM>*{transition:opacity .15s}
 @keyframes repS{0%{transform:scale(5) rotate(14deg);opacity:0;animation-timing-function:cubic-bezier(.6,0,1,.6)}16%{transform:scale(1,var(--sy)) rotate(-4deg);opacity:1}21%{transform:scale(1.12,calc(var(--sy)*.7)) rotate(-4deg)}27%{transform:scale(.95,calc(var(--sy)*1.12)) rotate(-4deg)}33%{transform:scale(1,var(--sy)) rotate(-4deg)}40%,52%,64%,76%{transform:scale(1,var(--sy)) rotate(-4deg) translate(-7px,2px)}46%,58%,70%,82%{transform:scale(1,var(--sy)) rotate(-4deg) translate(7px,-2px)}90%{transform:scale(1,var(--sy)) rotate(-4deg);opacity:1}100%{transform:scale(1.25,var(--sy)) rotate(-4deg);opacity:0}}@keyframes repF{0%,14%{opacity:0}18%{opacity:1}100%{opacity:0}}@media(prefers-reduced-motion:reduce){#repW b,#repW::before{animation:none}}
@@ -572,7 +564,7 @@ body.mfs #nav{visibility:hidden;pointer-events:none}body.mfs .mhd,body.mfs .mtoo
 </symbol>
 <symbol id="ispk" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500Z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="ifire" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9Z" fill="#ff8a1f"/><path d="M12 13c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1-3 0 1 1 1 1 1 0-1 0-2 1-3Z" fill="#ffd34d"/></symbol>
-<symbol id="igem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z" fill="#2fb3e8"/><path d="M2 9h20M8 3l4 6 4-6M12 9v13" stroke="#fff" stroke-opacity=".5" fill="none"/></symbol>
+<symbol id="igem" viewBox="0 0 24 24"><path d="M8 2.500h8l5 5v9l-5 5H8l-5-5v-9Z" fill="#12a06b" stroke="#e0a526" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.500 7h5L17 9.500v5L14.500 17h-5L7 14.500v-5Z" fill="#5fe0ac" fill-opacity=".75"/><path d="M8 2.500 9.500 7M16 2.500 14.500 7M21 7.500 17 9.500M21 16.500l-4-2M16 21.500 14.500 17M8 21.500 9.500 17M3 16.500l4-2M3 7.500l4 2" stroke="#fff" stroke-opacity=".45" fill="none"/></symbol>
 <symbol id="iheart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11Z" fill="#ff5a3c"/><path d="M8 7a2 2 0 0 0-2 2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/></symbol>
 </defs></svg>
 
@@ -1026,7 +1018,7 @@ function pay(n){if(st.dev)return true;if(st.gems<n){toast(`You need ${n-st.gems}
 function fixStreak(){const L=st.lost,a=pday(L.last),days=new Set(st.days||[]);st.fz=st.fz||[];for(let i=1;i<400;i++){const x=new Date(a);x.setDate(a.getDate()+i);const k=dstr(x);if(k===today())break;if(!days.has(k)){days.add(k);st.fz.push(k)}}
   st.fz=st.fz.slice(-60);st.days=[...days].sort((x,y)=>pday(x)-pday(y)).slice(-120);st.streak=L.n+st.streak;if(st.last!==today())st.last=yest();st.best=Math.max(st.best||0,st.streak);delete st.lost}
 // a free power-up after every 5 to 8 finished quizzes, at random. Never one that's already full or running
-const GIFTS={hint:['💡','3 hints','Tap 💡 in a question to take away 2 wrong answers.'],hearts:['❤️','3 hearts','Added to your hearts.'],xp:['⚡','Double XP','Everything you earn is doubled for 30 minutes, starting now.'],freeze:['🛡️','Streak shield','Keeps your streak safe if you miss a day.'],fix:['🔥','Streak repair','Your lost streak is back!'],gems:['💎','25 gems','Spend them on power-ups in the shop.']};
+const GIFTS={hint:['💡','3 hints','Tap 💡 in a question to take away 2 wrong answers.'],hearts:['❤️','3 hearts','Added to your hearts.'],xp:['⚡','Double XP','Everything you earn is doubled for 30 minutes, starting now.'],freeze:['🛡️','Streak shield','Keeps your streak safe if you miss a day.'],fix:['🔥','Streak repair','Your lost streak is back!'],gems:['<svg width="1em" height="1em" aria-hidden="true"><use href="#igem"/></svg>','25 gems','Spend them on power-ups in the shop.']};
 const nextGift=()=>5+Math.floor(Math.random()*4);
 function giftDue(){if(!(st.gl>0))st.gl=nextGift();if(--st.gl>0)return null;st.gl=nextGift();
   let o=[...((st.hint||0)+3<=HINTMAX?['hint','hint']:[]),...(st.hearts<=HMAX-3?['hearts','hearts']:[]),...(x2Left()?[]:['xp','xp']),...((st.frz||0)<MAXFRZ?['freeze']:[]),...(lostOk()?['fix']:[]),'gems'];
@@ -1035,8 +1027,8 @@ function giftDue(){if(!(st.gl>0))st.gl=nextGift();if(--st.gl>0)return null;st.gl
 function giftShow(open){const g=GIFTS[R.gift];stopPlay();$('ex').innerHTML=`<div class="end ex">${open?`<div class="giftIc">${g[0]}</div><h2>${g[1]}</h2><p class="sub">${g[2]}</p>`:`<button class="giftBox" id="giftB" aria-label="Open your gift">🎁</button><h2>A gift for you!</h2><p class="sub">You've earned a free power-up. Tap to open it.</p>`}</div>`;
   $('chk').textContent=open?'Continue':'Open it';if(open){if(R.gift==='xp')st.x2=Date.now()+18e5;R.gift=null;R.giftOpen=0;bar();fx([['cork'],['applause',.15,1.4],['cheer',.2]]);confetti()}else{R.giftOpen=1;$('giftB').onclick=()=>$('chk').click();fx([['spring'],['drops',.35]])}}
 function openShop(){document.querySelectorAll('.toast').forEach(x=>x.remove());const g=st.dev?'∞':st.gems,f=st.frz||0,h=st.hint||0,x=x2Left(),lo=lostOk();
-  const it=(id,ic,t,d,c,off)=>`<button class="shopi" data-buy="${id}" ${off?'disabled':''}><span class="ic">${ic}</span><span><b>${t}</b><small>${d}</small></span><b class="${!off&&!st.dev&&st.gems<c?'poor':''}">${off||c+' 💎'}</b></button>`;
-  showPop(`<div class="card shop"><b style="font-size:20px">Shop</b><div class="note">You have <b>${g}</b> gems 💎</div>
+  const it=(id,ic,t,d,c,off)=>`<button class="shopi" data-buy="${id}" ${off?'disabled':''}><span class="ic">${ic}</span><span><b>${t}</b><small>${d}</small></span><b class="${!off&&!st.dev&&st.gems<c?'poor':''}">${off||c+' <svg class="gmi" aria-label="gems"><use href="#igem"/></svg>'}</b></button>`;
+  showPop(`<div class="card shop"><b style="font-size:20px">Shop</b><div class="note">You have <b>${g}</b> gems <svg class="gmi" aria-label="gems"><use href="#igem"/></svg></div>
   ${lo?it('fix','🔥',`Repair your ${st.lost.n} day streak`,`Get back the streak you lost. Available for ${FIXDAYS} days after you lose it.`,COST.fix,''):''}
   ${it('freeze','🛡️','Streak shield',`Keeps your streak safe if you miss a day. You have ${f} of ${MAXFRZ}.`,COST.freeze,f>=MAXFRZ?'Full':'')}
   ${it('hearts','❤️','Fill up hearts',`All ${HMAX} back straight away. You have ${st.hearts}.`,COST.hearts,st.hearts>=HMAX?'Full':'')}
@@ -1151,10 +1143,11 @@ function buildLessons(){
 }
 
 // ---------- LEARN PATH ----------
-function nodeHtml(i,done,cur,lock,c,label){
-  const off=[0,48,72,48,0,-48,-72,-48][i%8];
-  return `<div style="position:relative;transform:translateX(${off}px)"><button class="node ${done?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="--c:${c}" data-l="${i}" aria-label="Lesson ${i+1}${lock?' locked':''}">${label}${cur?`<span class="bub">START</span>`+ptDots('a',i):''}</button>${cur?`<div class="side" style="${off>0?'right:96px':'left:96px'}">${hud(86)}</div>`:''}</div>`;
-}
+const MKT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg>',MKL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.500 11h13v9h-13z" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"/></svg>';
+// at is the data- attribute, n the number on the marker, t the title, s the line under it, ar the Arabic, pk and i say which quizzes are done
+const lsn=(at,i,done,cur,lock,c,t,s,ar,pk)=>`<button class="node ${done?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="--c:${c}" data-${at}="${i}" aria-label="${esc(t)}${done?', done':lock?', locked':''}"><i class="mk">${done?MKT:lock?MKL:i+1}</i><span class="nx"><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}${cur?`<span class="bub">Start</span>${ptDots(pk,i)}`:''}</span><span class="na">${esc(ar)}</span></button>`;
+const bl=x=>x.replace(/[^\u0621-\u064a\u0671]/g,'').length,ar2=w=>w[1]&&bl(w[0])+bl(w[1])<9?w[0]+' '+w[1]:w[0];
+const mns=L=>[...new Set(L.map(x=>String(x).replace(/\s*\([^)]*\)\s*/g,' ').split(' / ')[0].trim()||String(x).replace(/[()]/g,'')))].slice(0,4).join(', ');
 const LEVELS=[[0,'أ','New to Arabic','Start with the letters'],[7,'بَ','I know the letters','Start at the vowel marks'],[9,'كلمة','I can read Arabic with harakat','Go straight to Quran words'],[39,'قرآن','I know a lot of Quran words','Skip the first 180 words']];
 function levelPicker(first){return `<div class="card" id="onb" style="margin-bottom:10px">${first?`<div style="display:flex;gap:12px;align-items:center">${hud(70)}<div><h2>Assalamu alaykum!</h2><p class="sub" style="margin:0">How much Arabic do you know already?</p></div></div>`:'<h2>Change your starting level</h2><p class="sub" style="margin:0">This only moves you forward. Your finished lessons stay finished.</p>'}
   <div class="lvl">${LEVELS.map(l=>`<button data-lv="${l[0]}"><span class="ar">${l[1]}</span><span><b>${l[2]}</b><div class="note">${l[3]}</div></span></button>`).join('')}</div>
@@ -1165,26 +1158,26 @@ function renderPath(){
   UNITS.forEach((u,ui)=>{
     h+=`<div class="unit" style="background:${u.c}">${u.from>st.a&&!(st.dev||PICK)?`<button class="jump" data-jump="${u.from}">Skip to here</button>`:''}<small>Unit ${ui+1}</small><b>${esc(u.title)}</b><small>${esc(u.sub)}</small></div><div class="nodes">`;
     for(let i=u.from;i<u.from+u.n;i++){const L=LESS[i];
-      const lab=L.k==='let'?`<span class="ar">${LET[L.it[0]][0]}</span>`:L.k==='har'?'<span class="ar">بَ</span>':i===st.a?'★':i<st.a?'✓':'<span class="ar">ك</span>';
-      h+=nodeHtml(i,i<st.a,i===st.a,i>st.a&&!(st.dev||PICK),u.c,lab);
+      const k=i-u.from+1,T=L.k==='let'?[mns(L.it.map(x=>LET[x][1])),'Letters and how they sound',L.it.map(x=>LET[x][0]).join(' ')]:L.k==='har'?[mns(L.it.map(x=>HAR[x][1])),'Vowel marks',L.it.map(x=>HAR[x][0]).slice(0,3).join(' ')]:['Lesson '+k,mns(L.it.map(x=>VOC[x][1])),VOC[L.it[0]][0]];
+      h+=lsn('l',i,i<st.a,i===st.a,i>st.a&&!(st.dev||PICK),u.c,...T,'a');
       if((i-u.from)%4===3&&i<u.from+u.n-1){const k='a'+i,got=st.ch&&st.ch[k],ok=st.a>i;h+=`<button class="pchest ${got?'got':ok?'ready':'lock'}" data-chest="${k}" data-need="${i}" aria-label="Treasure chest">🎁</button>`}}
     h+='</div>';
     if(ui===1){const tc='#7a3e9d',un=st.a<9&&!(st.dev||PICK);
       h+=`<div class="unit" style="background:${tc}"><small>Tajweed</small><b>Tajweed basics</b><small>${un?'Unlocks after the vowel marks':'The core rules of reciting, with real ayat'}</small></div><div class="nodes">`;
       TJL.forEach((t,ti)=>{const tj=st.tj||0,lock=un||(ti>tj&&!(st.dev||PICK)),cur=!un&&ti===tj;
-        const off=[0,48,72,48,0,-48][ti];h+=`<div style="position:relative;transform:translateX(${off}px)"><button class="node ${ti<tj?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="--c:${tc}" data-tj="${ti}" aria-label="${esc(t.t)}"><span class="ar" style="font-size:20px">${['ال','نْ','نْ','مْ','قْ','آ'][ti]}</span>${cur?'<span class="bub">TAJWEED</span>'+ptDots('t',ti):''}</button></div>`});
+        h+=lsn('tj',ti,ti<tj,cur,lock,tc,t.t,t.r.map(r=>TR[r][1]).slice(0,3).join(', '),['ال','نْ','نْ','مْ','قْ','آ'][ti],'t')});
       h+='</div>';
       if(PH.length){const pc='#0f6e56',un2=st.a<9&&!(st.dev||PICK),ph=st.ph||0;
         h+=`<div class="unit" style="background:${pc}"><small>Phrases</small><b>Common Quran phrases</b><small>${un2?'Unlocks after the vowel marks':'The phrases you\'ll meet again and again'}</small></div><div class="nodes">`;
-        for(let pi=0;pi*6<PH.length;pi++){const lock=un2||(pi>ph&&!(st.dev||PICK)),cur=!un2&&pi===ph,off=[0,48,72,48,0,-48,-72,-48][pi%8];
-          h+=`<div style="position:relative;transform:translateX(${off}px)"><button class="node ${pi<ph?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="--c:${pc}" data-ph="${pi}" aria-label="Phrases lesson ${pi+1}"><span class="qr" style="font-size:16px;line-height:1.2">${esc(PH[pi*6][0].split(' ').slice(0,2).join(' '))}</span>${cur?'<span class="bub">PHRASES</span>':''}${cur?ptDots('ph',pi):''}</button></div>`}
+        for(let pi=0;pi*6<PH.length;pi++){const lock=un2||(pi>ph&&!(st.dev||PICK)),cur=!un2&&pi===ph;
+          h+=lsn('ph',pi,pi<ph,cur,lock,pc,'Phrases '+(pi+1),mns(PH.slice(pi*6,pi*6+3).map(x=>x[1])),ar2(PH[pi*6][0].split(' ')),'ph')}
         h+='</div>'}
       if(QV.length){const qc='#b4561f',un3=st.a<9&&!(st.dev||PICK),qv=st.qv||0,N=QVN(),cov=Math.round(qvCov(qv));
         h+=`<div class="unit" style="background:${qc}"><small>Quran words</small><b>Understand the Quran</b><small>${un3?'Unlocks after the vowel marks':'The most common words first. '+N+' lessons take you to words covering '+Math.round(QV[QV.length-1][5])+'% of the Quran'}</small>
           <div style="margin-top:10px;background:#ffffff33;border-radius:10px;height:14px;overflow:hidden"><div style="width:${cov}%;height:100%;background:#ffd166"></div></div><small style="display:block;margin-top:4px">You know words covering <b>${cov}%</b> of the Quran</small></div><div class="nodes">`;
         for(let qi=0;qi<N;qi++){if(qi>1&&(qi-1)%10===0){h+=`</div><div class="unit" style="background:${qc}"><small>Quran words · part ${Math.floor((qi-1)/10)+1}</small><b>Reach ${Math.round(qvCov(Math.min(qi+10,N)))}% of the Quran</b></div><div class="nodes">`}
-          const lock=un3||(qi>qv&&!(st.dev||PICK)),cur=!un3&&qi===qv,off=[0,48,72,48,0,-48,-72,-48][qi%8],lab=qi===0?'وَ فَ بِ':esc(QV[(qi-1)*6][0]);
-          h+=`<div style="position:relative;transform:translateX(${off}px)"><button class="node ${qi<qv?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="--c:${qc}" data-qv="${qi}" aria-label="Quran words lesson ${qi+1}"><span class="qr" style="font-size:18px;line-height:1.2">${lab}</span>${cur?'<span class="bub">WORDS</span>'+ptDots('qv',qi):''}</button></div>`}
+          const lock=un3||(qi>qv&&!(st.dev||PICK)),cur=!un3&&qi===qv;
+          h+=lsn('qv',qi,qi<qv,cur,lock,qc,'Words '+(qi+1),mns(qvItems(qi).map(x=>x.w[1])),qi===0?'وَ فَ بِ':QV[(qi-1)*6][0],'qv')}
         h+='</div>'}}
   });
   const due=0;if(due)h=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:var(--ok)"><span><b>${due} ayah${due>1?'s':''} to practise reciting</b><div class="note">Recite, then compare with the qari.</div></span><button class="btn g" data-recdue style="min-height:44px;padding:6px 14px">Practise</button></div>`+h;
@@ -1268,8 +1261,8 @@ function renderSurah(){
     $('qv').innerHTML=h;const g=$('recGo');if(g)g.onclick=()=>startRecite(reciteKeys(n));return}
   if(qMode==='learn'){
     h+=`<p class="sub">${ch.length} lessons, about 3 ayat each. You've done ${Math.min(done,ch.length)}.</p><div class="nodes">`;
-    ch.forEach((cc,i)=>{const off=[0,48,72,48,0,-48,-72,-48][i%8];const cur=i===done;
-      h+=`<div style="position:relative;transform:translateX(${off}px)"><button class="node ${i<done?'done':''} ${cur?'cur':''} ${i>done&&!(st.dev||PICK)?'lock':''}" style="--c:${c}" data-ql="${i}" aria-label="Ayat ${cc[0]+1} to ${cc[cc.length-1]+1}">${cc[0]+1}${cur?'<span class="bub">START</span>'+ptDots('q'+qOpen,i):''}</button>${cur?`<div class="side" style="${off>0?'right:96px':'left:96px'}">${hud(86)}</div>`:''}</div>`});
+    ch.forEach((cc,i)=>{const cur=i===done,a=cc[0]+1,b=cc[cc.length-1]+1;
+      h+=lsn('ql',i,i<done,cur,i>done&&!(st.dev||PICK),c,a===b?'Ayah '+a:`Ayat ${a} to ${b}`,d.ayat[cc[0]][1].split(/\s+/).slice(0,7).join(' ')+'…',ar2(d.ayat[cc[0]][0].map(w=>w[0])),'q'+qOpen)});
     h+='</div>';
     if(done>=ch.length)h+=`<p class="sub" style="text-align:center;margin-top:20px">Mashallah, you've finished every lesson in this surah. Tap any lesson to practise again.</p>`;
   } else {
@@ -1277,7 +1270,7 @@ function renderSurah(){
     <p class="note">▶ plays ${esc(qari()[1])}. Tap 🎙️ to change qari. Tap a word to see its meaning.</p>
     <div class="${st.mean?'':'nom'}">${(n!==1&&n!==9)?'<p class="qr" style="text-align:center;font-size:28px;margin:10px 0">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>':''}${d.ayat.map((a,i)=>`<div class="ayah" data-i="${i}"><div class="ws"><button class="pa" data-pa="${i}" aria-label="Play ayah ${i+1}">▶</button>${a[0].map(w=>`<button class="w" data-a="${esc(w[0])}" data-mn="${esc(w[1])}" data-t="${esc(w[2])}" data-k="${n}:${i+1}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}<span class="num">﴿${ARN(i+1)}﴾</span></div><div class="tr"><b>${n}:${i+1}</b> ${trH(a[2],n+':'+(i+1))}</div></div>`).join('')}</div>`;
   }
-  h+=`<p class="note" style="margin-top:16px">Arabic: Uthmani text of the King Fahd Complex (Madinah mushaf). Word meanings: Quran.com word by word. Full translation: Saheeh International, published by Noor International Center, version 1.1.2, from <a href="https://quranenc.com/en/browse/english_saheeh" target="_blank" rel="noopener">QuranEnc.com</a>. Always check with <a href="https://quran.com/${n}" target="_blank" rel="noopener">Quran.com</a> or a teacher.</p>`;
+  h+=`<p class="note" style="margin-top:16px">Arabic: Uthmani text of the King Fahd Complex (Madinah mushaf). Word meanings: Quran.com word by word, from the work of Shehnaz Shaikh and Kausar Khatri, with changes by Iqra. Full translation: Saheeh International, published by Noor International Center, version 1.1.2, from <a href="https://quranenc.com/en/browse/english_saheeh" target="_blank" rel="noopener">QuranEnc.com</a>. Always check with <a href="https://quran.com/${n}" target="_blank" rel="noopener">Quran.com</a> or a teacher.</p>`;
   $('qv').innerHTML=h;
   const cur=$('qv').querySelector('.cur');if(cur&&qMode==='learn')setTimeout(()=>cur.scrollIntoView({block:'center'}),80);
 }
@@ -1296,7 +1289,7 @@ let tapT=0;
 document.addEventListener('click',e=>{if(!e.isTrusted||!e.clientX)return;const t=e.target.closest('button,.opt,.tile,[data-ma],[data-l],[data-tj],[data-ph],[data-ql],[data-qv],[data-fs],[data-s],.mw,.wbw>div,a,select,[data-say]');if(!t||t.disabled)return;
   if(calmMotion())return;
   const T=(el,K,d)=>{try{el.animate(K,{duration:d,easing:'ease-out'})}catch(_){}},nv=t.closest('nav')&&t.querySelector('.ar');
-  if(nv)T(nv,[{translate:'0 0'},{translate:'0 -9px',offset:.4},{translate:'0 0'}],360);else if(t.matches('.node'))T(t,[{scale:'1',rotate:'0deg'},{scale:'.84',offset:.35},{scale:'1',rotate:'360deg'}],480);else T(t,[{scale:'1'},{scale:'.94',offset:.35},{scale:'1.03',offset:.7},{scale:'1'}],300);
+  if(nv)T(nv,[{translate:'0 0'},{translate:'0 -9px',offset:.4},{translate:'0 0'}],360);else T(t,[{scale:'1'},{scale:'.94',offset:.35},{scale:'1.03',offset:.7},{scale:'1'}],300);
   const r=document.createElement('i');r.className='tring';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';const FXL=$('tfx');FXL.appendChild(r);setTimeout(()=>r.remove(),480);const fast=e.timeStamp-(tapT||-999)<350;tapT=e.timeStamp;if(fast)return;
   const cols=['#efb02e','#27b18c','#ee5a3e','#4a88f2'];for(let k=0;k<7;k++){const d=document.createElement('i'),a=k/7*6.28+Math.random()*.5,R=30+Math.random()*34;d.className='tdot';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${cols[k%4]};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px`;FXL.appendChild(d);setTimeout(()=>d.remove(),480)}},{passive:true,capture:true});
 document.addEventListener('touchstart',()=>{},{passive:true}); // lets iPhones show a button being pressed straight away
@@ -1496,8 +1489,8 @@ function renderFusha(){const el=$('fpath');if(!el)return;fsMove();if(!FS.length)
       {const fc='#2b5cb8',un4=st.a<9&&!(st.dev||PICK),fs=st.fs||0,L=FSL();let lastU=-1;
         h+=`<div class="unit" style="background:${fc}"><small>Speak &amp; read Fusha</small><b>Arabic for real life</b><small>${un4?'Unlocks after the vowel marks':'Talk to people in Arabic countries and read Arabic books'}</small></div>`;
         L.forEach((x,k)=>{if(x.ui!==lastU){if(lastU>=0)h+='</div>';lastU=x.ui;h+=`<div class="unit" style="background:${fc}"><small>Fusha unit ${x.ui+1}</small><b>${esc(FS[x.ui].t)}</b><small>${esc(FS[x.ui].sub)}</small></div><div class="nodes">`}
-          const lock=un4||(k>fs&&!(st.dev||PICK)),cur=!un4&&k===fs,off=[0,48,72,48,0,-48,-72,-48][k%8],lab=x.dlg?'💬':esc(x.items[0][0].split(' ')[0]);
-          h+=`<div style="position:relative;transform:translateX(${off}px)"><button class="node ${k<fs?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="--c:${fc}" data-fs="${k}" aria-label="Fusha lesson ${k+1}"><span class="qr" style="font-size:${x.dlg?26:18}px;line-height:1.2">${lab}</span>${cur?'<span class="bub">FUSHA</span>':''}${cur?ptDots('fs',k):''}</button></div>`});
+          const lock=un4||(k>fs&&!(st.dev||PICK)),cur=!un4&&k===fs;
+          h+=lsn('fs',k,k<fs,cur,lock,fc,x.dlg?'Conversation':'Lesson '+(x.li+1),x.dlg?'Read a real chat and answer questions':mns(x.items.map(w=>w[1])),x.dlg?'💬':ar2(x.items[0][0].split(' ')),'fs')});
         h+='</div>'}
   setH(el,h);$('spB').onclick=sayPractice;const c=el.querySelector('.node.cur');if(c&&st.a>=9&&!el.querySelector('.tdC'))setTimeout(()=>c.scrollIntoView({block:'center'}),50)}
 function startJump(to){
@@ -2054,7 +2047,7 @@ function mSettings(){const o=$('mset');const fz=Math.round((st.mz||1)*100);
    <h3>Reciting</h3>
    <button class="msrow" id="msRep"><span>Big REPEAT when I make a mistake<small>On screen for a second. No sound, so it keeps hearing you</small></span><span class="sw ${st.rep===0?'':'on'}"></span></button>
    <h3>Reciter</h3>
-   <button class="msrow" data-qpick><span>${esc(qari()[1])}<small>Tap to choose from ${QARI.length} qaris</small></span><span class="msok">›</span></button><p class="note">Translation: Saheeh International, published by Noor International Center, version 1.1.2, from QuranEnc.com. Other qaris stream from EveryAyah. Ahmad Muhammad Amer and the qaris after Ali Jaber stream from MP3Quran. Their ayah timings: Quran word timings on mp3quran.net by voltarostudio (CC BY 4.0). The last ten stream from MP3Quran and the Internet Archive, with ayah timings worked out by Iqra. Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0). Learn Arabic voice: AI voice made with tts_arabic by nipponjo, trained partly on the Arabic Speech Corpus by Nawar Halabi (CC BY 4.0), non-commercial use only. Recitation listener: Tilawa by yazinsai (MIT), with Quran text from Tanzil (tanzil.net), and Quran Muaalem by obadx (QML 1.0).</p>
+   <button class="msrow" data-qpick><span>${esc(qari()[1])}<small>Tap to choose from ${QARI.length} qaris</small></span><span class="msok">›</span></button><p class="note">Qaris play from EveryAyah, MP3Quran and the Internet Archive. Translation: Saheeh International, Noor International Center, version 1.1.2, from QuranEnc.com. <a href="https://yaqram.github.io/iqra/credits.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">All credits and licences</a></p>
    <h3>Script</h3><div class="msrow"><span>Madani (Uthmani)<small>King Fahd Complex text</small></span><span class="msok">✓</span></div>
    <div class="msrow dim"><span>IndoPak<small>Coming soon</small></span></div>
    <h3>Display</h3>
@@ -2501,7 +2494,7 @@ let ntB=0;async function ntPlan(){const P=LN();if(!P||!st.ntY||ntB)return;ntB=1;
 async function ntAsk(tm){const P=LN();if(!P)return false;try{const r=await P.requestPermissions();if(r.display!=='granted'){toast('Notifications are off. Turn them on for Iqra in your phone\'s Settings.');return false}}catch(e){return false}st.ntY=1;st.remT=tm||st.remT||'18:00';save();await ntPlan();toast('Reminders are on');return true}
 {let k=0;const go=()=>{const P=LN();if(!P){if(k++<20)setTimeout(go,500);return}try{P.addListener('localNotificationActionPerformed',()=>{setTimeout(()=>{if(freeNow()&&st.last!==today()&&tdSteps(tdArea()).some(x=>!x.ok)){st.wbD='';welcome()}},900)})}catch(e){}ntPlan();document.addEventListener('visibilitychange',()=>ntPlan())};go()}
 const ntHtml=()=>`<h3>Reminders</h3>${LN()?`<p class="sub">Iqra only tells you what's useful, and never about a day you've already done.</p>${st.ntY?`<div class="card ntC"><label class="ntR"><span><b>Time</b><small>For the daily reminder</small></span><input id="ntT" type="time" value="${st.remT||'18:00'}" class="inp"></label>${Object.entries(NT).map(([k,x])=>`<label class="ntR"><span><b>${x[0]}</b><small>${x[1]}</small></span><input type="checkbox" data-nt="${k}" ${ntOn(k)?'checked':''}></label>`).join('')}</div>`:'<button class="btn g" id="ntGo">Turn on reminders</button>'}`:`<p class="sub">Get a reminder on your phone every day so you keep your streak. It's added to your phone's calendar with an alert.</p>
-  <div class="row" style="align-items:center"><input id="remT" type="time" value="${st.remT||'18:00'}" style="font:800 18px Readex Pro,system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)"><button class="btn g" id="remB">⏰ Add daily reminder</button></div>`}<button class="btn ghost" id="nwB" style="margin-top:10px">What's new in Iqra</button><p class="note" style="margin-top:12px"><a href="https://yaqram.github.io/iqra/privacy.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-block;padding:10px 0">Privacy policy</a></p>`;
+  <div class="row" style="align-items:center"><input id="remT" type="time" value="${st.remT||'18:00'}" style="font:800 18px Readex Pro,system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)"><button class="btn g" id="remB">⏰ Add daily reminder</button></div>`}<button class="btn ghost" id="nwB" style="margin-top:10px">What's new in Iqra</button><p class="note" style="margin-top:12px"><a href="https://yaqram.github.io/iqra/privacy.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-block;padding:10px 0">Privacy policy</a> &nbsp; <a href="https://yaqram.github.io/iqra/credits.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-block;padding:10px 0">Credits and licences</a></p>`;
 document.addEventListener('click',async e=>{if(e.target.closest('#ntGo')){if(await ntAsk())renderMe()}else if(e.target.closest('#nwB'))newsPop()});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='ntT'){st.remT=t.value||'18:00';save();ntPlan()}else if(t.dataset&&t.dataset.nt){st.nt=Object.assign(st.nt||{},{[t.dataset.nt]:t.checked?1:0});save();ntPlan()}});
 
@@ -2545,7 +2538,7 @@ const TOUR=[
  ['tLearn','.top .st','Streak, gems and hearts','The flame counts your days in a row. Gems buy power-ups: tap them to open the shop. Each quiz question uses 1 of your 23 hearts. You win some back for 10 right in a row and for finishing a quiz, plus 1 every hour.'],
  ['tLearn','#tdTop .tdC','Today','Not sure what to do? Tap Start here. It shows what to do today and ticks things off as you go.'],
  ['tLearn','.goal','Daily chest','Lessons give you XP. Get 30 in a day and the chest opens with a prize.'],
- ['tLearn','#path .node.cur','Your lessons','Tap the glowing one to start. Finish it and the next one opens.'],
+ ['tLearn','#path .node.cur','Your lessons','Tap the coloured one to start. Finish it and the next one opens.'],
  ['tFusha','nav [data-t=tFusha]','Learn Arabic','Arabic for talking to people and reading books. It opens once you know the letters and vowel marks.'],
  ['tFusha','#spB','Speaking practice','Say words you\'ve learnt and Iqra listens to check you said the right one.'],
  ['tDua','nav [data-t=tDua]','Duas','Pick a topic, like sleep, travel or worry, then read and learn its duas.'],
@@ -2842,7 +2835,7 @@ function bdLens(tk,x,y){BD.mode='lens';const A=bdArea(),E=$('ex'),f=$('fly');f.i
   let due=0;BD.mo=new MutationObserver(()=>{if(!due)due=setTimeout(()=>{due=0;if(BD.tk===tk)copy()},60)});BD.mo.observe(E,{childList:true,subtree:true,attributes:true,characterData:true});
   const ox=E.offsetLeft,inn=(v,a,b)=>Math.max(a,Math.min(b,v));let px=inn(x,LR+4,A.w-LR-4),py=inn(y,LR*.6,A.h-LR-20),held=0,idle=performance.now();
   const away=async()=>{if(BD.tk!==tk||L.dataset.off)return;L.dataset.off=1;tsfx('unpop');L.classList.add('off');if(await bdWait(420,tk)){bdStop();if(R&&R.hid)bdOffer(BD.tk);else if(!calmMotion())bdPlan(BD.tk)}};
-  const got=async()=>{R.hid=null;st.gems+=HIDGEM;bar();save();gm.classList.add('got');const t=L.querySelector('.tip');t.textContent=`You found it! +${HIDGEM} 💎`;t.classList.add('win');if(!calmMotion())confetti();fx([['cork'],['applause',.12,1]]);if(await bdWait(2000,tk))away()};
+  const got=async()=>{R.hid=null;st.gems+=HIDGEM;bar();save();gm.classList.add('got');const t=L.querySelector('.tip');t.textContent=`You found it! +${HIDGEM} gems`;t.classList.add('win');if(!calmMotion())confetti();fx([['cork'],['applause',.12,1]]);if(await bdWait(2000,tk))away()};
   L.onpointerdown=e=>{e.preventDefault();held={dx:px-e.clientX,dy:py-e.clientY,m:0,sx:e.clientX,sy:e.clientY};try{L.setPointerCapture(e.pointerId)}catch(_){}L.classList.add('held')};
   L.onpointermove=e=>{if(!held)return;held.m=Math.max(held.m,Math.hypot(e.clientX-held.sx,e.clientY-held.sy));px=inn(e.clientX+held.dx,0,A.w);py=inn(e.clientY+held.dy,0,A.h);if(held.m>12)L.dataset.mv=1;idle=performance.now()};
   L.onpointerup=L.onpointercancel=e=>{const h=held;held=0;idle=performance.now();L.classList.remove('held');if(h&&h.m<6&&e.type==='pointerup')away()};
@@ -3094,7 +3087,7 @@ $('chk').onclick=()=>{bdStop();
 function outOfHearts(){bdStop();
   if(!R)R={};fx([['deflate'],['crickets',.6]]);$('lPrev').hidden=true;rvClose();R.state='ended';R.ended=true;
   $('lf').className='lf';$('chk').textContent='Leave for now';$('chk').className='btn ghost';$('chk').disabled=false;holdPut();const ar=R.meta&&R.meta.kind==='fs'?'fs':'',rv=revOk(ar);
-  $('ex').innerHTML=`<div class="end">${hud(96)}<h2>Out of hearts!</h2><p class="sub">You get 1 back every hour. ${R.pos?'Your place in this lesson is saved.':''}</p><div class="hwait"><svg aria-hidden="true"><use href="#iheart"/></svg><span><small>Next heart in</small><b id="hwT"></b></span></div><button class="btn g full" id="carry" disabled>Carry on</button>${rv?`<button class="btn gold full" id="outR" style="margin-top:8px">Revise old words for ${HEND[0]} to ${HEND[1]} hearts</button>`:''}<button class="btn ghost full" id="outG" style="margin-top:8px">Fill up all ${HMAX} · ${COST.hearts} 💎</button><p class="note" style="margin-top:12px">You have ${st.gems} gems. You can still read, listen and recite in the Mushaf while you wait.</p></div>`;
+  $('ex').innerHTML=`<div class="end">${hud(96)}<h2>Out of hearts!</h2><p class="sub">You get 1 back every hour. ${R.pos?'Your place in this lesson is saved.':''}</p><div class="hwait"><svg aria-hidden="true"><use href="#iheart"/></svg><span><small>Next heart in</small><b id="hwT"></b></span></div><button class="btn g full" id="carry" disabled>Carry on</button>${rv?`<button class="btn gold full" id="outR" style="margin-top:8px">Revise old words for ${HEND[0]} to ${HEND[1]} hearts</button>`:''}<button class="btn ghost full" id="outG" style="margin-top:8px">Fill up all ${HMAX} · ${COST.hearts} gems</button><p class="note" style="margin-top:12px">You have ${st.gems} gems. You can still read, listen and recite in the Mushaf while you wait.</p></div>`;
   hShow();const c=$('carry'),f=()=>{if(!c.isConnected)return clearInterval(iv);const b=st.hearts;hTick();if(b!==st.hearts)bar();if(st.hearts>0){clearInterval(iv);$('hwT').textContent='Ready!';c.disabled=false;fx([['cork'],['boink',.12]])}else $('hwT').textContent=hNext()},iv=setInterval(f,1000);f();
   c.onclick=()=>{if(!R||!R.q||st.hearts<1)return;holdDrop();R.ended=false;R.state='go';next()};if(rv)$('outR').onclick=()=>startRecap(ar);
   $('outG').onclick=()=>{if(!pay(COST.hearts))return;st.hearts=HMAX;bar();$('outG').remove();f()};
@@ -3158,9 +3151,9 @@ window.iqBusy=()=>!!(FOL||RCO||!$('folB').hidden||ME||KH||MST!=='idle'||(AU&&!AU
 if(/selftest/.test(location.search)){window.__fs=folSum;window.__iq={hTick,heartSpin,get RCO(){return RCO},t3Say,HAD,hdShow,tdSteps,tdG,planNow,planGo,wkGo,wkAdd,sayPractice,sayRec,get T3(){return T3},erAdd,erOk,erDue,ersOpen,frAdd,frCode,khOpen,khList,khAll,khText,get KH(){return KH},addXp,wkKey,remAsk,tcOpen,folSum,get ME(){return ME},startArabic,startQV,startFS,startPhrase,startTajweed,startQuran,startRecap,startDU,duMix,duP,renderDua,qbAng,qbVar,qbKm,qbOpen,get DUA(){return DUA},get MST(){return MST_X},get TL(){return TL},surah,tlLoad,get FOL(){return FOL},streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
 
 // things ease into place as you scroll to them. They only move, never fade out, and what's already on screen is left alone
-{const what='.tab.on .unit,.tab.on .nodes>div,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .kp>div,.tab.on .shopi';let io=null,seen=new WeakSet(),shown=new WeakMap(),lastY=scrollY,dir=1,W=innerWidth,wt;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+{const what='.tab.on .unit,.tab.on .nodes>.node,.tab.on .srow,.tab.on .card,.tab.on .badge,.tab.on .kp>div,.tab.on .shopi';let io=null,seen=new WeakSet(),shown=new WeakMap(),lastY=scrollY,dir=1,W=innerWidth,wt;const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const mk=()=>{if(io)io.disconnect();seen=new WeakSet();shown=new WeakMap();io=new IntersectionObserver(es=>{for(const e of es){const el=e.target,was=shown.get(el);shown.set(el,e.isIntersecting);if(!e.isIntersecting||was!==false||calm.matches)continue;
-  const o={duration:420,easing:'cubic-bezier(.2,1.2,.4,1)'};try{el.animate([{translate:'0 '+(dir<0?-22:22)+'px',scale:'.95'},{translate:'0 0',scale:'1'}],o);const n=el.querySelector(':scope>.node');if(n)n.animate([{scale:'.8',rotate:'-25deg'},{scale:'1',rotate:'0deg'}],{...o,duration:520})}catch(_){}}})};
+  const o={duration:420,easing:'cubic-bezier(.2,1.2,.4,1)'};try{el.animate([{translate:'0 '+(dir<0?-22:22)+'px',scale:'.95'},{translate:'0 0',scale:'1'}],o);}catch(_){}}})};
 const watch=()=>{if(!('IntersectionObserver' in window))return;if(!io)mk();document.querySelectorAll(what).forEach(el=>{if(!seen.has(el)&&!el.closest('#tMushaf,#pop,#aotd .card')){seen.add(el);io.observe(el)}})};
 new MutationObserver(()=>{clearTimeout(wt);wt=setTimeout(watch,60)}).observe(document.querySelector('.wrap'),{childList:true,subtree:true});
 document.querySelector('nav').addEventListener('click',()=>{clearTimeout(wt);wt=setTimeout(watch,60)});
@@ -3183,7 +3176,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&!(window.iqBusy&&iqBusy());
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1);const t=document.querySelector('nav [data-t].on');if(t)sessionStorage.setItem('iqT',t.dataset.t)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v156'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v157'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
