@@ -408,6 +408,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 @keyframes tring{0%{transform:rotate(0) scale(.3);opacity:.95}100%{transform:rotate(135deg) scale(4);opacity:0}}
 .tdot{width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:2px;animation:tdot .55s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes tdot{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.3);opacity:0}}
+.fn{display:inline-block;position:relative;vertical-align:super;font-size:.68em;line-height:1;font-weight:700;color:var(--gold);background:none;border:0;padding:0 3px;min-height:0}.fn::before{content:"";position:absolute;inset:-12px -8px}
 .mpg .mfb{position:relative;touch-action:manipulation}.mpg .mfb::before{content:"";position:absolute;inset:-9px -14px}
 @media(max-width:330px){nav button{font-size:7.6px;white-space:normal;line-height:1.1}nav button .ar{font-size:19px}}
 .tab.on:not(#tMushaf){animation:tabIn .32s ease-out}@keyframes tabIn{from{opacity:0;transform:translateY(16px)}}
@@ -998,7 +999,7 @@ async function renderAotd(){const el=$('aotd');if(!el)return;try{
   const kb=knownBare(),{ref,ay}=AOTD,[n,a]=ref.split(':').map(Number),kn=ay[0].filter(w=>kb.has(bareW(w[0]))).length;
   el.innerHTML=`<div class="card" style="margin-bottom:12px;border-color:var(--gold)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>☀️ Ayah of the day</b><span class="pill">${esc(SUR[n-1]?SUR[n-1][2]:'')} ${ref}</span></div>
    <div class="wbw">${ay[0].map(w=>`<div data-say="${esc(w[0])}" style="${kb.has(bareW(w[0]))?'border-color:var(--ok)':''}"><b>${esc(w[0])}</b><small>${esc(w[1])}${kb.has(bareW(w[0]))?' ✓':''}</small></div>`).join('')}</div>
-   <p class="tr" style="margin:8px 0">${esc(ay[1])}</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn g" data-ay="${ref}" style="min-height:42px;padding:6px 14px">▶ Hear the qari</button><span class="note">${kn?`You know ${kn} of ${ay[0].length} words ✓`:'Learn these words in your lessons'}</span></div></div>`}catch(e){}}
+   <p class="tr" style="margin:8px 0">${trH(ay[2],ref)}</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn g" data-ay="${ref}" style="min-height:42px;padding:6px 14px">▶ Hear the qari</button><span class="note">${kn?`You know ${kn} of ${ay[0].length} words ✓`:'Learn these words in your lessons'}</span></div></div>`}catch(e){}}
 document.addEventListener('click',e=>{const sy=e.target.closest('#pop [data-say],#aotd [data-say]');if(sy){say(sy.dataset.say);return}});
 document.addEventListener('click',e=>{const b=e.target.closest('#aotd [data-ay]');if(b){const[n,a]=b.dataset.ay.split(':').map(Number);playAyah(n,a)}});
 // ---------- DAY STREAK ----------
@@ -1132,7 +1133,12 @@ const noNet=m=>`<div class="load" style="display:grid;gap:14px;justify-items:cen
 const reTry=()=>{if(BOOT===2)location.reload();else goTab(curTab())};
 document.addEventListener('click',e=>{if(e.target.closest('[data-rl]'))reTry()});addEventListener('online',()=>{if(document.querySelector('.tab.on [data-rl]'))reTry()});
 const SG=[0,0,1,1,2,2,3,3,3,4,4,4,4,4,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11];const GP={};
-async function surah(n){if(!cache[n]){const k=SG[n-1];GP[k]=GP[k]||getJ('data/g/'+k+'.json').then(b=>{for(const m in b)if(!cache[m])cache[m]=b[m];return b}).catch(e=>{delete GP[k];throw e});await GP[k]}return cache[n]}
+// Saheeh International, word for word as QuranEnc gives it. a[1] is the meaning without the note numbers (for quizzes), a[2] the exact text, a[3] its footnotes
+const trFix=d=>{for(const a of d.ayat){if(a[3]!==undefined)continue;const x=a[1],f=a[2]||'';a[1]=x.replace(/\[\d+\]/g,'');a[2]=x;a[3]=f}return d};
+const trH=(x,k)=>esc(x).replace(/\[(\d+)\]/g,(_,n)=>`<button class="fn" data-fn="${k}:${n}" aria-label="Note ${n}">${n}</button>`);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const[s,a,n]=b.dataset.fn.split(':'),c=cache[s]&&cache[s].ayat[a-1];if(!c)return;const m=new RegExp('(?:^|\\n)\\s*\\['+n+'\\]\\s*([\\s\\S]*?)(?=\\n\\s*\\[\\d+\\]|$)').exec(c[3]||'');
+  showPop(`<div class="card"><b>Note on ${s}:${a}</b><p style="margin:8px 0;max-height:42vh;overflow-y:auto;-webkit-overflow-scrolling:touch">${esc(m?m[1].trim():c[3])}</p><p class="note">Saheeh International footnote</p><button class="btn ghost full" id="fnX">Close</button></div>`);$('fnX').onclick=()=>hidePop()},true);
+async function surah(n){if(!cache[n]){const k=SG[n-1];GP[k]=GP[k]||getJ('data/g/'+k+'.json').then(b=>{for(const m in b)if(!cache[m])cache[m]=trFix(b[m]);return b}).catch(e=>{delete GP[k];throw e});await GP[k]}return cache[n]}
 
 function buildLessons(){
   LESS=[];UNITS=[];
@@ -1269,9 +1275,9 @@ function renderSurah(){
   } else {
     h+=`<div class="row" style="margin-bottom:6px"><button class="btn" id="playAll" style="min-height:42px;padding:6px 14px">▶ Play surah</button><button class="btn ghost" id="togM" style="min-height:42px;padding:6px 14px">${st.mean?'Hide':'Show'} word meanings</button><button class="btn ghost" data-qpick style="min-height:42px;padding:6px 14px">🎙️ ${esc(qari()[1])}</button><button class="btn ghost" data-mem="${n}" style="min-height:42px;padding:6px 14px">🧠 Memorise and recite</button></div>
     <p class="note">▶ plays ${esc(qari()[1])}. Tap 🎙️ to change qari. Tap a word to see its meaning.</p>
-    <div class="${st.mean?'':'nom'}">${(n!==1&&n!==9)?'<p class="qr" style="text-align:center;font-size:28px;margin:10px 0">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>':''}${d.ayat.map((a,i)=>`<div class="ayah" data-i="${i}"><div class="ws"><button class="pa" data-pa="${i}" aria-label="Play ayah ${i+1}">▶</button>${a[0].map(w=>`<button class="w" data-a="${esc(w[0])}" data-mn="${esc(w[1])}" data-t="${esc(w[2])}" data-k="${n}:${i+1}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}<span class="num">﴿${ARN(i+1)}﴾</span></div><div class="tr"><b>${n}:${i+1}</b> ${esc(a[1])}</div></div>`).join('')}</div>`;
+    <div class="${st.mean?'':'nom'}">${(n!==1&&n!==9)?'<p class="qr" style="text-align:center;font-size:28px;margin:10px 0">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>':''}${d.ayat.map((a,i)=>`<div class="ayah" data-i="${i}"><div class="ws"><button class="pa" data-pa="${i}" aria-label="Play ayah ${i+1}">▶</button>${a[0].map(w=>`<button class="w" data-a="${esc(w[0])}" data-mn="${esc(w[1])}" data-t="${esc(w[2])}" data-k="${n}:${i+1}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}<span class="num">﴿${ARN(i+1)}﴾</span></div><div class="tr"><b>${n}:${i+1}</b> ${trH(a[2],n+':'+(i+1))}</div></div>`).join('')}</div>`;
   }
-  h+=`<p class="note" style="margin-top:16px">Arabic: Uthmani text of the King Fahd Complex (Madinah mushaf). Word meanings: Quran.com word by word. Full translation: Saheeh International. Always check with <a href="https://quran.com/${n}" target="_blank" rel="noopener">Quran.com</a> or a teacher.</p>`;
+  h+=`<p class="note" style="margin-top:16px">Arabic: Uthmani text of the King Fahd Complex (Madinah mushaf). Word meanings: Quran.com word by word. Full translation: Saheeh International, published by Noor International Center, version 1.1.2, from <a href="https://quranenc.com/en/browse/english_saheeh" target="_blank" rel="noopener">QuranEnc.com</a>. Always check with <a href="https://quran.com/${n}" target="_blank" rel="noopener">Quran.com</a> or a teacher.</p>`;
   $('qv').innerHTML=h;
   const cur=$('qv').querySelector('.cur');if(cur&&qMode==='learn')setTimeout(()=>cur.scrollIntoView({block:'center'}),80);
 }
@@ -1547,7 +1553,7 @@ async function startQuran(n,ci){
   ch.forEach(ai=>{const ws=d.ayat[ai][0],ref=`${n}:${ai+1}`;
     if(ws.length>=2&&ws.length<=9){const dis=shuf(apool.filter(p=>!ws.some(w=>w[0]===p[0]))).slice(0,2).map(p=>p[0]);
       ex.push({t:'arr',end:1,q:'Listen to the qari and build the ayah',listenAy:ref,ref,ans:ws.map(w=>w[0]),tiles:shuf([...ws.map(w=>w[0]),...dis]),ar:1})}});
-  ch.forEach(ai=>ex.push({t:'read',end:1,ws:d.ayat[ai][0],tr:d.ayat[ai][1],ref:`${n}:${ai+1}`}));
+  ch.forEach(ai=>ex.push({t:'read',end:1,ws:d.ayat[ai][0],tr:d.ayat[ai][2],ref:`${n}:${ai+1}`}));
   run(ex,{kind:'q',n,i:ci,learn:nw.map(x=>'w|'+x.w[0]+'|'+x.w[1])});
 }
 
@@ -1956,7 +1962,7 @@ let META=null,mP=0,mTok=0,mBase=18,mRO=null;const TJC={};
 const MK=n=>`<button class="mn${n>99?' d3':''}" data-mpa="${n-1}" aria-label="Play ayah ${n}">${ARN(n)}</button>`;
 function mHead(s,a){const S=SUR[s-1],P=META?META[s][0][a-1]:'',J=META?META[s][1][a-1]:'';return `<b>${esc(S[2])}</b><small>Page ${P} | Juz ${J} | ${s}:${a}</small>`}
 function ayHtml(s,i,a){const k=s+':'+i;let t;if(st.mtj){t=TJC[k]||(TJC[k]=tjColour(a[0].map(w=>w[0])))}else t=a[0].map((w,j)=>`<span class="mw" data-w="${j}">${esc(w[0])}</span>`).join(' ');
-  return `<span class="ayah${bmHas({s,a:i+1})?' bm':''}" data-su="${s}" data-i="${i}">${t} ${MK(i+1)}${st.mtr?`<span class="mtr">${i+1}. ${esc(a[1])}</span>`:''}</span> `}
+  return `<span class="ayah${bmHas({s,a:i+1})?' bm':''}" data-su="${s}" data-i="${i}">${t} ${MK(i+1)}${st.mtr?`<span class="mtr">${i+1}. ${trH(a[2],s+':'+(i+1))}</span>`:''}</span> `}
 const mEl=(s,a)=>document.querySelector(`#mv .ayah[data-su="${s}"][data-i="${a-1}"]`);
 const mPageOf=m=>META[m.s][0][m.a-1];
 function mAyat(P){const o=[];for(let s=1;s<=114;s++){const L=META[s][0];if(L[L.length-1]<P)continue;if(L[0]>P)break;L.forEach((p,i)=>{if(p===P)o.push([s,i+1])})}return o}
@@ -1986,7 +1992,7 @@ function mPage(P){const pg=MC[Math.floor((P-1)/20)][(P-1)%20];let[s,a]=pg[1],i=0
   pg[2].forEach((l,n)=>{if(l===1){shut();if(seen){s++;a=1}h+=`<div class="shead"><span>سُورَةُ ${esc(SUR[s-1][1])}</span></div>`;return}
     if(l===2){shut();h+=mBisP();seen=1;return}
     seen=1;box();const[x,gap,W]=l;W.forEach((w,j)=>{const last=j===W.length-1,m=last?0:gap;start();
-      if(w===0){h+=`<span class="mnb" style="width:${(1.5*x).toFixed(3)}em;margin-left:${(m*x/1000).toFixed(3)}em">${MK(a)}</span>${st.mtr?`<span class="mtr">${a}. ${esc(cache[s].ayat[a-1][1])}</span>`:''}</span>`;ay=0;a++}
+      if(w===0){h+=`<span class="mnb" style="width:${(1.5*x).toFixed(3)}em;margin-left:${(m*x/1000).toFixed(3)}em">${MK(a)}</span>${st.mtr?`<span class="mtr">${a}. ${trH(cache[s].ayat[a-1][2],s+':'+a)}</span>`:''}</span>`;ay=0;a++}
       else h+=mWord(w,x,m,w[3]?'':`data-w="${i++}"`,w[3]?'msy':'mw')});
     if(n<pg[2].length-1&&typeof pg[2][n+1]!=='number')h+='<br>'});shut();return h}
 function mDraw(P,dir){let h='';
@@ -2048,7 +2054,7 @@ function mSettings(){const o=$('mset');const fz=Math.round((st.mz||1)*100);
    <h3>Reciting</h3>
    <button class="msrow" id="msRep"><span>Big REPEAT when I make a mistake<small>On screen for a second. No sound, so it keeps hearing you</small></span><span class="sw ${st.rep===0?'':'on'}"></span></button>
    <h3>Reciter</h3>
-   <button class="msrow" data-qpick><span>${esc(qari()[1])}<small>Tap to choose from ${QARI.length} qaris</small></span><span class="msok">›</span></button><p class="note">Other qaris stream from EveryAyah. Ahmad Muhammad Amer and the qaris after Ali Jaber stream from MP3Quran. Their ayah timings: Quran word timings on mp3quran.net by voltarostudio (CC BY 4.0). The last ten stream from MP3Quran and the Internet Archive, with ayah timings worked out by Iqra. Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0). Learn Arabic voice: AI voice made with tts_arabic by nipponjo, trained partly on the Arabic Speech Corpus by Nawar Halabi (CC BY 4.0), non-commercial use only. Recitation listener: Tilawa by yazinsai (MIT), with Quran text from Tanzil (tanzil.net), and Quran Muaalem by obadx (QML 1.0).</p>
+   <button class="msrow" data-qpick><span>${esc(qari()[1])}<small>Tap to choose from ${QARI.length} qaris</small></span><span class="msok">›</span></button><p class="note">Translation: Saheeh International, published by Noor International Center, version 1.1.2, from QuranEnc.com. Other qaris stream from EveryAyah. Ahmad Muhammad Amer and the qaris after Ali Jaber stream from MP3Quran. Their ayah timings: Quran word timings on mp3quran.net by voltarostudio (CC BY 4.0). The last ten stream from MP3Quran and the Internet Archive, with ayah timings worked out by Iqra. Word frequencies: Quranic Arabic Corpus (corpus.quran.com, GNU GPL). Word-by-word clips in lessons: Sheikh Muhammad Siddiq al-Minshawi (Murattal) from EveryAyah, cut using quran-align timings by Collin Fair (CC BY 4.0). Learn Arabic voice: AI voice made with tts_arabic by nipponjo, trained partly on the Arabic Speech Corpus by Nawar Halabi (CC BY 4.0), non-commercial use only. Recitation listener: Tilawa by yazinsai (MIT), with Quran text from Tanzil (tanzil.net), and Quran Muaalem by obadx (QML 1.0).</p>
    <h3>Script</h3><div class="msrow"><span>Madani (Uthmani)<small>King Fahd Complex text</small></span><span class="msok">✓</span></div>
    <div class="msrow dim"><span>IndoPak<small>Coming soon</small></span></div>
    <h3>Display</h3>
@@ -2963,7 +2969,7 @@ function next(){
   const x=R.cur;const box=$('ex');let h='<div class="ex">'+(isCard(x)||x.t==='rec'||x.t==='say'?'':x.again?'<div class="qtag m">Have another go</div>':x.hard?'<div class="qtag h">Tricky one</div>':'');
   $('chk').textContent='Check';$('chk').className='btn g';$('chk').disabled=true;
   if(x.t==='intro'){const pc=x.k?picOf(x.k[1],x.k[2]):'';h+=`<div class="intro">${pc?x.html.replace('<p class="big',`<div class="pic" aria-hidden="true">${picHtml(pc)}</div><p class="big`):x.html}${x.speak?`<div style="margin-top:12px"><button class="btn ghost" data-say="${esc(x.speak)}"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button></div>`:''}</div>`;$('chk').textContent=x.btn||'Continue';$('chk').disabled=false;R.state='info';if(x.btn)fx([['whoosh'],['boink',.72]]);if(x.speak)setTimeout(()=>R&&R.cur===x&&say(x.speak),300)}
-  else if(x.t==='read'){h+=`<div class="pill">Read and listen · ${esc(x.ref)}</div><p class="note">Read along, then play the qari.</p><button class="btn" data-ay="${esc(x.ref)}" data-txt="${esc(x.ws.map(w=>w[0]).join(' '))}" style="margin-bottom:10px;min-height:44px">▶ Play ayah${hasReal(...x.ref.split(':').map(Number))?' · '+esc(qari()[1]):''}</button><div class="card"><div class="ws">${x.ws.map(w=>`<button class="w" data-say="${esc(w[0])}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}</div></div><p class="tr" style="font-size:16px;color:var(--ink)">${esc(x.tr)}</p><p class="note">Saheeh International</p>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info'}
+  else if(x.t==='read'){h+=`<div class="pill">Read and listen · ${esc(x.ref)}</div><p class="note">Read along, then play the qari.</p><button class="btn" data-ay="${esc(x.ref)}" data-txt="${esc(x.ws.map(w=>w[0]).join(' '))}" style="margin-bottom:10px;min-height:44px">▶ Play ayah${hasReal(...x.ref.split(':').map(Number))?' · '+esc(qari()[1]):''}</button><div class="card"><div class="ws">${x.ws.map(w=>`<button class="w" data-say="${esc(w[0])}"><span class="qr">${esc(w[0])}</span><small>${esc(w[1])}</small></button>`).join('')}</div></div><p class="tr" style="font-size:16px;color:var(--ink)">${trH(x.tr,x.ref)}</p><p class="note">Saheeh International</p>`;$('chk').textContent='Continue';$('chk').disabled=false;R.state='info'}
   else if(x.t==='mcq'||x.t==='gap'){
     h+=`<p class="q">${esc(x.q)}</p>`;
     if(x.listen)h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-say="${esc(x.listen)}" style="min-width:120px;min-height:70px;font-size:26px">▶</button>${x.cant?`<div><button class="cant" data-cant="${esc(x.cant)}">No sound right now?</button></div>`:''}</div>`;
@@ -3177,7 +3183,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
 const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&!(window.iqBusy&&iqBusy());
 const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1);const t=document.querySelector('nav [data-t].on');if(t)sessionStorage.setItem('iqT',t.dataset.t)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v155'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const AV='iqra-v156'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
