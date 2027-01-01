@@ -2,9 +2,9 @@
 
 ## Iqra's third listener
 
-`models/muaalem-int4/` holds Quran Muaalem FastConformer (obadx and contributors, LiteRT exports by Abdelkareem), Quran Muaalem License 1.0. See the README, LICENSE and NOTICE there. `lt/` and `third-5.js` include LiteRT.js (Google, Apache-2.0). The small judge inside `ear-18.js` was trained on clips from RetaSy/quranic_audio_dataset (CC-BY-4.0).
+`models/muaalem-int4/` holds Quran Muaalem FastConformer (obadx and contributors, LiteRT exports by Abdelkareem), Quran Muaalem License 1.0. See the README, LICENSE and NOTICE there. `lt/` and `third-5.js` include LiteRT.js (Google, Apache-2.0). The small judge inside `ear-19.js` was trained on clips from RetaSy/quranic_audio_dataset (CC-BY-4.0).
 
-`models/letters-3.bin` is Iqra's own letter listener. It was trained on recitations from Salama1429/tarteel-ai-everyayah-Quran (CC-BY-4.0), rabah2026/Quran-Ayah-Corpus (Apache-2.0) and RetaSy/quranic_audio_dataset (CC-BY-4.0), Saad Al-Ghamdi's recitation, and everyday Arabic from Mozilla Common Voice 12 (CC0, phonemes by mostafaashahin), then further on learners from RetaSy/quranic_audio_dataset (CC-BY-4.0; Salameh et al., 2024), lined up with Quran Muaalem. The judge that weighs the listeners against each other (inside `ear-18.js`) was trained on the same reciters and on mistakes spoken by the tts_arabic voices.
+`models/letters-3.bin` is Iqra's own letter listener. It was trained on recitations from Salama1429/tarteel-ai-everyayah-Quran (CC-BY-4.0), rabah2026/Quran-Ayah-Corpus (Apache-2.0) and RetaSy/quranic_audio_dataset (CC-BY-4.0), Saad Al-Ghamdi's recitation, and everyday Arabic from Mozilla Common Voice 12 (CC0, phonemes by mostafaashahin), then further on learners from RetaSy/quranic_audio_dataset (CC-BY-4.0; Salameh et al., 2024), lined up with Quran Muaalem. The judge that weighs the listeners against each other (inside `ear-19.js`) was trained on the same reciters and on mistakes spoken by the tts_arabic voices.
 
 This repository's code is MIT-licensed (`LICENSE`). The notices below cover the data, models, and libraries `@tilawa/core` ships or is built from across current (`3.x`) and historical (`0.x`–`2.x`) releases. The old Python harness `lab/` was removed from the tree; it is in history at [`2a29b3b`](https://github.com/yazinsai/tilawa/tree/2a29b3b/lab).
 
