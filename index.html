@@ -269,6 +269,14 @@ html.topnav .mwrap{top:var(--navh,58px);padding-bottom:env(safe-area-inset-botto
 .mtools{flex:none;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 12px 8px;background:#14293c}.mtools .mic{width:42px;height:42px}.mtools .mic[hidden]{display:none}
 .mplay{flex:none;width:52px;height:52px;border-radius:50%;background:#3fbf6b;color:#fff;font-size:22px;box-shadow:0 4px 16px #0006}
 body.mus .top{display:none}body.mus .wrap{padding:0;z-index:auto}
+/* phone turned sideways: the page takes the height, the buttons move to the side */
+@media (orientation:landscape) and (max-height:500px){body.mus:not(.mfs) nav{display:none}
+body.mus:not(.mfs) .mwrap{inset:0;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);display:grid;grid-template:auto auto 1fr/minmax(0,1fr) 212px;height:auto}html.topnav body.mus:not(.mfs) .mwrap{top:0}
+body.mus:not(.mfs) .mpage{grid-area:1/1/4/2}body.mus:not(.mfs) .mhd,body.mus:not(.mfs) .mpg,body.mus:not(.mfs) .mtools{grid-column:2;min-width:0}body.mus:not(.mfs) .mhd{position:static;padding:0!important}
+body.mus:not(.mfs) .mhd .mbar{margin-top:0!important;opacity:1;visibility:visible;pointer-events:auto;padding:8px;gap:6px}body.mus:not(.mfs) .mfold{display:none}body.mus:not(.mfs) .mtitle{padding:4px 8px;min-width:0}body.mus:not(.mfs) .mtitle b{font-size:15px}body.mus:not(.mfs) .mtitle small{font-size:11px;display:block}body.mus:not(.mfs) .mbar .mic{width:40px;height:40px;flex:none}
+body.mus:not(.mfs) .mpg{padding:2px 8px;gap:4px;flex-wrap:wrap}body.mus:not(.mfs) .mpg button{padding:4px 6px;font-size:11.5px}body.mus:not(.mfs) .mpg .mfb{order:3;margin-inline:auto}
+body.mus:not(.mfs) .mtools{flex-wrap:wrap;justify-content:center;align-content:center;gap:8px 12px;padding:4px 8px;overflow-y:auto;min-height:0}body.mus:not(.mfs) .mplay{width:46px;height:46px}
+body.mus:not(.mfs) .mpanel{position:fixed;inset:0 212px 0 0;max-height:none;padding-left:calc(12px + env(safe-area-inset-left));z-index:6}}
 #splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1f6f4f,#0b1030 70%);overflow:hidden;transition:opacity .45s;cursor:pointer}
 #splash.out{opacity:0;pointer-events:none}#splash .sw{height:auto;border:0;border-radius:0}
 #splash .bookw{position:relative;width:200px;height:150px;animation:spDrop .6s cubic-bezier(.3,1.6,.5,1) both,spHop .4s 2.3s ease-in-out 1}
@@ -400,6 +408,7 @@ nav button.on{color:var(--ink);font-weight:600}nav button.on .ar{color:light-dar
 @keyframes tring{0%{transform:rotate(0) scale(.3);opacity:.95}100%{transform:rotate(135deg) scale(4);opacity:0}}
 .tdot{width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:2px;animation:tdot .55s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes tdot{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.3);opacity:0}}
+@media(max-width:330px){nav button{font-size:7.6px;white-space:normal;line-height:1.1}nav button .ar{font-size:19px}}
 .tab.on:not(#tMushaf){animation:tabIn .32s ease-out}@keyframes tabIn{from{opacity:0;transform:translateY(16px)}}
 #ex.enter .opts>*,#ex.enter .mgrid>div>*,#ex.enter .bank>*{animation:optIn .42s cubic-bezier(.2,1.3,.4,1) backwards}@keyframes optIn{from{transform:translateY(26px) scale(.92);opacity:0}}
 #ex.enter .opts>:nth-child(2),#ex.enter .mgrid>div>:nth-child(2),#ex.enter .bank>:nth-child(2){animation-delay:.06s}#ex.enter .opts>:nth-child(3),#ex.enter .mgrid>div>:nth-child(3),#ex.enter .bank>:nth-child(3){animation-delay:.12s}#ex.enter .opts>:nth-child(4),#ex.enter .mgrid>div>:nth-child(4),#ex.enter .bank>:nth-child(n+4){animation-delay:.18s}
@@ -634,16 +643,30 @@ const HAR=[['بَ','Fatha','ba','A small line above: an "a" sound.'],['بِ','Ka
 const UCOL=['#1f3c99','#0e7c86','#c4572e','#8a6a00'];
 
 let SUR=[],VOC=[],LESS=[],UNITS=[],cache={};
-let st={xp:0,gems:20,hearts:23,streak:0,last:'',day:'',dxp:0,a:0,q:{},sfx:true,mean:true,lessons:0,perfect:0};
-let FRESH=true;try{const raw=localStorage.getItem('iqra2');FRESH=!raw;Object.assign(st,JSON.parse(raw||'{}'))}catch(e){}
+// a damaged or odd save must never stop Iqra opening: anything of the wrong kind is dropped and everything else is kept
+const ST0={xp:0,gems:20,hearts:23,streak:0,last:'',day:'',dxp:0,a:0,q:{},sfx:true,mean:true,lessons:0,perfect:0};
+const fixSt=o=>{if(!o||typeof o!=='object'||Array.isArray(o))o={};const ob=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  for(const k of 'xp gems hearts streak dxp a lessons perfect ph qv fs tj mz hv frz best hint hT hq x2 gl erf bk bkN remA remN khz rate hzr hzs'.split(' '))if(k in o&&!(typeof o[k]==='number'&&o[k]>=0&&isFinite(o[k]))){const n=+o[k];if(o[k]!==null&&n>0&&isFinite(n))o[k]=n;else delete o[k]}
+  for(const k of 'q du er hz mem rc pt ws wk td mp lost pl fr kc ch nt mine'.split(' '))if(k in o&&!ob(o[k]))delete o[k];
+  for(const k of 'days fz bm certs eb'.split(' '))if(k in o&&!Array.isArray(o[k]))delete o[k];
+  for(const k of['days','fz'])if(o[k])o[k]=o[k].filter(x=>/^\d{4}-\d{1,2}-\d{1,2}$/.test(x));
+  for(const k of['last','day'])if(k in o&&!/^(\d{4}-\d{1,2}-\d{1,2})?$/.test(o[k]))delete o[k];
+  if(o.lost&&!(o.lost.n>0&&o.lost.last&&o.lost.on))delete o.lost;if(o.mp&&!(o.mp.s>=1&&o.mp.s<=114&&o.mp.a>=1))delete o.mp;if(o.pl&&!(o.pl.s>=1))delete o.pl;if(o.bm)o.bm=o.bm.filter(b=>b&&b.s>=1&&b.a>=1);
+  return Object.assign({},ST0,o,{q:{...(o.q||{})}})};
+let st=fixSt({});
+let FRESH=true;try{const raw=localStorage.getItem('iqra2');FRESH=!raw;Object.assign(st,fixSt(JSON.parse(raw||'{}')))}catch(e){}
 // progress is kept on this device AND in your Claude account, so updates or a cleared browser never lose it
 let CLOUDDONE=false,CDOC=null,lastBody='',cT=0,cBusy=0,cAgain=0;
-const save=()=>{try{const{ts,...rest}=st;const body=JSON.stringify(rest);if(body!==lastBody){lastBody=body;if(CLOUDDONE)st.ts=Date.now();cloudSave()}localStorage.setItem('iqra2',JSON.stringify(st))}catch(e){}};
+let lastRaw=null;try{lastRaw=localStorage.getItem('iqra2')}catch(e){}
+const save=()=>{try{const{ts,...rest}=st;const body=JSON.stringify(rest);if(body!==lastBody){lastBody=body;if(CLOUDDONE)st.ts=Date.now();cloudSave()}localStorage.setItem('iqra2',lastRaw=JSON.stringify(st))}catch(e){}};
+// Iqra open in two windows: the older one takes on what the newer one saved, so it can never save over it
+function syncSt(){try{const raw=localStorage.getItem('iqra2');if(!raw||raw===lastRaw)return;const o=JSON.parse(raw);if(!o||typeof o!=='object')return;lastRaw=raw;Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,fixSt(o));setTimeout(()=>{try{bar();if($('ls').classList.contains('on'))return;if(LESS.length)renderPath();if(qOpen)renderSurah();if($('tMe').classList.contains('on'))renderMe()}catch(e){}},0)}catch(e){}}
+addEventListener('storage',e=>{if(e.key==='iqra2')syncSt()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSt()});addEventListener('pageshow',e=>{if(e.persisted)syncSt()});
 function cloudSave(){if(!CDOC)return;clearTimeout(cT);cT=setTimeout(async()=>{if(cBusy){cAgain=1;return}cBusy=1;try{await CDOC.set({s:JSON.stringify(st),ts:st.ts||Date.now()})}catch(e){}cBusy=0;if(cAgain){cAgain=0;cloudSave()}},1200)}
 const CLOUD=(async()=>{try{if(!window.claude||!window.claude.use)return;const[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
     const doc=db.doc('data/users/'+id+'/progress');const snap=await doc.get();
     if(snap.exists){const d=snap.data();let o=null;try{o=JSON.parse(d.s)}catch(e){}
-      if(o&&(o.ts||0)>(st.ts||0)){Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o);FRESH=false;try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(e){}
+      if(o&&(o.ts||0)>(st.ts||0)){Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,fixSt(o));FRESH=false;try{localStorage.setItem('iqra2',JSON.stringify(st))}catch(e){}
         setTimeout(()=>{try{bar();if(LESS.length)renderPath();if(qOpen)renderSurah();if($('tMe').classList.contains('on'))renderMe();if(!$('where').hidden&&!PICK)closeWhere()}catch(e){}},0)}}
     CDOC=doc;}catch(e){}finally{CLOUDDONE=true;if(CDOC&&(st.ts||0)===0&&!FRESH){st.ts=Date.now()}if(CDOC)cloudSave()}})();
 addEventListener('pagehide',()=>{if(CDOC&&cT){clearTimeout(cT);try{CDOC.set({s:JSON.stringify(st),ts:st.ts||Date.now()})}catch(e){}}});
@@ -987,7 +1010,7 @@ const pday=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 // missed a day? use streak shields if you have enough, otherwise the streak resets
 const APP_VER='2026-12-18b';
 function checkStreak(){const upd=st.ver&&st.ver!==APP_VER;if(st.ver!==APP_VER){st.ver=APP_VER}
-  if(!st.last||st.last===today()||st.last===yest()||!st.streak)return;
+  if(!st.last||st.last===today()||st.last===yest()||!st.streak||pday(st.last)>pday(today()))return;
   if(upd){const gap0=Math.round((pday(yest())-pday(st.last))/864e5);if(gap0>0&&gap0<=2){st.fz=st.fz||[];for(let i=1;i<=gap0;i++){const x=pday(st.last);x.setDate(x.getDate()+i);st.fz.push(dstr(x))}st.days=[...(st.days||[]),...st.fz.slice(-gap0)].slice(-120);st.last=yest();setTimeout(()=>toast(`Iqra was updated. Your ${st.streak} day streak is safe!`),700);return}}
   const gap=Math.round((pday(yest())-pday(st.last))/864e5);const f=st.frz||0;
   if(gap>0&&f>=gap){st.frz=f-gap;st.fz=st.fz||[];for(let i=1;i<=gap;i++){const x=pday(st.last);x.setDate(x.getDate()+i);st.fz.push(dstr(x))}st.fz=st.fz.slice(-60);st.days=[...(st.days||[]),...st.fz.slice(-gap)].slice(-120);st.last=yest();setTimeout(()=>toast(`Streak shield used. Your ${st.streak} day streak is safe!`),600)}
@@ -1101,7 +1124,12 @@ function goTab(t){if(t!=='tMushaf'){folStop();mFull(0)}setTimeout(fitCheck,0);if
 $('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const prev=curTab();if(prev!==b.dataset.t)navPush('tab',()=>goTab(prev));goTab(b.dataset.t)};
 
 // data
-async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+// weak signal: try three times before giving up
+async function getJ(u){for(let i=0;;i++){try{const r=await fetch(u);if(!r.ok)throw new Error(u);return await r.json()}catch(e){if(i>1)throw e;await new Promise(k=>setTimeout(k,i?2000:700))}}}
+let BOOT=0;/* 0 loading, 1 ready, 2 couldn't load */
+const noNet=m=>`<div class="load" style="display:grid;gap:14px;justify-items:center;padding-top:60px"><span>${m}<br>Check your internet, then try again.</span><button class="btn g" data-rl>Try again</button></div>`;
+const reTry=()=>{if(BOOT===2)location.reload();else goTab(curTab())};
+document.addEventListener('click',e=>{if(e.target.closest('[data-rl]'))reTry()});addEventListener('online',()=>{if(document.querySelector('.tab.on [data-rl]'))reTry()});
 const SG=[0,0,1,1,2,2,3,3,3,4,4,4,4,4,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11];const GP={};
 async function surah(n){if(!cache[n]){const k=SG[n-1];GP[k]=GP[k]||getJ('data/g/'+k+'.json').then(b=>{for(const m in b)if(!cache[m])cache[m]=b[m];return b}).catch(e=>{delete GP[k];throw e});await GP[k]}return cache[n]}
 
@@ -1192,7 +1220,7 @@ let qOpen=0,qMode='learn';
 const ORDER=()=>Array.from({length:114},(_,i)=>i+1);
 function sRow(n){const s=SUR[n-1],ch=chunks(n),d=st.q[n]||0;
   return `<button class="srow" data-s="${n}"><span class="no">${n}</span><span style="flex:1"><b>${esc(s[2])}</b><div class="note">${esc(s[3])} · ${s[5]} ayat${ch?` · ${Math.min(d,ch.length)}/${ch.length} lessons`:''}</div>${d?`<div class="pb"><i style="width:${ch?Math.min(100,d/ch.length*100):0}%"></i></div>`:''}</span><span class="ar">${esc(s[1])}</span></button>`}
-function renderSurahList(){
+function renderSurahList(){if(!SUR.length){$('qv').innerHTML=BOOT===2?noNet('Iqra couldn\'t load.'):'<div class="load">Loading surahs…</div>';return}
   qOpen=0;const o=ORDER();
   const same=!setH($('qv'),`<h2>The whole Quran</h2><p class="sub">All 114 surahs. Learn them in bite-size lessons or read them word by word.</p>
   <input class="inp" id="qs" placeholder="Search by name or number" aria-label="Search surahs">
@@ -1297,16 +1325,16 @@ async function openWhere(first){const w=$('where');w.hidden=false;document.body.
   <p class="note" style="margin-top:18px">No code? <button class="pill" id="wPk">Tap the lesson you were on instead</button></p></div>`;
   $('wPk').onclick=startPick;
   $('wX').onclick=closeWhere;
-  $('wR').onclick=()=>{try{let o=JSON.parse(decodeURIComponent(escape(atob($('wC').value.trim()))));if(!o||typeof o!=='object'||o.a===undefined)throw 0;o=cleanSt(o);Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o);save();location.reload()}catch(e){toast('That code didn\'t work. Check you copied all of it.')}}}
+  $('wR').onclick=()=>{try{let o=JSON.parse(decodeURIComponent(escape(atob($('wC').value.trim()))));if(!o||typeof o!=='object'||o.a===undefined)throw 0;o=cleanSt(o);Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,fixSt(o));save();location.reload()}catch(e){toast('That code didn\'t work. Check you copied all of it.')}}}
 function closeWhere(){$('where').hidden=true;$('where').innerHTML='';document.body.style.overflow='';bar()}
 // a progress code can come from anyone, so nothing in it is trusted: only plain numbers and words get through, never anything the page could run
 const cleanSt=o=>{const t=x=>{x=x.slice(0,4000).replace(/[<>`]/g,'');return/[|\u0600-\u06ff]/.test(x)?x:x.replace(/"/g,'')},f=(x,d)=>typeof x==='boolean'?x:typeof x==='number'?(isFinite(x)?x:0):typeof x==='string'?t(x):x&&typeof x==='object'&&d<9?Array.isArray(x)?x.slice(0,2e4).map(y=>f(y,d+1)):Object.fromEntries(Object.entries(x).filter(([k])=>!/^(__proto__|constructor|prototype)$/.test(k)).map(([k,y])=>[t(k),f(y,d+1)])):null,r=f(o,0);
-  for(const k of['xp','gems','hearts','streak','dxp','a','lessons','perfect','ph','qv','fs','tj','mz','hv','fz'])if(k in r)r[k]=Math.max(0,Math.min(1e7,+r[k]||0));for(const k of['q','fr','du','er','sr','pt'])if(k in r&&(!r[k]||typeof r[k]!=='object'))delete r[k];if(r.fr)for(const k in r.fr){const z=r.fr[k];if(!/^[a-z0-9]{4,12}$/.test(k)||!z)delete r.fr[k];else r.fr[k]={n:String(z.n||'').slice(0,16),w:String(z.w||''),x:+z.x||0,s:+z.s||0}}return r};
+  for(const k of['xp','gems','hearts','streak','dxp','a','lessons','perfect','ph','qv','fs','tj','mz','hv','frz'])if(k in r)r[k]=Math.max(0,Math.min(1e7,+r[k]||0));for(const k of['q','fr','du','er','sr','pt'])if(k in r&&(!r[k]||typeof r[k]!=='object'))delete r[k];for(const k of['fz','days'])if(k in r)r[k]=Array.isArray(r[k])?r[k].filter(x=>/^\d{4}-\d{1,2}-\d{1,2}$/.test(x)):[];if(r.fr)for(const k in r.fr){const z=r.fr[k];if(!/^[a-z0-9]{4,12}$/.test(k)||!z)delete r.fr[k];else r.fr[k]={n:String(z.n||'').slice(0,16),w:String(z.w||''),x:+z.x||0,s:+z.s||0}}return r};
 const progCode=()=>btoa(unescape(encodeURIComponent(JSON.stringify(st))));
 // a link ending in #restore=CODE brings progress across in one tap
 let hrDone=0;function hashRestore(){const h=RESTORE_H;if(!h||hrDone)return;hrDone=1;let o;try{o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h.slice(9))))));if(!o||typeof o!=='object'||o.a===undefined)throw 0;o=cleanSt(o)}catch(e){history.replaceState(null,'',location.pathname);return toast('That restore link didn\'t work.')}
   showPop(`<div class="card" style="border:0"><b>Restore your progress?</b><p class="note">This puts back a ${o.streak||0}-day streak, ${o.xp||0} XP and ${o.gems||0} gems. It replaces what's on this phone now.</p><div class="row"><button class="btn g" id="hrY">Restore</button><button class="btn ghost" id="hrN">Not now</button></div></div>`);
-  $('hrY').onclick=()=>{Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o);save();history.replaceState(null,'',location.pathname);location.reload()};
+  $('hrY').onclick=()=>{Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,fixSt(o));save();history.replaceState(null,'',location.pathname);location.reload()};
   $('hrN').onclick=()=>{history.replaceState(null,'',location.pathname);hidePop()}}
 function addReminder(tm){st.remT=tm;save();if(LN())return ntAsk(tm);const[h,mi]=tm.split(':').map(Number);const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,'0');
   const day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',link=window.claude?'https://claude.ai/artifact/C75AxYT4dccKQxtLb7jgp6':location.href.split('#')[0].split('?')[0];
@@ -1457,7 +1485,7 @@ function startFS(i){const L=FSL(),cur=L[i];if(!cur)return;showLesson('<div class
 function jumpFS(to){const ks=fsTaught(to);if(ks.length<4)return toast('Nothing to test before this lesson');
   jumpRun([()=>{const w=pick(ks);return{t:'mcq',q:'What does this mean?',show:w[0],showQr:1,ans:w[1],opts:shuf([w[1],...shuf([...new Set(ks.map(x=>x[1]).filter(m=>m!==w[1]))]).slice(0,3)])}},
     ()=>{const w=pick(ks);return{t:'mcq',q:`How do you say "${w[1]}"?`,ans:w[0],optQr:1,opts:shuf([w[0],...shuf(ks.map(x=>x[0]).filter(x=>x!==w[0])).slice(0,3)])}}],{area:'fs',to,i:to,learn:ks.map(w=>'f|'+w[0]+'|'+w[1])})}
-function renderFusha(){const el=$('fpath');if(!el)return;fsMove();if(!FS.length){el.innerHTML='<div class="load">Loading…</div>';return}let h='';h+=pickBanner()+tdHtml('fs')+`<button class="recCard" id="spB"><span class="mc">🗣️</span><span><b>Speaking practice</b><small>Say words you've learnt out loud and Iqra listens</small></span></button>`;{fsMemFix();const n=recapDue('fs'),tot=Object.keys(st.mem||{}).filter(k=>inArea(k,'fs')).length;if(tot>=3)h+=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:#2b5cb8"><span><b>Recap quiz</b><div class="note">${n?`${n} thing${n>1?'s':''} due to review so you don't forget`:'Quick revision of the Arabic you\'ve learnt'}</div></span><button class="btn" data-fsrecap style="min-height:44px;padding:6px 14px;background:#2b5cb8">${n?'Review':'Practise'}</button></div>`}
+function renderFusha(){const el=$('fpath');if(!el)return;fsMove();if(!FS.length){el.innerHTML=BOOT?noNet('The lessons couldn\'t load.'):'<div class="load">Loading…</div>';if(BOOT===1)getJ('data/fusha.json').then(r=>{FS=r;renderFusha()}).catch(()=>{});return}let h='';h+=pickBanner()+tdHtml('fs')+`<button class="recCard" id="spB"><span class="mc">🗣️</span><span><b>Speaking practice</b><small>Say words you've learnt out loud and Iqra listens</small></span></button>`;{fsMemFix();const n=recapDue('fs'),tot=Object.keys(st.mem||{}).filter(k=>inArea(k,'fs')).length;if(tot>=3)h+=`<div class="card" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:#2b5cb8"><span><b>Recap quiz</b><div class="note">${n?`${n} thing${n>1?'s':''} due to review so you don't forget`:'Quick revision of the Arabic you\'ve learnt'}</div></span><button class="btn" data-fsrecap style="min-height:44px;padding:6px 14px;background:#2b5cb8">${n?'Review':'Practise'}</button></div>`}
       {const fc='#2b5cb8',un4=st.a<9&&!(st.dev||PICK),fs=st.fs||0,L=FSL();let lastU=-1;
         h+=`<div class="unit" style="background:${fc}"><small>Speak &amp; read Fusha</small><b>Arabic for real life</b><small>${un4?'Unlocks after the vowel marks':'Talk to people in Arabic countries and read Arabic books'}</small></div>`;
         L.forEach((x,k)=>{if(x.ui!==lastU){if(lastU>=0)h+='</div>';lastU=x.ui;h+=`<div class="unit" style="background:${fc}"><small>Fusha unit ${x.ui+1}</small><b>${esc(FS[x.ui].t)}</b><small>${esc(FS[x.ui].sub)}</small></div><div class="nodes">`}
@@ -1655,7 +1683,7 @@ let QB=null;
 function qbOpen(){const T=Array.from({length:72},(_,i)=>`<path d="M0 -${i%18?i%6?138:134:130}V-144" transform="rotate(${i*5})" stroke="currentColor" stroke-width="${i%6?1.5:3}" opacity="${i%6?.35:.8}"/>`).join('');
   let sv=null;try{sv=JSON.parse(localStorage.getItem('iqraQb')||'null')}catch(e){}
   const me=QB={h:null,cur:0,seen:0};
-  shOpen('Qibla',`<div class="qbW" id="qbW"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle class="rim" r="147"/><g id="qbD" style="color:var(--ink)">${T}<g font-size="19" font-weight="700" text-anchor="middle" fill="currentColor"><text y="-108" fill="#ee5a3e" style="fill:var(--coral)">N</text><text x="112" y="7">E</text><text y="122">S</text><text x="-112" y="7">W</text></g><g id="qbK" style="display:none"><path class="hand" d="M0 -84L13 -52H5V0H-5V-52H-13Z"/><g transform="translate(0 -110)"><g id="qbB"><rect x="-17" y="-17" width="34" height="34" rx="2" fill="#14181d" stroke="#efb02e" stroke-width="1.5"/><path d="M-17 -8H17V-2H-17Z" fill="#efb02e"/><rect x="4" y="3" width="8" height="14" fill="#efb02e"/></g></g></g></g><circle r="7" fill="currentColor" style="color:var(--ink)"/><path d="M0 -168L11 -150H-11Z" class="hand"/></svg></div><p id="qbT" role="status">Finding you…</p><p class="note qbN" id="qbS"></p><div style="text-align:center;margin-top:14px;display:grid;gap:10px;justify-items:center"><button class="btn" id="qbG" hidden>Use my location and compass</button><label class="note">Or choose a city: <select id="qbC" class="btn ghost" style="min-height:44px;padding:4px 10px"><option value="">City</option>${QBC.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select></label></div><p class="note qbN" style="margin-top:16px">Hold your phone flat, away from metal, magnets and cars. A phone compass can be a few degrees out, so if there's a masjid or a mihrab nearby, go by that.</p><p class="note qbN">Your location is only used on this phone. We never send it anywhere.</p>`,()=>{me.dead=1;removeEventListener('deviceorientation',me.on);removeEventListener('deviceorientationabsolute',me.on);cancelAnimationFrame(me.raf);QB=null});
+  shOpen('Qibla',`<div class="qbW" id="qbW"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle class="rim" r="147"/><g id="qbD" style="color:var(--ink)">${T}<g font-size="19" font-weight="700" text-anchor="middle" fill="currentColor"><text y="-108" fill="#ee5a3e" style="fill:var(--coral)">N</text><text x="112" y="7">E</text><text y="122">S</text><text x="-112" y="7">W</text></g><g id="qbK" style="display:none"><path class="hand" d="M0 -84L13 -52H5V0H-5V-52H-13Z"/><g transform="translate(0 -110)"><g id="qbB"><rect x="-17" y="-17" width="34" height="34" rx="2" fill="#14181d" stroke="#efb02e" stroke-width="1.5"/><path d="M-17 -8H17V-2H-17Z" fill="#efb02e"/><rect x="4" y="3" width="8" height="14" fill="#efb02e"/></g></g></g></g><circle r="7" fill="currentColor" style="color:var(--ink)"/><path d="M0 -168L11 -150H-11Z" class="hand"/></svg></div><p id="qbT" role="status">Finding you…</p><p class="note qbN" id="qbS"></p><div style="text-align:center;margin-top:14px;display:grid;gap:10px;justify-items:center"><button class="btn" id="qbG" hidden>Use my location and compass</button><label class="note">Or choose a city: <select id="qbC" class="btn ghost" style="font-size:16px;min-height:44px;padding:4px 10px"><option value="">City</option>${QBC.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select></label></div><p class="note qbN" style="margin-top:16px">Hold your phone flat, away from metal, magnets and cars. A phone compass can be a few degrees out, so if there's a masjid or a mihrab nearby, go by that.</p><p class="note qbN">Your location is only used on this phone. We never send it anywhere.</p>`,()=>{me.dead=1;removeEventListener('deviceorientation',me.on);removeEventListener('deviceorientationabsolute',me.on);cancelAnimationFrame(me.raf);QB=null});
   const say2=()=>{if(me.dead)return;const t=$('qbT'),x=$('qbS'),w=$('qbW');if(me.q==null){t.textContent=me.no?'Tell me where you are':'Finding you…';return}$('qbK').style.display='';$('qbB').setAttribute('transform',`rotate(${-me.q-me.cur})`);$('qbK').setAttribute('transform',`rotate(${me.q})`);
     const far=`${Math.round(me.q)}° from north · ${Math.round(me.km).toLocaleString('en-GB')} km to the Kaaba${me.nm?' · from '+me.nm:''}`;
     if(me.km<2){t.textContent='You\'re at the Haram';x.textContent='Face the Kaaba itself.';return}
@@ -1941,7 +1969,7 @@ function mFit(){const A=$('mPg'),S=$('mSheet');if(!A||!S||!A.clientHeight)return
   if(H<430&&A.clientWidth>A.clientHeight*1.4&&!st.mtr)mBase=Math.max(mBase,Math.min(24,MP?(S.clientWidth-14)/17.45:24));
   set(mBase*(st.mz||1));mFlow();
   // full screen on a tall phone: the lines spread out to use the whole height
-  if(MP){const T=[...S.querySelectorAll('.mtext.mdg')];L=v=>T.forEach(e=>{const l=(+e.dataset.l+v).toFixed(3);e.style.setProperty('--l',l);e.style.lineHeight=l});T.forEach(e=>e.dataset.l=e.dataset.l||e.style.getPropertyValue('--l')||'2');L(0);if(document.body.classList.contains('mfs')&&!st.mtr&&(st.mz||1)===1){S.style.minHeight='0';const n=T.reduce((z,e)=>z+Math.max(1,Math.round(e.offsetHeight/(mBase*e.dataset.l))),0);let d=Math.max(0,Math.min(.9,(H-S.offsetHeight-6)/(n*mBase)));for(let i=0;i<5&&d>.02;i++){L(d);if(S.offsetHeight<=H)break;d*=.85}if(S.offsetHeight>H)L(0);S.style.minHeight=''}}}
+  if(MP){const T=[...S.querySelectorAll('.mtext.mdg')],L=v=>T.forEach(e=>{const l=(+e.dataset.l+v).toFixed(3);e.style.setProperty('--l',l);e.style.lineHeight=l});T.forEach(e=>e.dataset.l=e.dataset.l||e.style.getPropertyValue('--l')||'2');L(0);if(document.body.classList.contains('mfs')&&!st.mtr&&(st.mz||1)===1){S.style.minHeight='0';const n=T.reduce((z,e)=>z+Math.max(1,Math.round(e.offsetHeight/(mBase*e.dataset.l))),0);let d=Math.max(0,Math.min(.9,(H-S.offsetHeight-6)/(n*mBase)));for(let i=0;i<5&&d>.02;i++){L(d);if(S.offsetHeight<=H)break;d*=.85}if(S.offsetHeight>H)L(0);S.style.minHeight=''}}}
 function mSel(m){document.querySelectorAll('#mv .ayah.sel').forEach(x=>x.classList.remove('sel'));const el=mEl(m.s,m.a);if(el){el.classList.add('sel');if((st.mz||1)>1||st.mtr)el.scrollIntoView({block:'center'})}}
 function mTitle(){const M=st.mp,t=$('mPick');if(t)t.innerHTML=mHead(M.s,M.a);const n=$('mNo');if(n)n.textContent=mPageOf(M);const b=$('mBm');if(b)b.classList.toggle('on',bmHas(M));mCurA=[M.s,M.a]}
 // ---------- THE MADINAH PAGE: 15 lines, the same words on every line as the printed mushaf. ----------
@@ -1981,7 +2009,7 @@ function mTurn(d){const P=mP+d;if(!mP)return;if(P<1||P>604)return toast(P<1?'Thi
 function mZoom(z,say1){st.mz=Math.round(Math.max(1,Math.min(3,z))*100)/100;save();const A=$('mPg'),r=A&&A.scrollHeight>A.clientHeight?A.scrollTop/(A.scrollHeight-A.clientHeight):0;const S=$('mSheet');if(S){S.style.setProperty('--f',mBase*st.mz+'px');mFlow()}if(A)A.scrollTop=r*(A.scrollHeight-A.clientHeight);if(say1)toast(st.mz===1?'Whole page':'Zoom '+Math.round(st.mz*100)+'%')}
 async function renderMushaf(jump){
   let M=st.mp||{s:1,a:1};if(st.mtj===undefined)st.mtj=1;
-  try{if(!META)META=await getJ('data/meta.json');await surah(M.s)}catch(e){$('mv').innerHTML='<p class="sub">Couldn\'t load this surah. Check your connection.</p>';return}
+  try{if(!META)META=await getJ('data/meta.json');await surah(M.s)}catch(e){$('mv').innerHTML=noNet('This page couldn\'t load.');return}
   if(M.a>META[M.s][0].length)M.a=1;
   $('mv').innerHTML=`<div class="mwrap">
    <div class="mhd ${st.mup?'up':''}" id="mHd"><div class="mbar"><button class="mic" id="mBackT" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="mtitle" id="mPick">${mHead(M.s,M.a)}</button><button class="mic" id="mSet" aria-label="Settings"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></div>
@@ -2343,7 +2371,7 @@ document.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x,e.clien
 document.addEventListener('click',e=>{if(held){held=0;e.stopImmediatePropagation();e.preventDefault()}},true);
 document.addEventListener('contextmenu',e=>{if(mic(e))e.preventDefault()})}
 // tap a hidden word to peek at it
-$('mv').addEventListener('click',e=>{const w=e.target.closest('.mw'),f=FOL;if(!f||!f.hid||!w||w.classList.contains('rv'))return;e.stopImmediatePropagation();const y=w.closest('.ayah');f.rv.add([y.dataset.su,+y.dataset.i+1,w.dataset.w].join(':'));f.pk=(f.pk||0)+1;w.classList.add('rv','sd');setTimeout(()=>w.classList.remove('sd'),800)},true);
+$('mv').addEventListener('click',e=>{const w=e.target.closest('.mw'),f=FOL;if(!f||!f.hid||!w||w.classList.contains('rv'))return;e.stopImmediatePropagation();const y=w.closest('.ayah');if(y)f.rv.add([y.dataset.su,+y.dataset.i+1,w.dataset.w].join(':'));f.pk=(f.pk||0)+1;w.classList.add('rv','sd');setTimeout(()=>w.classList.remove('sd'),800)},true);
 async function recFound(r,w){RCO=null;const f=FOL={r,s:w.surah,a:w.ayah,w:tlW(w),mk:new Map(),rv:new Set(),q:[],lo:wK(w.surah,w.ayah,tlW(w))};MST_X=f;document.body.classList.add('fol');folChk(f,w);r.on=()=>{};try{await surah(f.s)}catch(e){}if(!$('rec').hidden&&FOL===f){recWords(r,w);$('rcH').textContent=SUR[f.s-1][2];$('rcP').textContent='Opening the page…';await new Promise(z=>setTimeout(z,450))}if(FOL!==f)return;f.go=1;await recGo(f.s,f.a);if(FOL!==f)return;mFull(1,1);toast(`${SUR[f.s-1][2]}, ayah ${f.a}`);folBar();setTimeout(()=>{if(FOL===f){folMark();folSay(f,f.s,f.a,f.w)}},200)}
 function folAt(f,s,a,w){const mv=s!==f.s||a!==f.a,first=!f.lo;f.s=s;f.a=a;f.w=w;if(first)f.lo=wK(s,a,w);if(f.pv&&first&&f.pv.s===s&&f.pv.a>a||f.pv&&wK(s,a,0)>wK(f.pv.s,f.pv.a,0)){f.pv=null;folPv();folBar()}if(FOL!==f)return;if(mv||first)folMark();
     if(cache[s])folSay(f,s,a,w);else surah(s).then(()=>{if(FOL===f)folSay(f,s,a,w)}).catch(()=>{})}
@@ -2830,7 +2858,7 @@ function memMark(k,ok){st.mem=st.mem||{};const v=st.mem[k]||[0,0];const b=ok?Mat
 function memBackfill(){if(st.mem||!LESS.length||!PH.length||(st.fs>0&&!FS.length)||(st.qv>0&&!QV.length))return;st.mem={};const k=[];
   for(let i=0;i<Math.min(st.a,LESS.length);i++){const L=LESS[i];if(L.k==='let')L.it.forEach(x=>k.push('l:'+x));else if(L.k!=='har')(L.it||[]).forEach(x=>k.push('v:'+x))}
   for(let j=0;j<Math.min((st.ph||0)*6,PH.length);j++)k.push('p:'+j);
-  for(let j=0;j<(st.tj||0);j++)TJL[j].r.forEach(r=>k.push('t:'+r));
+  for(let j=0;j<Math.min(st.tj||0,TJL.length);j++)TJL[j].r.forEach(r=>k.push('t:'+r));
   QV.slice(0,Math.max(0,(st.qv||0)-1)*6).forEach(q=>k.push('w|'+q[0]+'|'+qvClean(q[1])));if(st.fs>0)fsTaught(st.fs).forEach(w=>k.push('f|'+w[0]+'|'+w[1]));
   memAdd(k)}
 function recapQ(k){
@@ -3087,7 +3115,7 @@ function finish(){
     $('chk').textContent='Continue';$('chk').className='btn '+(pass?'g':'r');$('chk').disabled=false;R.state='fin';if(pass){finShow(1);if(!st.dev)R.endSpin=1}return}
   const perfect=R.wrong===0&&!R.matchMiss;const xp=(R.meta.kind==='rev'?10:R.practice?5:10+(perfect?5:0))*(x2Left()>0?2:1);const x2=x2Left()>0,gems=R.meta.kind==='rev'?3:R.practice?1:perfect?5:3;
   addXp(xp);st.gems+=gems;st.lessons++;if(!st.dev&&m.kind!=='rec')R.endSpin=1;if(perfect)st.perfect++;
-  if(st.last!==today()){st.streak=st.last===yest()?st.streak+1:1;st.last=today();st.best=Math.max(st.best||0,st.streak);st.days=[...(st.days||[]).filter(x=>x!==today()),today()].slice(-120);R.streakNew=1}
+  if(st.last!==today()){st.streak=st.last&&pday(st.last)>pday(today())?st.streak||1:st.last===yest()?st.streak+1:1;st.last=today();st.best=Math.max(st.best||0,st.streak);st.days=[...(st.days||[]).filter(x=>x!==today()),today()].slice(-120);R.streakNew=1}
   const whole=partDone(m);memAdd(whole?m.learn:learnt(m));
   const before={a:st.a,tj:st.tj||0,ph:st.ph||0,qv:st.qv||0,fs:st.fs||0,q:m.n?(st.q[m.n]||0):0};
   if(whole){
@@ -3113,6 +3141,7 @@ function finish(){
   R.state='fin';
 }
 
+window.iqBusy=()=>!!(FOL||RCO||!$('folB').hidden||ME||KH||MST!=='idle'||(AU&&!AU.paused)||NAV.some(n=>!n.dead&&n.tag!=='tab')||(TLP&&!TL)||!$('where').hidden||(!document.hidden&&$('tMushaf').classList.contains('on')));
 if(/selftest/.test(location.search)){window.__fs=folSum;window.__iq={hTick,heartSpin,get RCO(){return RCO},t3Say,HAD,hdShow,tdSteps,tdG,planNow,planGo,wkGo,wkAdd,sayPractice,sayRec,get T3(){return T3},erAdd,erOk,erDue,ersOpen,frAdd,frCode,khOpen,khList,khAll,khText,get KH(){return KH},addXp,wkKey,remAsk,tcOpen,folSum,get ME(){return ME},startArabic,startQV,startFS,startPhrase,startTajweed,startQuran,startRecap,startDU,duMix,duP,renderDua,qbAng,qbVar,qbKm,qbOpen,get DUA(){return DUA},get MST(){return MST_X},get TL(){return TL},surah,tlLoad,get FOL(){return FOL},streakShow,finShow,finStop,finish,say,sayLetter,fsStop,mShow,mEnsure,get R(){return R},get AU(){return AU},FX,sfx,st,BD,BDACTS,bdDo,bdGrow,bdSpot,bdTrip,bdStop,bdOffer,gemAt,gemHide,bdNew}}
 
 // things ease into place as you scroll to them. They only move, never fade out, and what's already on screen is left alone
@@ -3128,17 +3157,20 @@ addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y-lastY;lastY=y}
 (async()=>{
   bar();
   try{[SUR,VOC,PH,QV]=await Promise.all([getJ('data/surahs.json'),getJ('data/words.json'),getJ('data/phrases.json').catch(()=>[]),getJ('data/qv.json').catch(()=>[]),getJ('data/fusha.json').catch(()=>[]),getJ('data/duas.json').catch(()=>null)]).then(r=>{FS=r[4];DUA=duSet(r[5]);return r.slice(0,4)})}
-  catch(e){$('path').innerHTML='<p class="sub">Couldn\'t load the lessons. Check your connection and reload.</p>';return}
-  buildLessons();renderPath();
+  catch(e){BOOT=2;for(const i of['path','fpath','qv','mv'])$(i).innerHTML=noNet('Iqra couldn\'t load.');return}
+  BOOT=1;buildLessons();renderPath();
+  try{if(st.lessons>0&&navigator.storage&&navigator.storage.persist&&!/Firefox/.test(navigator.userAgent))navigator.storage.persist().catch(()=>{})}catch(e){}
+  // after an update, back to the tab you were on
+  try{const t=sessionStorage.getItem('iqT');sessionStorage.removeItem('iqT');if(t&&t!=='tLearn'&&$(t)&&curTab()==='tLearn'&&!NAV.length){navPush('tab',()=>goTab('tLearn'));goTab(t)}}catch(e){}
   surah(1).catch(()=>{});
 })();
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker;let had=!!sw.controller,due=0;
 // updates show up by themselves: look for one on opening and on coming back to the app, then refresh once nobody is mid-lesson or listening
-const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&(typeof MST==='undefined'||MST==='idle')&&(typeof AU==='undefined'||!AU||AU.paused);
-const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1)}catch(e){}location.reload()}};setInterval(tryIt,2000);
-const AV='iqra-v153'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
+const calm=()=>!document.getElementById('ls').classList.contains('on')&&![...document.querySelectorAll('.card.on,#pop.on,#hdD')].length&&!(window.iqBusy&&iqBusy());
+const tryIt=()=>{if(due&&calm()){due=0;try{sessionStorage.setItem('iqR',1);const t=document.querySelector('nav [data-t].on');if(t)sessionStorage.setItem('iqT',t.dataset.t)}catch(e){}location.reload()}};setInterval(tryIt,2000);
+const AV='iqra-v154'; // same number as in sw.js: if this page is already the new version there's nothing to refresh
 sw.addEventListener('controllerchange',()=>{const h=had;had=true;if(h)fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const V='([^']+)'/.exec(t);if(m&&m[1]!==AV){due=1;tryIt()}}).catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(g=>{const look=()=>g.update().catch(()=>{});look();document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});setInterval(look,6e5)}).catch(()=>{}))}</script></body>
 </html>
