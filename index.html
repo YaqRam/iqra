@@ -652,7 +652,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const pick=a=>a[Math.random()*a.length|0];
 const nm=m=>String(m).replace(/[()\[\]]/g,'').toLowerCase().trim();
 // do two meanings overlap? "good / better" and "better" do, so they never sit next to each other as a right and a wrong answer
-const SYN=[['way','path','road'],['big','great','large'],['bad','evil'],['sin','fault','mistake'],['group','party','company'],['punishment','penalty'],['promise','covenant'],['plan','plot'],['gathers','collects'],['child','son'],['woman','wife'],['clear','plain'],['mercy','compassion'],['near','close'],['hello','hi','welcome'],['film','movie'],['shop','store'],['small','little'],['fast','quick','quickly'],['begins','starts'],['speaks','talks'],['reward','repayment','recompense'],['help','victory'],['forgives','pardons'],['error','misguidance','astray'],['if','whether'],['enemy','opponent'],['truthful','honest'],['followed','follows'],['messenger','one who is sent']];
+const SYN=[['way','path','road'],['big','great','large'],['bad','evil'],['sin','fault','mistake'],['group','party','company'],['punishment','penalty'],['promise','covenant'],['plan','plot'],['gathers','collects'],['child','son'],['woman','wife'],['clear','plain'],['mercy','compassion'],['near','close'],['hello','hi','welcome'],['film','movie'],['shop','store'],['small','little'],['fast','quick','quickly'],['begins','starts'],['speaks','talks'],['reward','repayment','recompense'],['help','victory'],['forgives','pardons'],['error','misguidance','astray'],['if','whether'],['land','earth','ground'],['nay','no'],['verily','certainly','surely'],['whoever','who'],['enemy','opponent'],['truthful','honest'],['followed','follows'],['messenger','one who is sent']];
 const sns=m=>{const o=new Set();for(let p of nm(String(m).replace(/\([^)]*\)/g,' ')).split(/\s*\/\s*/)){p=p.replace(/^(a|an|the|is|are|was|were|to|he|she|it|they|we|you|i|indeed|and|so)\s+/,'').replace(/[.?!,]+$/,'').trim();if(!p)continue;o.add(p);for(const g of SYN)if(g.includes(p))o.add('~'+g[0])}return o};
 const clash=(a,b)=>{if(nm(a)===nm(b))return true;const A=sns(a);for(const x of sns(b))if(A.has(x))return true;return false};
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -1480,7 +1480,7 @@ async function startArabic(i){
 }
 
 function jumpOffer(title,colour,run1){showPop(`<div class="card" style="background:${colour};color:#fff;border:0;box-shadow:0 8px 30px #0003"><b style="font-size:18px">🔒 ${esc(title)} is locked</b><div>Finish the stages before it first. Already know them? Take a 10 question test on everything before this. Score 75% or more to jump here.</div><button class="btn ghost full" style="margin-top:12px;color:${colour}" id="goJx">Take the test</button></div>`);$('goJx').onclick=()=>{hidePop();run1()}}
-function jumpRun(gens,meta){const ex=[],seen=new Set();let tries=0;while(ex.length<10&&tries++<400){const x=pick(gens)();if(!x)continue;const k=x.q+(x.show||'')+(x.showHtml||'');if(seen.has(k)&&tries<300)continue;seen.add(k);ex.push(x)}
+function jumpRun(gens,meta){const ex=[],seen=new Set();let tries=0;while(ex.length<10&&tries++<400){const x=pick(gens)();if(!x)continue;if(x.opts&&x.opts.length>2&&(x.showQr||x.optQr)){const m=x.optQr?(x.q.match(/"(.*)"/)||[])[1]||'':x.ans;x.opts=x.opts.filter(o=>o===x.ans||(x.optQr?!wCan(o,m)&&wKey(o)!==wKey(x.ans):!mSame(o,m)&&!wCan(x.show,o)));if(x.opts.length<3)continue}const k=x.q+(x.show||'')+(x.showHtml||'');if(seen.has(k)&&tries<300)continue;seen.add(k);ex.push(x)}
   if(ex.length<4)return toast('Not enough to test yet');showLesson('');run(ex,{kind:'jump',...meta})}
 function jumpTaj(to){const rules=TJL.slice(0,to).flatMap(x=>x.r);if(rules.length<2)return toast('Nothing to test before this stage');
   jumpRun([()=>{const id=pick(rules),e=pick(TR[id][4]);return{t:'mcq',q:'Which rule is highlighted?',showHtml:`<span class="qr">${hlPhrase(e[0],e[2])}</span>`,ans:TR[id][1],opts:shuf([id,...shuf(rules.filter(r=>r!==id&&TR[r][1]!==TR[id][1])).slice(0,3)]).map(r=>TR[r][1])}}],{area:'t',to,i:to,learn:rules.map(r=>'t:'+r)})}
@@ -1564,17 +1564,17 @@ function startJump(to){
 }
 async function startQuran(n,ci){
   showLesson('<div class="load">Getting your lesson ready…</div>');
-  const d=await surah(n),CH=chunks(n),ch=CH[ci];
+  const d=await surah(n),CH=chunks(n),ch=CH[ci];glsOf(d);
   const pool=[];const seen=new Set();d.ayat.forEach(a=>a[0].forEach(w=>{if(!seen.has(nm(w[1]))&&!seen.has(w[0])){seen.add(nm(w[1]));seen.add(w[0]);pool.push(w)}}));
   // words met in earlier lessons of this surah count as known
   // Arabic wrong answers only use words already taught, so nothing new sneaks in
   const ap=[],aps=new Set();CH.slice(0,ci+1).forEach(c=>c.forEach(ai=>d.ayat[ai][0].forEach(w=>{if(!aps.has(w[0])){aps.add(w[0]);ap.push(w)}})));const apool=ap.length>=6?ap:pool;
   const known=knownBare();CH.slice(0,ci).forEach(c=>c.forEach(ai=>d.ayat[ai][0].forEach(w=>known.add(bareW(w[0])))));
   const lw=[],ls=new Set();ch.forEach(ai=>d.ayat[ai][0].forEach(w=>{if(!ls.has(w[0])&&!ls.has(nm(w[1]))){ls.add(w[0]);ls.add(nm(w[1]));lw.push({w,ref:`${n}:${ai+1}`})}}));
-  const nw=[],seenB=new Set();lw.forEach(x=>{const b=bareW(x.w[0]);if(!known.has(b)&&!seenB.has(b)){seenB.add(b);nw.push(x)}});
+  const nw=[],seenB=new Set();lw.forEach(x=>{const b=bareW(x.w[0]);if(!known.has(b)&&!seenB.has(b)){seenB.add(b);const p=partM(x.w[0]);nw.push(p&&!mSame(p,x.w[1])?{...x,w:[x.w[0],p,x.w[2]],here:x.w[1]}:x)}});
   const mOpts=w=>shuf([w[1],...shuf(pool.filter(p=>nm(p[1])!==nm(w[1]))).slice(0,3).map(p=>p[1])]);
   const wOpts=w=>shuf([w[0],...shuf(apool.filter(p=>p[0]!==w[0]&&nm(p[1])!==nm(w[1]))).slice(0,3).map(p=>p[0])]);
-  const intro=x=>({t:'intro',k:[x.w[0],x.w[1],'w'],speak:x.w[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(x.w[0])}</p><h2>${esc(x.w[1])}</h2>${x.w[2]?`<p class="sub">Say it: ${esc(x.w[2])}</p>`:''}<p class="note">From ayah ${x.ref}</p>`});
+  const intro=x=>({t:'intro',k:[x.w[0],x.w[1],'w'],speak:x.w[0],html:`<div class="pill">New word</div><p class="big qr" style="font-size:clamp(52px,15vw,80px);line-height:1.9;margin-bottom:4px">${esc(x.w[0])}</p><h2>${esc(x.w[1])}</h2>${x.w[2]?`<p class="sub">Say it: ${esc(x.w[2])}</p>`:''}<p class="note">From ayah ${x.ref}${x.here?`, where it means "<b>${esc(x.here.replace(/[()\[\]]/g,''))}</b>"`:''}</p>`});
   const mq=x=>({t:'mcq',q:'What does this word mean?',show:x.w[0],showQr:1,speak:x.w[0],ans:x.w[1],opts:mOpts(x.w)});
   const mr=x=>({t:'mcq',q:`Which word means "${x.w[1]}"?`,ans:x.w[0],optQr:1,opts:wOpts(x.w)});
   const ex=[];
@@ -1586,22 +1586,22 @@ async function startQuran(n,ci){
   // 2. start joining: short bits of each ayah
   ch.forEach(ai=>{const ws=d.ayat[ai][0],ref=`${n}:${ai+1}`;
     if(ws.length>=2){const len=Math.min(3,ws.length),s0=Math.random()*(ws.length-len+1)|0,seg=ws.slice(s0,s0+len);
-      const dis=shuf(pool.filter(p=>!seg.some(w=>nm(w[1])===nm(p[1])))).slice(0,2).map(p=>p[1]);
+      const dis=shuf(pool.filter(p=>!seg.some(w=>mSame(w[1],p[1])||clash(w[1],p[1])||wCan(w[0],p[1])))).slice(0,2).map(p=>p[1]);
       ex.push({t:'arr',q:'Tap the meanings in word order',show:seg.map(w=>w[0]),pre:s0>0,post:s0+len<ws.length,ref,ans:seg.map(w=>w[1]),tiles:shuf([...seg.map(w=>w[1]),...dis]),ar:0,full:d.ayat[ai][1]})}});
   ch.forEach(ai=>{const ws=d.ayat[ai][0],ref=`${n}:${ai+1}`;
     if(ws.length>=2){const cand=ws.map((w,i)=>i).filter(i=>clean(ws[i][0]).length>2);const k=cand.length?pick(cand):0;const W=windowAround(ws,k,4);
-      const others=shuf(apool.filter(p=>p[0]!==ws[k][0]&&nm(p[1])!==nm(ws[k][1]))).slice(0,3).map(p=>p[0]);
+      const others=shuf(apool.filter(p=>bareW(p[0])!==bareW(ws[k][0])&&!clash(p[1],ws[k][1])&&fairOpt(ws[k][0],ws[k][1],p[0],p[1]))).slice(0,3).map(p=>p[0]);
       if(others.length>=2)ex.push({t:'gap',q:'Fill in the missing word',pre:W.pre,post:W.post,words:ws.slice(W.a,W.b).map(w=>w[0]),gi:k-W.a,mean:ws.slice(W.a,W.b).map(w=>w[1]).join(' '),ref,ans:ws[k][0],opts:shuf([ws[k][0],...others])})}});
   // 3. bigger pieces, then the whole meaning
   ch.forEach(ai=>{const ws=d.ayat[ai][0],ref=`${n}:${ai+1}`;
     if(ws.length>=3){const len=Math.min(6,ws.length),s0=Math.random()*(ws.length-len+1)|0,seg=ws.slice(s0,s0+len);
-      const dis=shuf(apool.filter(p=>!seg.some(w=>w[0]===p[0]))).slice(0,2).map(p=>p[0]);
+      const dis=shuf(apool.filter(p=>!seg.some(w=>bareW(w[0])===bareW(p[0])||mSame(w[1],p[1])))).slice(0,2).map(p=>p[0]);
       ex.push({t:'arr',q:'Build this part of the ayah',hint:seg.map(w=>w[1]).join(' · '),ref,ans:seg.map(w=>w[0]),tiles:shuf([...seg.map(w=>w[0]),...dis]),ar:1,hw:seg.map(w=>[w[1],w[0]])})}});
   if(d.ayat.length>=3){const ai=pick(ch),others=shuf(d.ayat.map((a,i)=>i).filter(i=>i!==ai&&d.ayat[i][1]!==d.ayat[ai][1])).filter((i,k,L)=>L.findIndex(j=>d.ayat[j][1]===d.ayat[i][1])===k).slice(0,2);
     ex.push({t:'mcq',q:'What does this ayah mean?',ayah:d.ayat[ai][0].map(w=>w[0]).join(' '),wm:d.ayat[ai][0].map(w=>w[1]).join(' · '),ref:`${n}:${ai+1}`,ans:d.ayat[ai][1],opts:shuf([d.ayat[ai][1],...others.map(i=>d.ayat[i][1])]),long:1})}
   // 4. qari last: listen and build, then read along
   ch.forEach(ai=>{const ws=d.ayat[ai][0],ref=`${n}:${ai+1}`;
-    if(ws.length>=2&&ws.length<=9){const dis=shuf(apool.filter(p=>!ws.some(w=>w[0]===p[0]))).slice(0,2).map(p=>p[0]);
+    if(ws.length>=2&&ws.length<=9){const dis=shuf(apool.filter(p=>!ws.some(w=>bareW(w[0])===bareW(p[0])))).slice(0,2).map(p=>p[0]);
       ex.push({t:'arr',end:1,q:'Listen to the qari and build the ayah',listenAy:ref,ref,ans:ws.map(w=>w[0]),tiles:shuf([...ws.map(w=>w[0]),...dis]),ar:1})}});
   ch.forEach(ai=>ex.push({t:'read',end:1,ws:d.ayat[ai][0],tr:d.ayat[ai][2],ref:`${n}:${ai+1}`}));
   run(ex,{kind:'q',n,i:ci,learn:nw.map(x=>'w|'+x.w[0]+'|'+x.w[1])});
@@ -1846,7 +1846,7 @@ async function startPhrase(i){
     return{t:'intro',k:[P[0],P[1],'p'],phk:k,speak:P[0],html:`<div class="pill">New phrase</div><p class="big qr" style="font-size:clamp(40px,11vw,60px);line-height:1.9;margin-bottom:4px">${esc(P[0])}</p><h2>${esc(P[1])}</h2><p class="sub">Appears ${P[2]} times in the Quran</p>${sn}`}};
   const mq=k=>({t:'mcq',q:'What does this phrase mean?',show:PH[k][0],showQr:1,speak:PH[k][0],ans:PH[k][1],opts:shuf([PH[k][1],...shuf(others(k)).slice(0,3).map(x=>x[1])])});
   const mr=k=>({t:'mcq',q:`Which phrase means "${PH[k][1]}"?`,ans:PH[k][0],optQr:1,opts:shuf([PH[k][0],...shuf(others(k)).slice(0,3).map(x=>x[0])])});
-  const ar=k=>{const ws=PH[k][0].split(' '),dis=shuf(others(k).flatMap(x=>x[0].split(' ')).filter(x=>!ws.includes(x))).slice(0,2);return{t:'arr',q:'Build this phrase',hint:PH[k][1],ref:PH[k][3],ans:ws,tiles:shuf([...ws,...dis]),ar:1}};
+  const ar=k=>{const ws=PH[k][0].split(' '),dis=shuf(others(k).flatMap(x=>x[0].split(' ')).filter(x=>!ws.some(w=>bareW(w)===bareW(x)))).slice(0,2);return{t:'arr',q:'Build this phrase',hint:PH[k][1],ref:PH[k][3],ans:ws,tiles:shuf([...ws,...dis]),ar:1}};
   const gp=k=>{const w=win(k);if(!w)return mq(k);const words=[...w.ws.slice(w.A,w.s0).map(x=>x[0]),'·',...w.ws.slice(w.s0+w.L,w.B).map(x=>x[0])];
     return{t:'gap',q:'Which phrase fills the gap?',pre:w.pre,post:w.post,words,gi:w.s0-w.A,mean:w.ws.slice(w.A,w.B).map(x=>x[1]).join(' '),ref:PH[k][3],ans:PH[k][0],opts:shuf([PH[k][0],...shuf(others(k).filter(x=>x[0].split(' ').length<=4)).slice(0,2).map(x=>x[0])]),long:1}};
   const[a,b,c,d,e,f]=idx;const ex=[intro(a),intro(b),mq(a),mr(b),intro(c),intro(d),ar(c),mr(a),mq(d)];
@@ -2725,24 +2725,41 @@ const canHear=(a,kd)=>kd==='x'?false:kd==='w'?!!(WBWR&&wbwKey(WBWR,a)):kd==='d'?
 // letters that sound close, so a listening question never asks you to split hairs
 const LLIKE=['تطد','سصث','حهخ','ذزظضد','كق','اعء','غخر'];
 const mParts=m=>nm(m).split(/\s*[\/,]\s*/).filter(Boolean);
-function dOthers(k,near,far,n,extra){const[a,m,kd]=k,out=[],sp=a.includes(' '),mine=new Set(mParts(m)),bare=x=>kd==='l'||kd==='h'?x:bareW(x);
-  const ok=x=>x&&x[0]&&x[1]&&bare(x[0])!==bare(a)&&!mParts(x[1]).some(p=>mine.has(p))&&!out.some(o=>bare(o[0])===bare(x[0])||nm(o[1])===nm(x[1]))&&(!extra||extra(x,out));
-  const take=(L,c)=>{for(const x of L){if(out.length>=c)return;if(ok(x))out.push(x)}};
+function dOthers(k,near,far,n,extra){const[a,m,kd]=k,fx=x=>kd==='w'&&x&&PART.has(wKey(x[0]))?[x[0],partFix(x[0],x[1]),...x.slice(2)]:x,out=[],sp=a.includes(' '),mine=new Set(mParts(m)),bare=x=>kd==='l'||kd==='h'?x:bareW(x);
+  const ok=x=>x&&x[0]&&x[1]&&bare(x[0])!==bare(a)&&!mParts(x[1]).some(p=>mine.has(p))&&(kd==='l'||kd==='h'||fairOpt(a,m,x[0],x[1]))&&!out.some(o=>bare(o[0])===bare(x[0])||nm(o[1])===nm(x[1]))&&(!extra||extra(x,out));
+  const take=(L,c)=>{for(const y of L){if(out.length>=c)return;const x=fx(y);if(ok(x))out.push(x)}};
   const same=L=>shuf(L.filter(x=>x[0].includes(' ')===sp));
   take(same(near),Math.min(n,2));take(same(far),n);take(same(near),n);take(shuf(far),n);take(shuf(near),n);return out}
 function dPool(kd){if(kd==='l')return LET;if(kd==='h')return HAR.map(h=>[h[0],h[2]]);if(kd==='p')return PH;if(kd==='x')return QVPRE;
   if(kd==='d')return duWords();if(kd==='f')return fsTaught(Math.max(st.fs||0,8)).concat((FS[0]||{L:[]}).L.flat());return VOC.concat(QV.map(q=>[q[0],qvClean(q[1])]))}
 // words that sound almost the same but mean different things, like an (that) and 'an (from): you always get to see those, never only hear them
 const SND={};'تط سصث حه ذزظ ضد كق ءعاأإآٱؤئ'.split(' ').forEach(g=>[...g].forEach(c=>SND[c]=g[0]));
-const sndOf=t=>[...String(t).normalize('NFC').replace(/[\u0652\u06D6-\u06DC\u06DF-\u06ED\u0640]/g,'').replace(/[\u064B-\u0650\u08F0-\u08F2]+$/,'')].map(c=>SND[c]||c).join('');
+const sndOf=t=>sndO(t),sndO=(f=>{const M=new Map();return x=>{let v=M.get(x);if(v===undefined){v=f(x);M.set(x,v)}return v}})(t=>[...String(t).normalize('NFC').replace(/[\u0652\u06D6-\u06DC\u06DF-\u06ED\u0640]/g,'').replace(/[\u064B-\u0650\u08F0-\u08F2]+$/,'')].map(c=>SND[c]||c).join(''));
 const TWN={};function twin(a,m,kd){if(a.includes(' ')||kd==='l'||kd==='h'||kd==='x'||kd==='p')return false;const k=kd==='d'?'d':'wf',P=()=>k==='d'?duWords():VOC.concat(QV.map(q=>[q[0],qvClean(q[1])]),FS.flatMap(u=>u.L.flat())).filter(x=>!x[0].includes(' ')),n=P().length;
   let T=TWN[k];if(!T||T.n!==n){T=TWN[k]={n,m:{}};for(const x of P()){const z=sndOf(x[0]);(T.m[z]=T.m[z]||[]).push(x)}}
   return(T.m[sndOf(a)]||[]).some(x=>bareW(x[0])!==bareW(a)&&!clash(x[1],m))}
+// The little words have several meanings, and one ayah only shows one of them. So quizzes always use the word's own meaning (the first part),
+// and nothing it can also mean (after the bar) is ever offered as a wrong answer
+const memo1=f=>{const M=new Map();return x=>{let v=M.get(x);if(v===undefined){if(M.size>20000)M.clear();v=f(x);M.set(x,v)}return v}};
+const wKey=memo1(t=>String(t).normalize('NFC').replace(/[\u0652\u0653\u0670\u06D6-\u06ED\u0640]/g,'').replace(/آ$/,'ا').replace(/^(.)\u0651/,'$1').replace(/[\u064B-\u0650\u08F0-\u08F2]+$/,'').trim());
+const PART=new Map(Object.entries({'أَن':'that|to/not/if/lest/so that','إِن':'if|not/indeed/that','مَا':'what / not|that/which/whatever/no/never/as/did not/do not/what (before a noun)/what (before a verb)','مِن':'from|of/than/some/among/any/in/on/for/by/because/with/before','عَن':'from / about|of/on/for/what/concerning/to/against/over/that','عَلَى':'on / upon|against/over/to/for/about/at/in/from','إِلَى':'to / towards|until/for/with/at/in','فِي':'in|on/among/about/concerning/with/into/at/within','مَن':'who / whoever|whom/those who/one who','بَل':'rather / no, but|nay/but/no','إِذَا':'when / if|then/behold','إِذ':'when|if/behold/since/because','لَا':'no / not|do not/does not/never/none','قَد':'certainly / already|surely/verily/indeed/has/have','أَو':'or|unless/until','ثُمَّ':'then|moreover/again','إِلَّا':'except / but|unless/only/not','حَتَّى':'until|so that/when/even','أَنّ':'that|indeed/because','إِنّ':'Indeed|that/verily/surely/certainly','لَمَّا':'when / not yet|not/after','أَم':'or|what/do/is','كَلَّا':'no, never!|nay/no/by no means','إِمَّا':'either / or|whether/if','عِند':'with / near|from/at/before/by','بَين':'between|before/among','كَي':'so that|that','لَو':'if (but it did not happen)|if/that/would that','ذَلِك':'that|this/such/those','هُو':'he|it/is','هِي':'she|it/is'}).map(([k,v])=>{const[l,a]=v.split('|');return[wKey(k),{l,a:a.split('/')}]}));
+let PRTB=0;const partM=a=>{if(!PRTB&&QV.length&&VOC.length){PRTB=1;for(const[w,m]of[...QV.map(q=>[q[0],qvClean(q[1])]),...VOC.map(v=>[v[0],v[1]])]){const p=PART.get(wKey(w));if(p&&!p.s){p.s=1;p.a.push(...p.l.split('/'));p.l=m}}}const p=PART.get(wKey(a));return p?p.l:''};
+// the heart of a meaning: "And (the) Lord" and "the Lord" are the same answer to someone learning
+const mCore=m=>{const z=String(m).replace(/\([^)]*\)|\[[^\]]*\]/g,' ').toLowerCase().replace(/[.?!,]/g,' ').replace(/\s+/g,' ').trim()||nm(m);let c=z;for(let i=0;i<4;i++)c=c.replace(/^(and|so|then|but|indeed|surely|while|the|a|an|is|are|was|were|be|of|to) (?=\S)/,'');return c.replace(/^(i|you|we|they|he|she|it) (will|shall|have|had|has) (?=\S)/,'$1 ')};
+const mCores=memo1(m=>String(m).split('/').map(mCore).filter(Boolean)),hasT=m=>/[([]/.test(m);
+// could both meanings be a right answer? a note in brackets only tells them apart when both have one, like this (masculine) and this (feminine)
+const mSame=(a,b)=>{if(nm(a)===nm(b))return true;if(hasT(a)&&hasT(b)&&/\([a-z ]{5,}\)\s*$/i.test(a)&&/\([a-z ]{5,}\)\s*$/i.test(b))return false;const B=mCores(b);return mCores(a).some(x=>B.includes(x))};
+// every meaning each word has in the surah being learnt
+let AMB={};getJ('data/amb.json').then(r=>{AMB=r}).catch(()=>{}); // made from every word's meanings in all 114 surahs
+let GLS=new Map();const glsOf=d=>{if(GLS.d===d)return;GLS=new Map();GLS.d=d;d.ayat.forEach(y=>y[0].forEach(w=>{const k=wKey(w[0]);let o=GLS.get(k);if(!o)GLS.set(k,o=[]);if(!o.includes(w[1]))o.push(w[1])}))};
+const wCan=(a,m)=>{const g=GLS.get(wKey(a));if(g&&g.some(x=>mSame(x,m)))return true;const e=AMB[wKey(a)];if(e&&mCores(m).some(x=>('/'+e+'/').includes('/'+x+'/')))return true;const p=PART.get(wKey(a));return!!p&&(partM(a),[...p.a,...p.l.split('/')].some(x=>mSame(x,m)))};
+const partFix=(a,m)=>{const p=partM(a);return p&&!mSame(p,m)?p:m};
+const fairOpt=(a,m,a2,m2)=>!mSame(m,m2)&&!wCan(a,m2)&&!wCan(a2,m)&&(wKey(a).length<3?a!==a2:wKey(a)!==wKey(a2)&&sndOf(a)!==sndOf(a2));
 // makes one question about a word, never the same type as the last one and not one this word has already had
-function drillQ(D){const[a,m,kd]=D.k,sp=a.includes(' '),far=D.far||dPool(kd),near=(D.near||[]).filter(x=>x[0]!==a),pic=picOf(m,kd),hear=canHear(a,kd)&&!twin(a,m,kd),qr=kd==='l'||kd==='h'?{showAr:1}:{showQr:1},oq=kd==='l'||kd==='h'?{optAr:1}:{optQr:1};
-  const wd=kd==='l'?'letter':sp?'phrase':'word',sk=kd==='x'?'':a,oth=(n,f)=>dOthers(D.k,near,far,n,f);
+function drillQ(D){const[a,m0,kd]=D.k,m=kd==='w'?partFix(a,m0):m0,sp=a.includes(' '),far=D.far||dPool(kd),near=(D.near||[]).filter(x=>x[0]!==a),pic=picOf(m,kd),hear=canHear(a,kd)&&!twin(a,m,kd),qr=kd==='l'||kd==='h'?{showAr:1}:{showQr:1},oq=kd==='l'||kd==='h'?{optAr:1}:{optQr:1};
+  const wd=kd==='l'?'letter':sp?'phrase':'word',sk=kd==='x'?'':a,oth=(n,f)=>dOthers([a,m,kd],near,far,n,f);
   const ens=()=>shuf([m,...oth(3).map(x=>x[1])]),ars=f=>shuf([a,...oth(3,f).map(x=>x[0])]);
-  const pics=()=>{const o=dOthers(D.k,near,far.concat(kd==='f'?FS.flatMap(u=>u.L.flat()):[]),3,(x,out)=>{const p=picOf(x[1],kd);return p&&!picClash(p,pic)&&/^\d/.test(p)===/^\d/.test(pic)&&!out.some(y=>picClash(picOf(y[1],kd),p))});return o.length<2?null:shuf([pic,...o.map(x=>picOf(x[1],kd))])};
+  const pics=()=>{const o=dOthers([a,m,kd],near,far.concat(kd==='f'?FS.flatMap(u=>u.L.flat()):[]),3,(x,out)=>{const p=picOf(x[1],kd);return p&&!picClash(p,pic)&&/^\d/.test(p)===/^\d/.test(pic)&&!out.some(y=>picClash(picOf(y[1],kd),p))});return o.length<2?null:shuf([pic,...o.map(x=>picOf(x[1],kd))])};
   const far2=(x,out)=>kd!=='l'||!LLIKE.some(g=>g.includes(a)&&g.includes(x[0])||out.some(y=>g.includes(y[0])&&g.includes(x[0])));
   const G={
     arEn:()=>({q:kd==='l'?'What is this letter called?':kd==='h'?'How do you say this?':`What does this ${wd} mean?`,show:a,...qr,speak:sk,ans:m,opts:ens()}),
@@ -2763,7 +2780,7 @@ function drillQ(D){const[a,m,kd]=D.k,sp=a.includes(' '),far=D.far||dPool(kd),nea
     return Object.assign({t:'mcq'},x,{q:(D.rk?'Recap · ':'')+x.q,src:D,dty:t,rk:D.rk,tell:`${a} ${kd==='l'||kd==='h'?'is':'means'} ${m}`})}}
 // ---------- READ ARABIC, BUILD THE ENGLISH: every sentence and its meaning comes from data/fusha.json ----------
 const EPROP=new Set('Arabic English Britain London Muslim Quran Umrah Asr Makkah Fajr Allah God Yusuf Ahmad Umar Friday Haram Maghrib Seerah Ramadan Kareem Masha'.split(' '));
-const ESAME=['near close','big large','okay fine good well','ill sick','lovely beautiful nice','shop market store','home house flat','street road','thanks thank','masjid mosque','hello hi','bread food','talk speak say','little small bit','also too','quick fast','yes okay','now today','boy man','girl woman','evening night'].map(x=>x.split(' '));
+const ESAME=['near close','big large','okay fine good well','ill sick','lovely beautiful nice','shop market store','home house flat','street road','thanks thank','masjid mosque','hello hi welcome','bread food','talk speak say','little small bit','also too','quick fast','yes okay','now today','boy man','girl woman','evening night'].map(x=>x.split(' '));
 const ETAIL=['please','today','tomorrow','yesterday','tomorrow morning','now','every day','later','slowly','in the evening','for umrah','god willing','in the future','at home'];
 const enWords=t=>/[()\/":…]/.test(t)?[]:t.replace(/[.,!?]/g,' ').split(/\s+/).filter(Boolean).map(w=>EPROP.has(w)||/^I('|$)/.test(w)?w:w.toLowerCase());
 const enOk=k=>{const n=enWords(k[1]).length;return n>2&&n<9&&k[0].includes(' ')&&!/[\/]|\.\./.test(k[0])};
@@ -3023,7 +3040,7 @@ function next(){
   // everything got wrong comes back here, after the last question, until it's right
   if(R.fix.length&&!R.q.some(y=>!isCard(y))){const n=R.fix.length;const W=n===1?'one':n+'',[T,B,C]=R.fixed?pick([['So close now!',`Just ${W} left to put right. Take your time.`,'One more go'],['You\'re getting there',`Only ${W} still to fix. You did better this round.`,'Keep going']]):pick([['Slips are part of learning',`Everyone who learnt Arabic got things wrong first. Let\'s put ${n===1?'this one':'these '+n} right together.`,'I\'m ready'],['Good effort so far!',`${n===1?'One question':n+' questions'} caught you out. Another look is how they stick.`,'Let\'s fix it'],['No stress at all',`You've already seen the answer${n===1?'':'s'}, so ${n===1?'this one':'these '+n} will feel easier now.`,'Bismillah, let\'s go']]);R.q.unshift({t:'intro',np:1,btn:C,html:`<div class="again">${hud(132,'happy')}<div class="bb"><h2>${T}</h2><p>${B}</p></div><div class="dots" aria-hidden="true">${Array.from({length:Math.min(n,10)},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div></div>`},...R.fix.map(y=>Object.assign(y,{again:1})));R.fix=[];R.fixed=1}
   if(!R.q.length)return finish();
-  R.cur=R.q.shift();if(R.cur.t==='dq'){const g=R.cur.again;R.cur=drillQ(R.cur);if(g)R.cur.again=1}if(R.cur.t==='match'){/* never two pairs that could be swapped */const x=R.cur,o=[],ix=[];x.pairs.forEach((p,i)=>{if(!o.some(z=>clash(z[1],p[1])||z[0]===p[0])){o.push(p);ix.push(i)}});if(o.length>2&&o.length<x.pairs.length){x.pairs=o;if(x.mk)x.mk=ix.map(i=>x.mk[i])}matchKind(x)}if(R.cur.opts)R.cur.opts=R.cur.opts.filter((o,i,a)=>a.indexOf(o)===i);R.sel=null;R.state='ask';
+  R.cur=R.q.shift();if(R.cur.t==='dq'){const g=R.cur.again;R.cur=drillQ(R.cur);if(g)R.cur.again=1}if(R.cur.t==='match'){/* never two pairs that could be swapped */const x=R.cur,o=[],ix=[];x.pairs.forEach((p,i)=>{if(!o.some(z=>clash(z[1],p[1])||z[0]===p[0]||!fairOpt(z[0],z[1],p[0],p[1]))){o.push(p);ix.push(i)}});if(o.length<3){o.length=ix.length=0;x.pairs.forEach((p,i)=>{if(!o.some(z=>z[0]===p[0]||!fairOpt(z[0],z[1],p[0],p[1]))){o.push(p);ix.push(i)}})}if(o.length>1&&o.length<x.pairs.length){x.pairs=o;if(x.mk)x.mk=ix.map(i=>x.mk[i])}matchKind(x)}if(R.cur.opts)R.cur.opts=R.cur.opts.filter((o,i,a)=>a.indexOf(o)===i);R.sel=null;R.state='ask';
   const x=R.cur;const box=$('ex');let h='<div class="ex">'+(isCard(x)||x.t==='rec'||x.t==='say'?'':x.again?'<div class="qtag m">Have another go</div>':x.hard?'<div class="qtag h">Tricky one</div>':'');
   $('chk').textContent='Check';$('chk').className='btn g';$('chk').disabled=true;
   if(x.t==='intro'){const pc=x.k?picOf(x.k[1],x.k[2]):'';h+=`<div class="intro">${pc?x.html.replace('<p class="big',`<div class="pic" aria-hidden="true">${picHtml(pc)}</div><p class="big`):x.html}${x.speak?`<div style="margin-top:12px"><button class="btn ghost" data-say="${esc(x.speak)}"><svg width="20" height="20" aria-hidden="true"><use href="#ispk"/></svg>Hear it</button></div>`:''}</div>`;$('chk').textContent=x.btn||'Continue';$('chk').disabled=false;R.state='info';if(x.btn)fx([['whoosh'],['boink',.72]]);if(x.speak)setTimeout(()=>R&&R.cur===x&&say(x.speak),300)}
