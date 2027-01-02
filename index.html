@@ -2732,8 +2732,14 @@ function dOthers(k,near,far,n,extra){const[a,m,kd]=k,out=[],sp=a.includes(' '),m
   take(same(near),Math.min(n,2));take(same(far),n);take(same(near),n);take(shuf(far),n);take(shuf(near),n);return out}
 function dPool(kd){if(kd==='l')return LET;if(kd==='h')return HAR.map(h=>[h[0],h[2]]);if(kd==='p')return PH;if(kd==='x')return QVPRE;
   if(kd==='d')return duWords();if(kd==='f')return fsTaught(Math.max(st.fs||0,8)).concat((FS[0]||{L:[]}).L.flat());return VOC.concat(QV.map(q=>[q[0],qvClean(q[1])]))}
+// words that sound almost the same but mean different things, like an (that) and 'an (from): you always get to see those, never only hear them
+const SND={};'تط سصث حه ذزظ ضد كق ءعاأإآٱؤئ'.split(' ').forEach(g=>[...g].forEach(c=>SND[c]=g[0]));
+const sndOf=t=>[...String(t).normalize('NFC').replace(/[\u0652\u06D6-\u06DC\u06DF-\u06ED\u0640]/g,'').replace(/[\u064B-\u0650\u08F0-\u08F2]+$/,'')].map(c=>SND[c]||c).join('');
+const TWN={};function twin(a,m,kd){if(a.includes(' ')||kd==='l'||kd==='h'||kd==='x'||kd==='p')return false;const k=kd==='d'?'d':'wf',P=()=>k==='d'?duWords():VOC.concat(QV.map(q=>[q[0],qvClean(q[1])]),FS.flatMap(u=>u.L.flat())).filter(x=>!x[0].includes(' ')),n=P().length;
+  let T=TWN[k];if(!T||T.n!==n){T=TWN[k]={n,m:{}};for(const x of P()){const z=sndOf(x[0]);(T.m[z]=T.m[z]||[]).push(x)}}
+  return(T.m[sndOf(a)]||[]).some(x=>bareW(x[0])!==bareW(a)&&!clash(x[1],m))}
 // makes one question about a word, never the same type as the last one and not one this word has already had
-function drillQ(D){const[a,m,kd]=D.k,sp=a.includes(' '),far=D.far||dPool(kd),near=(D.near||[]).filter(x=>x[0]!==a),pic=picOf(m,kd),hear=canHear(a,kd),qr=kd==='l'||kd==='h'?{showAr:1}:{showQr:1},oq=kd==='l'||kd==='h'?{optAr:1}:{optQr:1};
+function drillQ(D){const[a,m,kd]=D.k,sp=a.includes(' '),far=D.far||dPool(kd),near=(D.near||[]).filter(x=>x[0]!==a),pic=picOf(m,kd),hear=canHear(a,kd)&&!twin(a,m,kd),qr=kd==='l'||kd==='h'?{showAr:1}:{showQr:1},oq=kd==='l'||kd==='h'?{optAr:1}:{optQr:1};
   const wd=kd==='l'?'letter':sp?'phrase':'word',sk=kd==='x'?'':a,oth=(n,f)=>dOthers(D.k,near,far,n,f);
   const ens=()=>shuf([m,...oth(3).map(x=>x[1])]),ars=f=>shuf([a,...oth(3,f).map(x=>x[0])]);
   const pics=()=>{const o=dOthers(D.k,near,far.concat(kd==='f'?FS.flatMap(u=>u.L.flat()):[]),3,(x,out)=>{const p=picOf(x[1],kd);return p&&!picClash(p,pic)&&/^\d/.test(p)===/^\d/.test(pic)&&!out.some(y=>picClash(picOf(y[1],kd),p))});return o.length<2?null:shuf([pic,...o.map(x=>picOf(x[1],kd))])};
